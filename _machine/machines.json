@@ -1,0 +1,19 @@
+{
+  "_about": "Which computer does which job (Ty, 2026-12-16). Read by _tools/which_machine.py at session start and on every prompt. Planned to move into harness-core once proven (Ty: 'pushed up to the Harness core once we fully set it up').",
+  "machines": {
+    "mac-studio": {
+      "label": "Mac Studio (home)",
+      "match": {"users": ["tyw"], "hosts": ["Tys-Mac-Studio"]},
+      "jobs": "Build templates and repeated graphics in After Effects (title cards, lower thirds, end cards), turn them into MOGRTs for Premiere, style guide, planning, Post Haste setup."
+    },
+    "work": {
+      "label": "work computer",
+      "match": {"users": ["twest"], "hosts": ["CY6XPNRYHX"]},
+      "jobs": "Final editing in Premiere, colour in DaVinci Resolve (Resolve lives only here), final exports."
+    }
+  },
+  "job_words": {
+    "work": ["colour", "color", "grade", "grading", "resolve", "davinci", "final edit", "final cut", "conform", "final export", "deliver"],
+    "mac-studio": ["mogrt", "mogart", "essential graphics template", "build template", "make a template", "templatize", "title card template", "lower third template", "end card template"]
+  }
+}

@@ -10,5 +10,30 @@
   "enabledPlugins": {
     "harness-core@ty-harness": true,
     "harness-ae@ty-harness": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/_tools/which_machine.py\" hook-start",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/_tools/which_machine.py\" hook-prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }

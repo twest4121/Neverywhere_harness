@@ -11,6 +11,7 @@ Table of contents only: each rule lives in one place. New rules follow the rule 
 | Commands (`hc-*`) | the `harness-core:tools` skill |
 | After Effects safety, `/ae-preflight` | harness-ae module (on: `apps` has after-effects) |
 | This project's settings (owner, apps, folder names) | `.claude/harness.json` |
+| Which computer does which job, the playbook's top question, the wrong-computer flag | `WORKFLOW.md`, `_machine/machines.json`, `_tools/which_machine.py` (hooks in `.claude/settings.json`) |
 | Look, type, formats | `LOOK.md` (style guide to come) |
 | Shows, allowed material, AI rule | `_projects/projects.json` |
 | Interview answers (read these, don't ask again) | `_research/INTERVIEW_ANSWERS.json` |
