@@ -46,7 +46,7 @@ Feel (R4.2): raw, intimate, homegrown, a touch of polish, personal. Same Brookly
 ## Colour
 - No brand swatches. All text is white; black only as a ground for cards.
 - The colour is whatever the frame looks like that night: each show's light (Telescreens red and amber, Coulou teal and candles), judged by eye.
-- A camera: Ty's base LUTs (Ty to send). Other cameras: several LUTs in testing; goal is one locked LUT and look per shooter's camera, once every shooter's camera is known.
+- A camera: hero LUT `Neverywhere_LogtoRec709_basic_02.cube` (Ty, 2026-12-16: "one of the hero [LUTs] I've been using for the Neverywhere show frames"). Resolve 33-point. Lives in `/Library/Application Support/Blackmagic Design/DaVinci Resolve/LUT/TLW_CustomLUTS/` on the work computer; a copy is in G-DRIVE `Brand Assets/LUTs/` (not compared byte for byte). More A-camera LUTs to come. Other cameras: several LUTs in testing; goal is one locked LUT and look per shooter's camera, once every shooter's camera is known.
 - Per show: a "showtime" grade sets that night's light. All grading in Resolve on the work computer. Skin stays natural.
 
 ## Graphics kit (built in AE on the Mac Studio, handed to Premiere as MOGRTs)
@@ -95,4 +95,4 @@ Top question and the table: `WORKFLOW.md`. Graphics, MOGRTs, this guide: Mac Stu
 1. Site handle: neverywhere.co (Telescreens credits, "Coming soon") or neverywhere.fm (Instagram, bby CTA)?
 2. Quotex: second brand font, or a bby one-off?
 3. Which "never" looks are right?
-4. Every shooter's camera (make and model), and Ty's A-camera base LUTs.
+4. Every shooter's camera (make and model), and any other A-camera LUTs.
