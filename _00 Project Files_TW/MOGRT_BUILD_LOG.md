@@ -135,3 +135,12 @@ Next action: Ty tests v07 in Premiere and decides whether the tight scan line te
 - The AE project is not saved by me: it also holds another thread's unsaved work, so Ty saves it.
 
 Next action: Ty saves the AE project, views L4, tests v08 in Premiere | Still unverified: v08 in Premiere (UNTESTED, needs real press)
+
+## 2026-12-16 Lower third v09: clean light grey text (Ty: "Stay gray, keep it clean across the board. You don't want that noise, that blur post-effect.")
+- New adjustment layer "Text grey (clean)" sits under the Texture layers and just above the text. It uses Levels (Individual Controls), with Output White x "Text grey (%)" on Style Controls (default 92 = RGB 235). The control is not in the MOGRT, so the grey stays the same everywhere.
+- Noise was tried and removed in the same pass. The "Soften" Gaussian blur was removed from the Logo scan look. Scan lines and glow stay.
+- Applied to NW_L3_9x16, NW_L3_16x9 and Ty's _lt_v7 > Pre-comp 1. Measured: brightest text pixel 235,235,235 on both sizes.
+- Exported L3_9x16_v09 and L3_16x9_v09.
+- Style guide says all text white: this is now open for Ty (lower third grey; whether every MOGRT follows).
+
+Next action: Ty decides whether the grey covers all MOGRTs and the style guide | Still unverified: v09 in Premiere (UNTESTED, needs real press)
