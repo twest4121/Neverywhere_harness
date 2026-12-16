@@ -100,7 +100,7 @@ section.block.approved .tog{display:inline-flex;align-items:center}
 <section class="band archhead" id="archwrap" hidden aria-labelledby="archtitle"><div class="wrap"><h3>Archive</h3><h2 id="archtitle">Approved</h2><p class="dim">Signed off and moved on. Press Show to open one again.</p></div></section>
 <div id="archive"></div>
 
-<section class="band block">
+<section class="band block" id="soonwrap">
  <div class="wrap">
   <h2 style="margin-bottom:var(--s-5)">Coming next</h2>
   <div class="soon" id="soon"></div>
@@ -127,13 +127,13 @@ const BLOCKS=[
   chat:'Approved on this page, 16 Dec, with notes. Done: smoother motion, Scale control.',
   tiles:[['vid','media/L1_l3_9x16_v03.mp4','L1','9:16, v03','Full speed, with motion blur.','media/L1_l3_9x16_v03_poster.jpg'],
          ['vid','media/L2_l3_16x9_v03.mp4','L2','16:9, v03','Full speed, with motion blur.','media/L2_l3_16x9_v03_poster.jpg']],
-  files:['Neverywhere_L3_9x16_v03.mogrt','Neverywhere_L3_16x9_v03.mogrt'],
+  files:['Neverywhere_L3_9x16_v04.mogrt (adds Texture)','Neverywhere_L3_16x9_v04.mogrt (adds Texture)'],
   controls:'Name · Name position · Role · Role position · Rule length · Scale (%), from the centre (10 to 400). Checked at 70% and 140%: nothing clips. Stretching the clip in Premiere only lengthens the hold.',
   assume:['"From the centre" read as the graphic\'s own centre. Scaling from the frame\'s centre pushed it off the left edge at 140%, so I didn\'t use it. The pivot stays put if an editor drags the name somewhere else.','The 16:9 size and spot (70%, lower left) are my call; there was no 16:9 lower third in past edits to copy.','Both stay 23.976 because interviews are 23.976.']},
  {id:'song',n:3,title:'Song title',sum:'Artist in Helvetica Bold over the song in Helvetica Light, centred, white. Size and spot copied from the Telescreens Baby cutdown (S1). The 16:9 one is new (S2). Each line fades up with a small rise, the song line a beat after the artist, and fades out at the end. Long names shrink by themselves to fit 90% of the frame width.',
   tiles:[['vid','media/S1_song_9x16.mp4','S1','9:16, 30 fps','Matches the Baby cutdown. 3 s default.','media/S1_song_9x16_poster.jpg'],
          ['vid','media/S2_song_16x9.mp4','S2','16:9, 23.976','New. Centred, a little smaller.','media/S2_song_16x9_poster.jpg']],
-  files:['Neverywhere_SongTitle_9x16_v01.mogrt','Neverywhere_SongTitle_16x9_v01.mogrt'],
+  files:['Neverywhere_SongTitle_9x16_v02.mogrt (adds Texture)','Neverywhere_SongTitle_16x9_v02.mogrt (adds Texture)'],
   controls:'Artist · Song · Position · Scale (%), from the centre · Soft shadow (for bright shots), off by default. Stretching the clip only lengthens the hold.',
   assume:['The Baby cutdown cut the title on and off with no fade. I added a short fade and rise to match the lower third. Say "hard cut" if you want the original back.','The 16:9 version sits centred, about the same height as on 9:16, at 75 / 34.5 px. There was no 16:9 song title to copy.','Song names are typed as editors write them (the cutdown used lower case: "acoustic version"). The template doesn\'t change the case.']},
  {id:'fullset',n:4,title:'Full Set / Out Now',sum:'Your original "Full Set, Out Now" card, turned into a template: two cards of two words each in Perandory Semi Condensed, white, the same rise in and out as the original. Now centred on the frame, with motion blur. F1 is the default. F2 shows longer words (Coming Soon, Full Session) still fit.',
@@ -142,14 +142,20 @@ const BLOCKS=[
   files:['Neverywhere_FullSet_9x16_v01.mogrt'],
   controls:'Card 1, top word · Card 1, bottom word · Card 2, top word · Card 2, bottom word · Scale (%), from the centre · Black background (off = over footage).',
   assume:['The plan said "a word list". Instead you type any four words, which also covers Coming Soon. Say if you want a pick list instead.','The original sat a little left of centre. I centred both cards. Say "keep the old spot" to undo.','Words up to about 7 letters fit at 100%. Longer ones need the Scale slider turned down; they don\'t shrink by themselves yet.','Only 9:16. I read this card as a socials piece. Say if full shows need a 16:9 one.','The last 0.2 s is empty, as in the original.']},
- {id:'tex',n:0,title:'Texture test',sum:'Your new test: VHS and scanline texture on the lower third only, the picture behind stays clean. T1 is VHS (scanlines, red and cyan split, grain, soft glow, a small jitter). T2 is scanlines only. T3 is T1 on 9:16. Built from After Effects\' own effects, because the house texture files (CRT lines, 8mm grain) are on the Working drive, which isn\'t plugged into the Mac Studio.',
-  tiles:[['vid','media/T1_vhs_16x9.mp4','T1','VHS, 16:9','Play it to see the jitter. Full speed.','media/T1_vhs_16x9_poster.jpg'],
-         ['img','media/T2.jpg','T2','Scanlines only, 16:9','Quieter. Reads as texture up close.'],
-         ['img','media/T3.jpg','T3','VHS, 9:16','Same as T1 on a social.']],
-  files:['Home project, comps _test_L3_16x9_T1_VHS, _test_L3_16x9_T2_scanlines, _test_L3_9x16_T1_VHS (tests only, not templates yet)'],
-  assume:['Approve = turn the look you like into an on/off Texture switch in the lower third template. Say T1 or T2 in the notes.','Once the Working drive is on this Mac, I can swap in the house CRT line and grain files instead of the built-in effects.']}
+ {id:'tex',n:0,kicker:'Texture looks',title:'T1 and T2, built in',sum:'T1 (VHS: scanlines, red and cyan split, grain, soft glow, a small jitter) and T2 (scanlines only) are now a Texture switch inside the lower third and the song title: Clean, T1 VHS or T2 Scanlines. Clean is the default, so the clean versions are unchanged. Only the graphic gets the texture; the picture behind stays clean.',
+  tiles:[['vid','media/X1_l3_16x9_T1.mp4','X1','Lower third 16:9, T1','Full speed. Play it to see the jitter.','media/X1_l3_16x9_T1_poster.jpg'],
+         ['vid','media/X2_song_9x16_T1.mp4','X2','Song title 9:16, T1','Full speed.','media/X2_song_9x16_T1_poster.jpg'],
+         ['img','media/X3.jpg','X3','Lower third 9:16, T1','Held frame.'],
+         ['img','media/X4.jpg','X4','Song title 16:9, T1','Held frame.'],
+         ['img','media/X5.jpg','X5','Lower third 16:9, T2','Scanlines only.'],
+         ['img','media/X6.jpg','X6','Lower third 9:16, T2','Scanlines only.'],
+         ['img','media/X7.jpg','X7','Song title 9:16, T2','Scanlines only.'],
+         ['img','media/X8.jpg','X8','Song title 16:9, T2','Scanlines only.']],
+  files:['Neverywhere_L3_9x16_v04.mogrt','Neverywhere_L3_16x9_v04.mogrt','Neverywhere_SongTitle_9x16_v02.mogrt','Neverywhere_SongTitle_16x9_v02.mogrt'],
+  controls:'New control in all four: Texture (Clean, T1 VHS, T2 Scanlines). Everything else is unchanged.',
+  assume:['The red and cyan split is a little softer than the first test (T1 on the old card): the switch has to live inside the template, so it is rebuilt with adjustment layers. Say if you want it stronger.','On the song title, the thin Helvetica Light line loses some weight under the scanlines (X2, X7). Say if the song line should skip the texture.','Still built from After Effects\' own effects, not the house texture files, because the Working drive isn\'t on this Mac. They also work on a teammate\'s Mac with no plugins.','Approve here = keep both looks as switches. Notes like "only T1" or "drop T2" are fine.']}
 ];
-const SOON=[['Texture switch','Once you pick T1 or T2, it goes into the lower third as an on/off switch.']];
+const SOON=[];
 const state={};let db=null;
 function verdictOf(b){const d=state[b.id];if(d&&d.verdict)return d.verdict;return b.chat?'approved':'';}
 function counts(){let ok=0,w=0;for(const b of BLOCKS){const v=verdictOf(b);if(v==='approved')ok++;else if(!v)w++;}nOk.textContent=ok;nWait.textContent=w;}
@@ -167,7 +173,7 @@ function applyState(id){const b=BLOCKS.find(x=>x.id===id);const sec=document.get
 function blockHtml(b){const d=state[b.id]||{};const v=verdictOf(b);
   const wide=b.tiles.length<3?' wide':'';
   return `<section class="band block${v==='approved'?' approved':''}" id="${b.id}"><div class="wrap">
-  <div class="bhead"><div><h3>${b.n?'Block '+b.n+' of 4':'Side test'}</h3><h2>${esc(b.title)}</h2><p class="dim">${esc(b.sum)}</p></div><div class="side"><span id="chip-${b.id}">${chip(b)}</span><button type="button" class="tog" data-tog="${b.id}" aria-expanded="false" aria-controls="body-${b.id}">Show</button></div></div>
+  <div class="bhead"><div><h3>${b.kicker?esc(b.kicker):(b.n?'Block '+b.n+' of 4':'Side test')}</h3><h2>${esc(b.title)}</h2><p class="dim">${esc(b.sum)}</p></div><div class="side"><span id="chip-${b.id}">${chip(b)}</span><button type="button" class="tog" data-tog="${b.id}" aria-expanded="false" aria-controls="body-${b.id}">Show</button></div></div>
   <div class="body" id="body-${b.id}">
   <div class="tiles${wide}">${b.tiles.map(tile).join('')}</div>
   <div class="warn"><h3>Assumptions need your eyes</h3><ol>${b.assume.map(a=>`<li>${esc(a)}</li>`).join('')}</ol></div>
@@ -189,6 +195,7 @@ function render(){
  blocks.innerHTML=open.map(blockHtml).join('');
  archive.innerHTML=done.map(blockHtml).join('');
  archwrap.hidden=!done.length;
+ soonwrap.hidden=!SOON.length;
  soon.innerHTML=SOON.map(([t,s])=>`<div><b>${esc(t)}</b><span class="dim">${esc(s)}</span></div>`).join('');
  counts();
 }

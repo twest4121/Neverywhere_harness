@@ -64,3 +64,16 @@ Ty approved the lower third on the review page (https://claude.ai/artifact/S4udG
 - Approve folds a block to its title with a green line. On the next visit approved blocks move to an "Approved" archive section. Tested in headless Chrome with a fake database.
 
 Next action: Ty approves or notes Song title, Full Set and the texture pick on the review page  |  Still unverified: the collapse and archive with a real click on the live page; all MOGRT controls in Premiere
+
+## 2026-12-16 · Texture switch in the lower third and song title (L3 v04, song title v02)
+
+- Each template got a dropdown "Texture" on its controls layer (Clean, T1 VHS, T2 Scanlines), shown in EGP as "Texture (Clean, T1 VHS, T2 Scanlines)". Clean is the default.
+- Three adjustment layers sit right under the controls layer; on the song title they are at the top. From the top:
+  - "Texture": jitter Transform on T1, Venetian Blinds (38 on T1, 28 on T2, 90°, width 4, feather 1), Noise 18 on T1, Glow intensity 0.6 on T1. Its opacity is 0 on Clean.
+  - "Texture: split red" and "Texture: split cyan": blend mode Screen, Transform ±3 px with the same jitter, Shift Channels. Opacity is 55 on T1 and 0 otherwise.
+- Lesson: Venetian Blinds on a Screen adjustment layer punches holes through the original. Keep the blinds only on the top "Texture" layer.
+- The split is a little softer than the first test comps, because the copies now screen over the text instead of sitting under it. I matched it by eye at 55% opacity.
+- Native effects only: no Universe effects and no Mettle VR effect, so the templates work on any Mac.
+- Exported to `MOGRTs/`: `Neverywhere_L3_9x16_v04`, `Neverywhere_L3_16x9_v04`, `Neverywhere_SongTitle_9x16_v02`, `Neverywhere_SongTitle_16x9_v02`. The Texture control was checked in each definition.json. Previews X1 to X8 are on the review page. `hc-design motion` on X2: no findings.
+
+Next action: Ty picks T1 and/or T2 on the review page  |  Still unverified: the Texture dropdown in Premiere (UNTESTED, needs real press); the approve and collapse behaviour with a real click

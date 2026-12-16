@@ -9,7 +9,7 @@ First batch of MOGRTs built in one After Effects home project, `Brand Assets/Nev
 | 2 Lower third | `Neverywhere_L3_9x16_v03`, `_16x9_v03` (Scale from the centre, motion blur) | Approved with notes; notes applied |
 | 3 Song title | `Neverywhere_SongTitle_9x16_v01`, `_16x9_v01` | Waiting on Ty |
 | 4 Full Set / Out Now | `Neverywhere_FullSet_9x16_v01` | Waiting on Ty |
-| Side test: texture | Comps `_test_L3_*_T1_VHS`, `_T2_scanlines` only | Waiting on Ty's T1 / T2 pick |
+| Texture looks | Texture switch (Clean, T1, T2) in L3 v04 and SongTitle v02 | Waiting on Ty |
 
 Build details and every choice: `_00 Project Files_TW/MOGRT_BUILD_LOG.md`.
 
