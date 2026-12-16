@@ -73,6 +73,14 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 dialog img{max-height:90vh;width:auto;margin:auto;border-radius:var(--r-sm)}
 dialog button{margin:var(--s-3) auto 0;display:block}
 footer{color:var(--dim);font-size:var(--t-sm)}
+section.block.approved{box-shadow:inset 4px 0 0 var(--go)}
+section.block.approved:not(.open) .body{display:none}
+section.block.approved:not(.open) .bhead{margin-bottom:0}
+section.block.approved:not(.open) .bhead p{display:none}
+.side{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2)}
+.tog{display:none}
+section.block.approved .tog{display:inline-flex;align-items:center}
+.archhead{border-top:1px solid var(--line);padding-bottom:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -89,6 +97,8 @@ footer{color:var(--dim);font-size:var(--t-sm)}
 </header>
 
 <main id="blocks"></main>
+<section class="band archhead" id="archwrap" hidden aria-labelledby="archtitle"><div class="wrap"><h3>Archive</h3><h2 id="archtitle">Approved</h2><p class="dim">Signed off and moved on. Press Show to open one again.</p></div></section>
+<div id="archive"></div>
 
 <section class="band block">
  <div class="wrap">
@@ -97,7 +107,7 @@ footer{color:var(--dim);font-size:var(--t-sm)}
  </div>
 </section>
 
-<footer class="band"><div class="wrap">Stills and clips are previews from the home After Effects project (<code>Brand Assets/Neverywhere_Home/Neverywhere_Home_v01.aep</code>) over frames from the Telescreens and Coulou finals, with the old bug painted out. Clips run at 12 fps; the real MOGRTs play at full speed. Untested in Premiere until you press them there.</div></footer>
+<footer class="band"><div class="wrap">Stills and clips are previews from the home After Effects project (<code>Brand Assets/Neverywhere_Home/Neverywhere_Home_v01.aep</code>) over frames from the Telescreens and Coulou finals, with the old bug painted out. Clips play at full speed. Untested in Premiere until you press them there.</div></footer>
 
 <dialog id="zoom"><img id="zimg" alt=""><button type="button" id="zclose">Close</button></dialog>
 
@@ -147,11 +157,18 @@ function chip(b){const v=verdictOf(b);if(v==='approved')return '<span class="sta
 function tile(t){const [k,src,tag,name,line,poster]=t;
  const media=k==='vid'?`<video controls loop muted playsinline preload="none" poster="${esc(poster)}" aria-label="${esc(tag)} ${esc(name)} preview clip"><source src="${esc(src)}" type="video/mp4"></video>`:`<img src="${esc(src)}" alt="${esc(tag)}: ${esc(name)}" tabindex="0" data-zoom="${esc(src)}">`;
  return `<div class="tile">${media}<div class="cap"><b>${esc(tag)} · ${esc(name)}</b><span>${esc(line)}</span></div></div>`;}
-function render(){
- blocks.innerHTML=BLOCKS.map(b=>{const d=state[b.id]||{};const v=verdictOf(b);
+const archived=new Set();let firstLoad=true;
+function settleArchive(){archived.clear();for(const b of BLOCKS)if(verdictOf(b)==='approved')archived.add(b.id);}
+function applyState(id){const b=BLOCKS.find(x=>x.id===id);const sec=document.getElementById(id);if(!b||!sec)return;
+ const v=verdictOf(b);const was=sec.classList.contains('approved');sec.classList.toggle('approved',v==='approved');
+ if(v==='approved'&&!was){sec.classList.remove('open');const t=sec.querySelector('[data-tog]');if(t){t.textContent='Show';t.setAttribute('aria-expanded','false');}}
+ const c=document.getElementById('chip-'+id);if(c)c.innerHTML=chip(b);
+ sec.querySelectorAll(`[data-b="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));}
+function blockHtml(b){const d=state[b.id]||{};const v=verdictOf(b);
   const wide=b.tiles.length<3?' wide':'';
-  return `<section class="band block" id="${b.id}"><div class="wrap">
-  <div class="bhead"><div><h3>${b.n?'Block '+b.n+' of 4':'Side test'}</h3><h2>${esc(b.title)}</h2><p class="dim">${esc(b.sum)}</p></div><span id="chip-${b.id}">${chip(b)}</span></div>
+  return `<section class="band block${v==='approved'?' approved':''}" id="${b.id}"><div class="wrap">
+  <div class="bhead"><div><h3>${b.n?'Block '+b.n+' of 4':'Side test'}</h3><h2>${esc(b.title)}</h2><p class="dim">${esc(b.sum)}</p></div><div class="side"><span id="chip-${b.id}">${chip(b)}</span><button type="button" class="tog" data-tog="${b.id}" aria-expanded="false" aria-controls="body-${b.id}">Show</button></div></div>
+  <div class="body" id="body-${b.id}">
   <div class="tiles${wide}">${b.tiles.map(tile).join('')}</div>
   <div class="warn"><h3>Assumptions need your eyes</h3><ol>${b.assume.map(a=>`<li>${esc(a)}</li>`).join('')}</ol></div>
   <div class="act">
@@ -166,7 +183,12 @@ function render(){
    <div class="msg" id="msg-${b.id}" role="status"></div>
   </div>
   <details><summary>Files and controls</summary><div class="in"><ul>${b.files.map(f=>`<li><code>Brand Assets/MOGRTs/${esc(f)}</code></li>`).join('')}${b.controls?`<li>${esc(b.controls)}</li>`:''}</ul></div></details>
-  </div></section>`;}).join('');
+  </div></div></section>`;}
+function render(){
+ const open=BLOCKS.filter(b=>!archived.has(b.id)),done=BLOCKS.filter(b=>archived.has(b.id));
+ blocks.innerHTML=open.map(blockHtml).join('');
+ archive.innerHTML=done.map(blockHtml).join('');
+ archwrap.hidden=!done.length;
  soon.innerHTML=SOON.map(([t,s])=>`<div><b>${esc(t)}</b><span class="dim">${esc(s)}</span></div>`).join('');
  counts();
 }
@@ -177,26 +199,27 @@ async function save(id,patch){
  if(!db){say(id,'Can\'t save here: open this page in Claude while signed in. Your note is still in the box.',true);return;}
  const prev=state[id]||{};const doc={...prev,...patch,block:id,at:today(),done:false};
  try{await db.collection('decisions').doc(id).set(doc);state[id]=doc;say(id,'Saved ✓ '+doc.at);
-  const c=document.getElementById('chip-'+id);if(c)c.innerHTML=chip(BLOCKS.find(b=>b.id===id));
-  document.querySelectorAll(`[data-b="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===doc.verdict)));counts();}
+  applyState(id);counts();
+  if(doc.verdict==='approved'){const sec=document.getElementById(id);if(sec&&sec.getBoundingClientRect().top<0)sec.scrollIntoView({block:'start'});}}
  catch(e){say(id,'Not saved ('+(e&&e.code||'error')+'). Try again; your note is still in the box.',true);}
 }
-blocks.addEventListener('click',e=>{
+document.addEventListener('click',e=>{
  const b=e.target.closest('button');
+ if(b&&b.dataset.tog){const sec=document.getElementById(b.dataset.tog);const o=sec.classList.toggle('open');b.textContent=o?'Hide':'Show';b.setAttribute('aria-expanded',String(o));return;}
  if(b&&b.dataset.v){const id=b.dataset.b;const note=document.querySelector(`[data-note="${id}"]`).value.trim();save(id,{verdict:b.dataset.v,note});return;}
  if(b&&b.dataset.save){const id=b.dataset.save;save(id,{note:document.querySelector(`[data-note="${id}"]`).value.trim()});return;}
  const z=e.target.closest('[data-zoom]');if(z){zimg.src=z.dataset.zoom;zimg.alt=z.alt;zoom.showModal();}
 });
-blocks.addEventListener('keydown',e=>{const z=e.target.closest('[data-zoom]');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zimg.src=z.dataset.zoom;zimg.alt=z.alt;zoom.showModal();}});
+document.addEventListener('keydown',e=>{const z=e.target.closest('[data-zoom]');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zimg.src=z.dataset.zoom;zimg.alt=z.alt;zoom.showModal();}});
 zclose.addEventListener('click',()=>zoom.close());
 zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close();});
-render();
+settleArchive();render();
 (async()=>{try{db=await window.claude?.use?.('db');}catch(e){db=null;}
  if(!db)return;
  db.collection('decisions').onSnapshot(s=>{for(const d of s.docs){const x=d.data();state[d.id]={...x};
-   const c=document.getElementById('chip-'+d.id);if(c)c.innerHTML=chip(BLOCKS.find(b=>b.id===d.id)||{});
-   document.querySelectorAll(`[data-b="${d.id}"]`).forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.v===x.verdict)));
+   applyState(d.id);
    const ta=document.querySelector(`[data-note="${d.id}"]`);if(ta&&document.activeElement!==ta&&!ta.value)ta.value=x.note||'';}
+  if(firstLoad&&!s.metadata?.fromCache){firstLoad=false;settleArchive();render();for(const id in state){const ta=document.querySelector(`[data-note="${id}"]`);if(ta&&!ta.value)ta.value=state[id].note||'';}}
   counts();},()=>{});
 })();
 }
