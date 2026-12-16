@@ -1,6 +1,6 @@
 # Neverywhere · Look and voice (from the interview, approved by Ty 2026-12-16)
 
-Full style guide (draft 1, 2026-12-16): `STYLE_GUIDE.md` and its page https://claude.ai/artifact/4MMothKB8wqcu6xbASQT9h. Where the two differ, the style guide wins.
+Full style guide (draft 1, 2026-12-16): `STYLE_GUIDE.md` and its page https://claude.ai/artifact/4MMothKB8wqcu6xbASQT9h. Where the two differ, the style guide wins (Ty settled six calls on 2026-12-16: text white, no brand swatches, "presents" in Perandory, textures allowed on performance).
 
 > **⚠ Assumptions need your eyes**
 > 1. The type specs below are read from the Title Card + End Card AE project (`Brand Assets/Working Files/Nevery_TT and Endcard.aep`) and are treated as the house standard until the style guide settles them.
