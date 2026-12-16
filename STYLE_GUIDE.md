@@ -1,4 +1,4 @@
-# Neverywhere style guide · draft 1.1 (2026-12-16, Ty's answers folded in)
+# Neverywhere style guide · draft 1.2 (2026-12-16, Ty's answers folded in)
 
 Page (for Ty, Fabi, Tia): https://claude.ai/artifact/4MMothKB8wqcu6xbASQT9h
 Read from: the Telescreens and Coulou finals, G-DRIVE `Brand Assets/`, the project scan (`_research/2026-12-16_project-scan.md`) and the interview. Nothing on the G-DRIVE was changed. Page source and frames: project files `neverywhere-harness/style-guide/` (frames stay out of git).
@@ -9,6 +9,8 @@ Read from: the Telescreens and Coulou finals, G-DRIVE `Brand Assets/`, the proje
 3. **Bug:** top right. Ty: "For the full shows, I like it in the top right. I think sometimes for the full shows, we may move it, but if we move it, it would be in the position of the [Coulou] show" (bottom right, larger).
 4. **"Neverywhere presents":** Ty: "I would like that to be in the Perandori font." The Bodoni layer is retired.
 5. **Texture:** Ty: "we can have textures on performance as well... we want performance footage from the A camera to feel clean most of the time, but we would like to be able to cut around and add texture to our other cameras and to even the A camera at times if needed."
+7. **First MOGRTs:** Ty: "I want to start with the bug, the lower thirds... and the song title, artist, song title. It'd be cool to also do the full set out now card."
+8. **LUTs:** Ty: "I have a couple of LUTs that I use that are the base for the A camera, which I will record and send through... I would hope to ultimately lock in a LUT and a style that we're liking for each of our cameras from all of our different shooters."
 6. **Colour:** Ty: "we don't really have any color swatches yet, so we're kind of looking at what the frame looks like... all of our text has been white."
 
 ## Signature: the room is the brand (settled)
@@ -44,16 +46,19 @@ Feel (R4.2): raw, intimate, homegrown, a touch of polish, personal. Same Brookly
 ## Colour
 - No brand swatches. All text is white; black only as a ground for cards.
 - The colour is whatever the frame looks like that night: each show's light (Telescreens red and amber, Coulou teal and candles), judged by eye.
-- Grade: Log→Rec709 LUT per camera, then one "showtime" grade per show, in Resolve on the work computer. Skin stays natural.
+- A camera: Ty's base LUTs (Ty to send). Other cameras: several LUTs in testing; goal is one locked LUT and look per shooter's camera, once every shooter's camera is known.
+- Per show: a "showtime" grade sets that night's light. All grading in Resolve on the work computer. Skin stays natural.
 
 ## Graphics kit (built in AE on the Mac Studio, handed to Premiere as MOGRTs)
+First batch (Ty, 2026-12-16): the bug, the lower third, the song title, the Full Set / Out Now card.
+
 | Graphic | Now | Next |
 |---|---|---|
 | The bug | PNG + .ai | MOGRT with three positions: 9:16 top right, 16:9 top right, 16:9 Coulou (bottom right, larger) |
 | Neverywhere presents | Rendered .mov (has a Bodoni layer) | Rebuild in Perandory only; AE comp "neverywhere presents 2" |
 | Show title (artist + subtitle) | Built by hand | Template with artist and subtitle fields |
 | Song title | Built by hand in Premiere | MOGRT: artist, song, version |
-| Lower third | `Neverywehre_L3s.mogrt` | Rename (typo) |
+| Lower third | `Neverywehre_L3s.mogrt`: 9:16 (1080×1920), 23.976, 5 s; fields name (Perandory SC 140), role (Helvetica Light 82), both positions, an unlabelled slider | Add a 16:9 version, label the slider, fix the name typo |
 | Captions | By hand | Premiere caption style |
 | Full Set / Out Now / Coming Soon | Rendered .mov | MOGRT with a word list |
 | End card | By hand | Template once the site handle is settled; remove the Spotify CTA comps |
@@ -90,5 +95,4 @@ Top question and the table: `WORKFLOW.md`. Graphics, MOGRTs, this guide: Mac Stu
 1. Site handle: neverywhere.co (Telescreens credits, "Coming soon") or neverywhere.fm (Instagram, bby CTA)?
 2. Quotex: second brand font, or a bby one-off?
 3. Which "never" looks are right?
-4. Is one LUT "the Neverywhere grade", or one per show?
-5. Which three graphics become MOGRTs first? Proposed: the bug, the song title, the Full Set / Out Now card.
+4. Every shooter's camera (make and model), and Ty's A-camera base LUTs.
