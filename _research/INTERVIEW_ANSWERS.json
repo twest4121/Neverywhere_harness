@@ -139,6 +139,32 @@
      "open": false
     }
    }
+  },
+  "6": {
+   "done": true,
+   "answers": {
+    "R6.1": {
+     "q": "Where do your Neverywhere references live now?",
+     "a": "For now, there are things in the Motion Library reference wall that I can select and bring over for examples of Neverywhere references.",
+     "open": false
+    },
+    "R6.2": {
+     "q": "What buckets would you sort them into?",
+     "a": "I think we would have examples for:\n* title cards\n* lower thirds\n* camera and framing\n* social cutdown, like ideas and concepts\n* interview setups",
+     "open": false
+    },
+    "R6.3": {
+     "q": "Own reference wall, or a Neverywhere tab on the Motion Library's?",
+     "a": "I think the Motion Library can just have an everywhere. We can have tags where I'm tagging something as \"could be for an everywhere,\" and I guess we can have a tab for it as well.",
+     "open": false,
+     "note": "'an everywhere' = Neverywhere (dictation)"
+    },
+    "R6.4": {
+     "q": "Where does the PostHaste template live? Is it the 01-05 layout?",
+     "a": "I may have to find the post-haste template for you. If you can't find it now,.",
+     "open": true
+    }
+   }
   }
  }
 }

@@ -99,3 +99,24 @@ Ty, same message, on how to learn the look:
 
 **R5.4 · Do Fabi, Tia or others touch these files?**
 > "I think we will have Fabi and Tia, and maybe some of our future editors, also touch these files and use them. I potentially may share the harness with Fabi, so parts of these things that we're building for the harness should be shareable."
+
+## Round 6 · References
+
+Ty answered in one message; filed by question, word for word. "an everywhere" is dictation for "Neverywhere".
+
+**R6.1 · Where do your Neverywhere references live now?**
+> "For now, there are things in the Motion Library reference wall that I can select and bring over for examples of Neverywhere references."
+
+**R6.2 · What buckets would you sort them into?**
+> "I think we would have examples for:
+> * title cards
+> * lower thirds
+> * camera and framing
+> * social cutdown, like ideas and concepts
+> * interview setups"
+
+**R6.3 · Own reference wall, or a Neverywhere tab on the Motion Library's?**
+> "I think the Motion Library can just have an everywhere. We can have tags where I'm tagging something as "could be for an everywhere," and I guess we can have a tab for it as well."
+
+**R6.4 · Where does the PostHaste template live? Is it the 01–05 layout?**
+> "I may have to find the post-haste template for you. If you can't find it now,."  (open: searching the Mac Studio for it)
