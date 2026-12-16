@@ -120,3 +120,18 @@ Next action: Ty tests v06/v03 in Premiere and sends the T1 reference | Still unv
 - The tight scan line texture (NW_TEX_plugin_scan_VHS_matte_9x16_v02_tight.mp4) is only in _lt_v7. It is not in the v07 MOGRTs yet.
 
 Next action: Ty tests v07 in Premiere and decides whether the tight scan line texture goes into the MOGRTs | Still unverified: v07 in Premiere (UNTESTED, needs real press)
+
+## 2026-12-16 Lower third v08: "Logo scan look" switch (Ty: "the logo mark ... I want to use for lower thirds as well")
+- Source: NW_Opener_LogoScan_9x16_test (id 5922), built natively: Venetian Blinds 30 / 4 / 0.5, Gaussian 0.8, Glow (threshold 55, radius 23, intensity 0.6), cut on/off flicker. Its uni.VHS and S_ScanLines layers are left out: they need plugins, and S_ScanLines draws nothing on its own.
+- New checkbox on Style Controls, "Logo scan look", exposed as "Logo scan look (cut on/off, scan lines, glow)". Off = v07 behaviour.
+- When it is on:
+  - A new adjustment layer "Logo scan look (cut on/off + glow)" (under the Texture layers) turns on scan lines, softening and glow.
+  - Name and Role stop sliding (position holds key 2).
+  - The Rule's trim draw-on/off holds full.
+  - Name, Rule and Role each cut on from their own start (0 / 0.21 / 0.42 s) with the on pattern 0,100,25,100. All three cut off over the last 4 frames (100,30,100,0), with a light flicker (12 fps, 0-18%).
+- Bug found and fixed in the loop: before a layer's in-point, the frame index went negative and Role's opacity expression broke. Clamped with Math.max(0, ...).
+- Checked on 9:16 and 16:9 with Kevin Holliday / ARTIST. Equal gaps from v07 still hold.
+- Exported L3_9x16_v08 and L3_16x9_v08: 8 controls, defaults "Artist Name"/"ROLE". Sheet: review/media/L1_logo_look.jpg (L1-L3). Clip: L4_logo_look_9x16.mp4.
+- The AE project is not saved by me: it also holds another thread's unsaved work, so Ty saves it.
+
+Next action: Ty saves the AE project, views L4, tests v08 in Premiere | Still unverified: v08 in Premiere (UNTESTED, needs real press)
