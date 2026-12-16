@@ -114,6 +114,31 @@
      "open": true
     }
    }
+  },
+  "5": {
+   "done": true,
+   "answers": {
+    "R5.1": {
+     "q": "One track per show, or split by output?",
+     "a": "For the project and the rules, we should have one After Effects and Premiere project 1. For each project, we should be making sure we're using our workflows and pipelines with PostHaste to create the folder structure of our After Effects and Premiere Pro files. Within those files, we'll have sequences that are splitting everything by output.",
+     "open": false
+    },
+    "R5.2": {
+     "q": "AI-made material: allowed, and where?",
+     "a": "Neverywhere can use AI-made material, and that is fine.",
+     "open": false
+    },
+    "R5.3": {
+     "q": "Artists' likeness and music?",
+     "a": "Yes, we can use the footage, the artist likeness, and the music for our handles.",
+     "open": false
+    },
+    "R5.4": {
+     "q": "Do Fabi, Tia or others touch these files?",
+     "a": "I think we will have Fabi and Tia, and maybe some of our future editors, also touch these files and use them. I potentially may share the harness with Fabi, so parts of these things that we're building for the harness should be shareable.",
+     "open": false
+    }
+   }
   }
  }
 }

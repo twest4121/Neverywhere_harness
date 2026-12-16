@@ -85,3 +85,17 @@ Ty, same message, on how to learn the look:
 
 **R4.4 · What must it never look like? Is one of the LUTs the Neverywhere grade?**
 > "For "What must it never look like?", I'm not really sure."  (open; the LUT part was not answered)
+
+## Round 5 · Projects and hard rules
+
+**R5.1 · One track per show, or split by output?**
+> "For the project and the rules, we should have one After Effects and Premiere project 1. For each project, we should be making sure we're using our workflows and pipelines with PostHaste to create the folder structure of our After Effects and Premiere Pro files. Within those files, we'll have sequences that are splitting everything by output."
+
+**R5.2 · AI-made material: allowed, and where?**
+> "Neverywhere can use AI-made material, and that is fine."
+
+**R5.3 · Artists' likeness and music?**
+> "Yes, we can use the footage, the artist likeness, and the music for our handles."
+
+**R5.4 · Do Fabi, Tia or others touch these files?**
+> "I think we will have Fabi and Tia, and maybe some of our future editors, also touch these files and use them. I potentially may share the harness with Fabi, so parts of these things that we're building for the harness should be shareable."
