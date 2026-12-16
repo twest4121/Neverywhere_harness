@@ -106,3 +106,17 @@ Next action: Ty tests v05 in Premiere and approves or notes on the review page |
 - Review page v9: block "MOGRT pass 2", tags X9 to X13.
 
 Next action: Ty tests v06/v03 in Premiere and sends the T1 reference | Still unverified: v06/v03 in Premiere (UNTESTED, needs real press); T1 strength until Ty's reference arrives
+
+## 2026-12-16 Lower third v07: equal gap around the bar (Ty: "i want equal spacing")
+- New slider on Style Controls, "Gap" (9:16 default 11, 16:9 default 8, in Lockup units), exposed in the MOGRT as "Gap (name to bar = bar to role)". The control is listed first, because EGP adds controls to the top of the list.
+- Rule position expression: the name's resting bottom edge (from its source rect, anchor, scale and position key 2), plus Gap, plus half the stroke width.
+- Role line position expression: the role's resting top edge goes to the rule, plus half the stroke, plus Gap.
+- Applied to NW_L3_9x16 (3465), NW_L3_16x9 (3523) and Ty's _lt_v7 > Pre-comp 1 (5601).
+- Measured at rest (2.5 s), name-to-bar / bar-to-role gaps in px:
+  - 9:16: 11/11 Kevin Holliday, 11/11 Bo, 5/5 long name (the lockup auto-fit scales the gap with everything else).
+  - 16:9: 5/6 Kevin Holliday, 5/6 Bo, 5/5 accents.
+  - First and last frames are still empty.
+- Exported L3_9x16_v07 and L3_16x9_v07. Defaults "Artist Name"/"ROLE" checked. Copied to `_00 Project Files_TW/MOGRTs/`. Sheet: review/media/G1_equal_gap.jpg (G1-G5).
+- The tight scan line texture (NW_TEX_plugin_scan_VHS_matte_9x16_v02_tight.mp4) is only in _lt_v7. It is not in the v07 MOGRTs yet.
+
+Next action: Ty tests v07 in Premiere and decides whether the tight scan line texture goes into the MOGRTs | Still unverified: v07 in Premiere (UNTESTED, needs real press)
