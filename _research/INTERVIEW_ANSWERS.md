@@ -169,3 +169,19 @@ Ty answered in one message (2026-12-16, 11:47 AM ET); filed by question, word fo
 
 **R8.4 · Which can wait?**
 > "I think we can wait to create other directors later."
+
+## Round 9 · Time and money
+
+Ty answered in one message (2026-12-16, 11:59 AM ET); filed by question, word for word.
+
+**R9.1 · Where are we spending money on this project, and which subscriptions are we tracking?**
+> "Not sure for the first question."  (open)
+
+**R9.2 · Weekly budget for paid AI runs, or a cap to ask before?**
+> "No budget for this innovation round. I don't know."  (open: no budget set; until Ty sets one, ask before any paid run)
+
+**R9.3 · What may run on its own, and what should wait?**
+> "We'll decide what may run on its own as we keep working."  (open)
+
+**R9.4 · Cloud or Mac Studio only for scheduled runs?**
+> "Scheduled runs can happen in the cloud. Yes,"

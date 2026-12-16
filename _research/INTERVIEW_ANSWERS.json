@@ -220,6 +220,31 @@
      "open": false
     }
    }
+  },
+  "9": {
+   "done": true,
+   "answers": {
+    "R9.1": {
+     "q": "Where are we spending money on this project, and which subscriptions are we tracking?",
+     "a": "Not sure for the first question.",
+     "open": true
+    },
+    "R9.2": {
+     "q": "Weekly budget for paid AI runs, or a cap to ask before?",
+     "a": "No budget for this innovation round. I don't know.",
+     "open": true
+    },
+    "R9.3": {
+     "q": "What may run on its own, and what should wait?",
+     "a": "We'll decide what may run on its own as we keep working.",
+     "open": true
+    },
+    "R9.4": {
+     "q": "Cloud or Mac Studio only for scheduled runs?",
+     "a": "Scheduled runs can happen in the cloud. Yes,",
+     "open": false
+    }
+   }
   }
  }
 }
