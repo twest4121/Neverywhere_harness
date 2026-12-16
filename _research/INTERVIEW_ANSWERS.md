@@ -185,3 +185,17 @@ Ty answered in one message (2026-12-16, 11:59 AM ET); filed by question, word fo
 
 **R9.4 · Cloud or Mac Studio only for scheduled runs?**
 > "Scheduled runs can happen in the cloud. Yes,"
+
+## Round 10 · Out of bounds
+
+**R10.1 · Never email, DM or post anything (incl. Neverywhere Instagram, YouTube, messages to artists and venues) unless Ty says so for that case?**
+> "1. Yes."
+
+**R10.2 · Anything Claude must never touch, move or delete?**
+> "2. No."
+
+**R10.3 · Anything Claude should never decide alone?**
+> "3. No."
+
+**R10.4 · Any people or accounts never to contact or use?**
+> "4. No."

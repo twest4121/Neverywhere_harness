@@ -245,6 +245,31 @@
      "open": false
     }
    }
+  },
+  "10": {
+   "done": true,
+   "answers": {
+    "R10.1": {
+     "q": "Never email, DM or post anything (incl. Neverywhere Instagram, YouTube, messages to artists and venues) unless Ty says so for that case?",
+     "a": "1. Yes.",
+     "open": false
+    },
+    "R10.2": {
+     "q": "Anything Claude must never touch, move or delete?",
+     "a": "2. No.",
+     "open": false
+    },
+    "R10.3": {
+     "q": "Anything Claude should never decide alone?",
+     "a": "3. No.",
+     "open": false
+    },
+    "R10.4": {
+     "q": "Any people or accounts never to contact or use?",
+     "a": "4. No.",
+     "open": false
+    }
+   }
   }
  }
 }
