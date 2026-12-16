@@ -43,3 +43,26 @@ The other cameras are (open).
 
 **R2.4 · Is anything made by hand?**
 > "Currently, nothing is really made by hand. Only."
+
+## Round 3 · Where things are now
+
+Asked in two messages (the G-DRIVE survey answered part of it first); Ty answered in one message, filed by question, word for word.
+
+**R3.1 · Does anything Neverywhere live outside the G-DRIVE?**
+> "For round 3, almost everything is in that G-DRIVE for now."
+
+**R3.2 · Should anything come over from the Motion Library?**
+> "I wanted to link the Motion Library because I think there will be tools from there that we will want to bring in. The Kulu cutout tool is one of them. I haven't really built any MoGarts yet, so that's it for now."
+
+**R3.3 · Footage, audio and project files stay on the G-DRIVE and out of git. OK?**
+> "For number 3, let's keep all footage, audio, and project files on the G-DRIVE and out of Git, so the repo only knows code, notes, rules, and small templates. That sounds correct."
+
+**R3.4 · Is Brand Assets on the G-DRIVE the brand source, and is that .otf the Neverywhere font?**
+> "Yes, there are fonts and things and brand assets on the G-DRIVE. There are fonts in there that show what we should use as the Neverywhere font."
+
+Which file is the Neverywhere font is (open) until the style guide reads Brand Assets.
+
+**R3.5 · Is the existing `ty_claude_workspace/Neverywhere_Series` folder an earlier start, or separate?** (open, not answered yet)
+
+**Ty's note on next steps (same message):**
+> "I think one of the first steps we'll want to do once everything is set up here is to build out a style guide."
