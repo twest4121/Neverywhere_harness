@@ -1,7 +1,6 @@
 # Photo Rush: reference and lab (started 2026-12-16)
 
 > ⚠ Assumptions need your eyes
-> 1. "My other competition" read as "my other composition": `MC - Photo Rush`, the comp open in AE on the Mac Studio. Confirm.
 > 2. The lab is its own folder (`Brand Assets/Photo Rush Lab/`), not inside `Neverywhere_Home_v01.aep`. Say if it should move.
 > 3. "The motion you love" read as the whole piece (cascade + waves + mirror + photo burst), not one part.
 > 4. Template type (MOGRT with ~6 media fields vs. an AE template comp duplicated per show) is Ty's call after E1.
@@ -35,4 +34,4 @@ Review page: https://claude.ai/artifact/Gbb915HktXfR4hHXXPEDbJ (source `review/p
 Media 1-6 · Columns · Rows · Stagger (frames) · Hold (frames) · Fill order · Waves · Mirror on/off · Edge look (Clean/Rough/Stroke) · Flash at end on/off.
 
 ## Settled
-(none yet)
+- 2026-12-16: the comp is `MC - Photo Rush` (Ty sent a screenshot of it open in AE).
