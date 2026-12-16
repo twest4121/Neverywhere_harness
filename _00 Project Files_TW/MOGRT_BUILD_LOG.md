@@ -58,3 +58,9 @@ Ty approved the lower third on the review page (https://claude.ai/artifact/S4udG
 - Checked: default clip at full speed (F1). Long words Coming / Soon and Full / Session (F2) leave margins of 151 and 111 px. `hc-design motion`: one P2 for black from 3.80 to 3.97 s, which is the original's empty tail; kept.
 - Preview comps `_pv_FullSet_9x16` and `_test_FullSet_long` are in _preview (not exported).
 - UNTESTED, needs real press: typing words and the background checkbox in Premiere.
+
+## 2026-12-16 · Review page: approved blocks collapse and archive
+
+- Approve folds a block to its title with a green line. On the next visit approved blocks move to an "Approved" archive section. Tested in headless Chrome with a fake database.
+
+Next action: Ty approves or notes Song title, Full Set and the texture pick on the review page  |  Still unverified: the collapse and archive with a real click on the live page; all MOGRT controls in Premiere
