@@ -1,9 +1,10 @@
 {
   "owner": "TW",
   "apps": [
-    "after-effects"
+    "after-effects",
+    "premiere-pro"
   ],
-  "_apps_note": "R2.2: Premiere (edit string-out), DaVinci Resolve (grade, on Ty's work computer), After Effects (MOGRTs and motion templates). Only after-effects turns on a core module (harness-ae); Premiere and Resolve are listed here as notes.",
+  "_apps_note": "R2.2: Premiere (edit string-out), DaVinci Resolve (grade, on Ty's work computer), After Effects (MOGRTs and motion templates). after-effects turns on harness-ae.",
   "layout": {
     "external_media": "/Volumes/G-DRIVE PROJECT/Personal Projects/Neverywhere Series",
     "posthaste_template": "~/Library/Application Support/Digital Rebellion/Post Haste/Templates/Neverywhere_PP_AE.pht"
