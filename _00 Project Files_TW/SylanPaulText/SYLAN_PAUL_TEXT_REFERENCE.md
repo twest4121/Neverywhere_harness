@@ -40,3 +40,12 @@ Then compose: a "text pack" doc showing all on one sequence.
 Plugins seen (Universe Analog, Sapphire Flicker/Shake/FilmDamage, Magic Bullet Film, Universe Unmult) stay as references only; the templates use native effects so they open on a teammate's Mac.
 
 UNTESTED, needs real press: nothing built yet.
+
+## 2026-12-16 Test L1: v5 name-card look on the logo (Ty: "lock in the right font for the brand, choose the style effect, then composition in my opener project... put onto a logo")
+- Brand font locked: **Perandory Semi Condensed** (style guide, already settled; it's the opener's font). Logo: `nevery logo_02.png` (white wordmark, already in the home project).
+- Built in `Neverywhere_Home_v01.aep`, folder `05 Neverywhere Presents` (Ty's opener comp `MC - Neverywhere Intro` left untouched):
+  - `NW_Opener_Logo_src_9x16` (id 5908): logo at 100% centred y=900, "PRESENTS" Perandory Semi Condensed 46 px, tracking 180, #E6E6E6, y=1030.
+  - `NW_Opener_LogoScan_9x16_test` (id 5922), 1080x1920, 23.976, 2.5 s: black solid + the src comp with **native** effects: Venetian Blinds "Scan lines" (completion 30, direction 90, width 4, feather 0.5), Gaussian Blur "Soften" 0.8, Glow "Soft glow" (threshold 55%, radius 23, intensity 0.6). Opacity expression: stepped flicker-on over 4 frames (0/100/25/100), light random flicker at 12 fps (up to -18%, mimics S_Flicker amp 0.7), stepped flicker-off over the last 4 frames.
+- Proof: `review/media/sylanpaul_text/L1_vs_C.jpg`, `L1_logo_scan_test.mp4` (out of git).
+- Project NOT saved: it already had unsaved changes from earlier work, so Ty saves it.
+- UNTESTED, needs real press: Ty plays it in AE and judges strength of lines/glow/flicker.
