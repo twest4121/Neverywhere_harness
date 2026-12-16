@@ -1,0 +1,4 @@
+.claude/settings.local.json
+.claude/harness-core.root
+**/index.local.html
+.DS_Store

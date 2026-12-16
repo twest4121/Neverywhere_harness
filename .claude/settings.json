@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "ty-harness": {
+      "source": {
+        "source": "github",
+        "repo": "twest4121/harness-core"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "harness-core@ty-harness": true
+  }
+}
