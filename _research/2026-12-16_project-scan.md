@@ -4,15 +4,15 @@ Read-only scan for the style guide. I did **not** open After Effects or Premiere
 
 > **⚠ Assumptions need your eyes**
 > 1. I used the newest real project for each show and skipped the Auto-Save copies: `Neverywhere_Telescreens_TW_1.prproj`, `Neverywhere_Coulou_TW_1.prproj` and `Neverywhere_Kevin Holliday 02_TW_1.prproj`. **Decision:** are those the right "master" projects?
-> 2. My script couldn't read the size and colour of text layers, because they're stored in a binary format. Font names and the words on screen did come through. **Decision:** is it OK to get sizes and colours later by opening the projects in AE or Premiere (that needs your go), or from screenshots of the finals?
-> 3. Sequences whose names end in "(Resolve)", plus the folder `03 Exports/For Color/Colored_v2`, suggest the colour grade is done in DaVinci Resolve and brought back into Premiere. There are no `.drp` Resolve project files on the drive. **Decision:** confirm this is the colour workflow, and say where the Resolve projects live.
+> 2. Text sizes and colours in **After Effects** are now read (see "Type specs from After Effects" below). **Premiere** text sizes and colours are still unread: Premiere can't be scripted from here, and I didn't open it. **Decision:** is reading Premiere text from screenshots of the finals good enough?
+> 3. ~~Is colour done in Resolve?~~ **Settled (Ty, 2026-12-16):** "I do grade in Resolve… It's on my work computer… That's where those files live."
 > 4. The Coulou, Kevin Holliday and Syte `.aep` files are all exactly 8,409,401 bytes and contain the same 34 comps. They look like one shared starter template (from "RDT-Master-Editing Techniques") that was never changed for those shows. **Decision:** should this become the official Neverywhere AE starter?
 
 ## Fonts
 
 | Font | Where it's used | Installed on the Mac | Source files |
 |---|---|---|---|
-| **Perandory** (Semi Condensed) | Main title and display type: Telescreens titles and lower thirds (7 text layers), Coulou title (2), the Title Card / End Card AE project | Only `~/Library/Fonts/PerandorySemiCondensed.otf` | Neverywhere shared drive (Google Drive) → `Fonts/Perandory-Display-Type/`: Regular, Condensed, Semi-Condensed `.otf` files and web fonts. **Regular and Condensed are not installed.** |
+| **Perandory** (Semi Condensed) | Main title and display type: Telescreens titles and lower thirds (7 text layers), Coulou title (2), the Title Card / End Card AE project | All three weights since 2026-12-16 (Ty's OK): `PerandorySemiCondensed.otf`, plus `Perandory-Regular.otf` and `Perandory-Condensed.otf`, copied into `~/Library/Fonts` | Neverywhere shared drive (Google Drive) → `Fonts/Perandory-Display-Type/`: Regular, Condensed, Semi-Condensed `.otf` files and web fonts. **Regular and Condensed are not installed.** |
 | **Gilroy** (Light, ExtraBold, SemiBold) | Coulou: one text layer in Gilroy-Light | Yes: Light, ExtraBold, SemiBold | Shared drive → `Fonts/gilroy-font/Gilroy-FREE` |
 | Helvetica and Helvetica-Bold | Telescreens credits roll (names and roles) | System font | n/a |
 | Bodoni 72 Oldstyle (BodoniSvtyTwoOSITCTT-Book) | Telescreens: 2 text layers; also in End Card 01 | System font | n/a |
@@ -148,3 +148,29 @@ Folder tree that `Neverywhere_PP_AE` creates (names only):
 2. Typos: "Nick_slects" and "Talent  Showtime" (with two spaces).
 3. It has a "Spotify Assets" folder.
 4. Mara, Nick, Fabi and A-Cam are named in the footage bins. Those names will change as the crew changes, so the bins may be better named by camera role.
+
+## Type specs from After Effects (opened in the app, 2026-12-16)
+
+How I did it: with Ty's OK, I opened the **scratch copies** of the projects in After Effects 2027, not the G-DRIVE files. Opening an older project makes AE treat it as a new, untitled one, so nothing could be saved over a real file. I closed each with "don't save". The originals on the drive kept their dates and sizes. I didn't relink anything.
+
+- **Telescreens `.aep`**: 83 comps and 617 layers, but **no text layers at all**. It's all footage and shape layers: photo rush and grid, Super8 + footage, textures, stars. Its text lives in Premiere and in the Title Card / End Card project.
+- **Coulou `.aep`**: no text layers; it's the untouched starter template.
+- **Title Card + End Card `.aep`** (`Brand Assets/Working Files/Nevery_TT and Endcard.aep`): 20 text layers.
+
+| Graphic (comp) | Comp | Font | Size | Tracking | Leading | Colour | Extras |
+|---|---|---|---|---|---|---|---|
+| **Neverywhere presents** | 1920×1080 @ 23.976 | Perandory-SemiCondensed, stacked over a Bodoni 72 copy of the same words | 78 | 0 | 208 | Off-white #E6E6E6 (Bodoni copy white) | 5–6 text animators; Deep Glow + S_Flicker on the Bodoni layer |
+| **Full Set, Out Now** | 1080×1920 @ 30 | Perandory-SemiCondensed, one word per layer (FULL / SET, then OUT / NOW) | 43 and 49 | 0 | 33 | White | Words stacked tight and centred, all caps |
+| **Lower third: Neverywhere_L3s** | 1080×1920 @ 23.976 | Name: Perandory-SemiCondensed, all caps. Role ("ARTIST"): Helvetica-Light | 140 / 82 | 20 / 0 | 33 | White | Drop shadow; thin rule under the name; role sits right-aligned under it; "Style Controls" layer |
+| End card / CTA: "neverywhere.fm", "hang", "stay tuned for the next" | 1920×1080 @ 23.976 | Quotex | 72 / 320 / 74 | 0 | 59–354 | White | Plain cards |
+| End card flip cover: "song title: sshhh", "Artists: bby" | 1920×1080 @ 24 | Quotex | 59 | -25 | 64 | White | 2 animators |
+| Spotify leftovers: LowerThird_1/2, LowerThird_wSubheader ("Lola Brooke", "Baby Tate", "EQUAL AMBASSADOR"), "Now on Spotify", "Only on", Partnership Lockup | 1080×1080 and 1080×1920 @ 24 | CircularSpotifyText, SpotifyMix | 37–90 | -40 to 0 | 47–90 | White, Spotify mint #80D6C2 | **Not Neverywhere. Remove before this becomes a template.** |
+
+What the look boils down to (frames at `scratchpad/frames/*_sheet.png`, not committed):
+- White Perandory caps on black, centred and stacked. Small "presents" under a wide "NEVERYWHERE".
+- Lower third: name over a hairline rule, with a small sans role tucked under its right end.
+- Colour is almost only white or off-white. No brand colour shows up yet apart from the Spotify mint leftovers.
+- Quotex shows up on the bby end cards and CTA ("neverywhere.fm"). Is it a second brand font, or a bby-show one-off? **Ty to say.**
+- The site handle differs: "neverywhere.co" in the Telescreens credits vs "neverywhere.fm" on the CTA card. **Ty to say which is current.**
+
+Premiere text (from the earlier file read; sizes and colours not read): Perandory-SemiCondensed titles, Gilroy-Light (Coulou), and Helvetica / Helvetica-Bold for the credits roll.
