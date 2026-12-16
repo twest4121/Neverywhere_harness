@@ -97,3 +97,12 @@ Next action: Ty opens both v05 files in Premiere, types a long and a short name,
 - 2026-12-16 Settled: right margin = right-aligned (Ty: "yes"). Ty is testing v05 in Premiere.
 
 Next action: Ty tests v05 in Premiere and approves or notes on the review page | Still unverified: v05 in Premiere (UNTESTED, needs real press)
+
+## 2026-12-16 MOGRT pass 2: lower third v06, song title v03 (Ty's Premiere notes)
+- Exit bug: on 16:9 the name/role keyframes travelled 84/52.5 units, less than text height plus matte, so the letter tops and accent marks stayed inside the mask after the out. Fix: a position expression scales the keyed travel so it equals (text height + 27.5) x layer scale, for both the in and the out. The last frame is checked to have 0 white pixels on both sizes with "Beyoncé Ñoño Ångström".
+- The song title fades out, so it has no leftover marks; it was checked with accents.
+- T1, in all four comps: jitter (random-0.5)*2 → *0.5; split offset ±3 → ±1, opacity 55 → 30; scanline completion 38 → 52. T2 is unchanged.
+- Exported: L3_9x16_v06, L3_16x9_v06, SongTitle_9x16_v03, SongTitle_16x9_v03. Defaults checked in definition.json. Copied to `_00 Project Files_TW/MOGRTs/`.
+- Review page v9: block "MOGRT pass 2", tags X9 to X13.
+
+Next action: Ty tests v06/v03 in Premiere and sends the T1 reference | Still unverified: v06/v03 in Premiere (UNTESTED, needs real press); T1 strength until Ty's reference arrives
