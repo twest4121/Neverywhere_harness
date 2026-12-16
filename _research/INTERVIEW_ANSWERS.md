@@ -120,3 +120,30 @@ Ty answered in one message; filed by question, word for word. "an everywhere" is
 
 **R6.4 · Where does the PostHaste template live? Is it the 01–05 layout?**
 > "I may have to find the post-haste template for you. If you can't find it now,."  (open: searching the Mac Studio for it)
+
+## Round 7 · Decisions you make often
+
+Ty answered in one message (2026-12-16, 11:41 AM ET); filed by question, word for word.
+
+**R7.1 · After a show, what do you decide on?**
+> "After the show, we decide that we would like to try to cut together the full show. We decide upon what songs and what moments were the best to make short edits of.
+>
+> For the short edits, we typically like one that starts right into the music. That's a 30-second, 45-second edit that is just high-energy, dynamic, and then immediately showcases the music, the artist, in this Neverywhere setting. That's one of the hero short edit cutdowns we always look for. We also always want to find moments in our interviews, with fans, and with the artists themselves that are captivating moments and sound bites."
+
+**R7.2 · Review cuts on a page, or in Premiere / Frame.io?**
+> "Number 2: I think it's great. I like how we're working with pages. If we're cutting things in Premiere, I can review them right in Premiere, so there's no need to make a page and push it. I do like how we have pages set up, and if there's something we are trying to test (like we're using a new effect or talking about storyboarding out a new idea), we should be using pages for that. Our pages should always follow our page style rules that we have for our core harness.
+>
+> I know that for our BlackRock City project, we started building out a Frame.io-type review page where we can storyboard things out and review things like a Frame.io interface. Something like that may also come in handy here."
+
+**R7.3 · Can Fabi or Tia pick and comment too?**
+> "Yes, Fabian and Tia should be able to pick and comment too. For now, I think it would be nice to have a place where, with setups, we can denote who is leaving a comment and leaving a note on something, as we do want to make this a collaborative workspace."
+
+**R7.4 · Before a show, anything to plan or approve?**
+> "Before a show, we kind of just think about what the vibe of the artist is. We try to plan around how we're going to set up and design the studio space that we're shooting in. We do have ambitions of doing a little more set designing and getting creative with the artist if it's to create something that speaks to their current project, their current tour, shows that they're working on, or just anything they're wanting to highlight that night.
+>
+> Do make a flyer in a trailer for the show, which the format of the trailer is, and which also acts as the flyer on socials, just using a clip out of the artist's video, a music video of theirs, showing that. We have a separate flyer design that we also make on occasion."
+
+**Side answers in the same message**
+- Grading: "I do grade in Resolve. I don't have Resolve on my Mac Studio. It's on my work computer, and so I do all the grading there. That's where those files live."
+- Fonts, scan, push, AE: "You should install the rest of the family in the Mac Studio. Yes, you can scan the project. Yes, you can push the project scan notes. That sounds good, and I will save and close the press test project in After Effects so you can work in it now."
+- R6.4 PostHaste template (found on the Mac, not Ty's words): `~/Library/Application Support/Digital Rebellion/Post Haste/Templates/Neverywhere_PP_AE.pht`, backup in Downloads/PostHaste_Transfer.
