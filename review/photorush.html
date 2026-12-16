@@ -1,0 +1,215 @@
+<title>Photo Rush lab</title>
+<meta name="claude:search" content="A study page for one After Effects motion piece, a vertical photo and video mosaic where clips pop into a grid one cell at a time, then clear and end in a quick still-photo burst. Shows tagged frame sheets, a plain breakdown of how it is built, a plan of experiments and the controls a future template would need, with Approve and Needs changes buttons and notes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0f0f0f;--panel2:#181818;--line:#2a2a2a;--ink:#E6E6E6;--dim:#9a9a9a;--wait:#4100F4;--on-wait:#fff;--go:#3ccf7a;--no:#ff4834;
+--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--t-xs:12px;--t-sm:14px;--t-md:16px;--t-lg:20px;--t-xl:32px;--t-2xl:48px;--r-sm:8px;--r-md:12px;--r-pill:999px;--hit:44px;--m-fast:120ms;--m-base:180ms;--ease:cubic-bezier(.2,.8,.2,1);--press:.97;
+--disp:"Instrument Serif","Bodoni 72",Didot,Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-md)/1.55 var(--sans);overflow-x:clip}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-transform:uppercase}
+h1{font-size:clamp(40px,7vw,52px)}
+h2{font-size:var(--t-xl)}
+h3{font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0;color:var(--dim)}
+p{margin:0;max-width:68ch}
+.dim{color:var(--dim)}
+.lede{color:var(--dim);font-size:var(--t-lg);margin-top:var(--s-3)}
+.counts{display:flex;flex-wrap:wrap;gap:var(--s-6);margin-top:var(--s-5)}
+.counts b{display:block;font-family:var(--disp);font-size:var(--t-2xl);font-weight:400;line-height:1}
+.counts span{font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+section.block{border-top:1px solid var(--line)}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s-4);margin-bottom:var(--s-5)}
+.bhead p{margin-top:var(--s-2)}
+.state{font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:var(--s-2) var(--s-4);border-radius:var(--r-pill);border:1px dashed var(--line);white-space:nowrap;display:inline-block}
+code{overflow-wrap:anywhere}
+.state.wait{background:var(--wait);color:var(--on-wait);border-color:var(--wait)}
+.state.ok{background:var(--go);color:#000;border-color:var(--go)}
+.state.no{background:var(--no);color:#000;border-color:var(--no)}
+.tiles{display:grid;gap:var(--s-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start}
+.tiles.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.tile{background:var(--panel);border-radius:var(--r-md);overflow:hidden}
+.tile img,.tile video{width:100%;background:#000;cursor:zoom-in}
+.tile video{cursor:auto}
+.tile .cap{padding:var(--s-3) var(--s-4);font-size:var(--t-sm)}
+.tile .cap b{display:block;font-size:var(--t-sm)}
+.tile .cap span{color:var(--dim)}
+.act{margin-top:var(--s-5);background:var(--panel);border-radius:var(--r-md);padding:var(--s-4);display:grid;gap:var(--s-3)}
+.btns{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+button{font:700 var(--t-sm)/1 var(--sans);min-height:var(--hit);padding:0 var(--s-5);border-radius:var(--r-pill);border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;transition:transform var(--m-fast) var(--ease),background var(--m-fast) var(--ease)}
+button:active{transform:scale(var(--press))}
+button.go{background:var(--go);color:#000;border-color:var(--go)}
+button.go[aria-pressed=false]{background:transparent;color:var(--go)}
+button.no[aria-pressed=true]{background:var(--no);color:#000;border-color:var(--no)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,img:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+label{font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+textarea{width:100%;min-height:88px;font:var(--t-md)/1.5 var(--sans);color:var(--ink);background:#000;border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s-3);resize:vertical}
+.msg{font-size:var(--t-sm);color:var(--dim);min-height:20px}
+.msg.err{color:var(--no)}
+.help{font-size:var(--t-sm);color:var(--dim)}
+details{border-top:1px solid var(--line);margin-top:var(--s-4)}
+summary{cursor:pointer;min-height:var(--hit);display:flex;align-items:center;gap:var(--s-2);font-size:var(--t-sm);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform var(--m-fast) var(--ease)}
+details[open] summary::before{transform:rotate(45deg)}
+details .in{padding-bottom:var(--s-4);font-size:var(--t-sm);color:var(--dim)}
+details ul,details ol{margin:0;padding-left:var(--s-5)}
+details li{margin-bottom:var(--s-2)}
+.warn{background:var(--wait);color:var(--on-wait);border-radius:var(--r-md);padding:var(--s-4);margin-top:var(--s-4)}
+.warn h3{color:var(--on-wait);margin-bottom:var(--s-2)}
+.warn ol{margin:0;padding-left:var(--s-5)}
+.warn li{margin-bottom:var(--s-2);font-size:var(--t-sm)}
+.soon{display:grid;gap:var(--s-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.soon div{border:1px dashed var(--line);border-radius:var(--r-md);padding:var(--s-5)}
+.soon b{font-family:var(--disp);font-weight:400;font-size:var(--t-xl);text-transform:uppercase;display:block;line-height:1.05;margin-bottom:var(--s-2)}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog img{max-height:90vh;width:auto;margin:auto;border-radius:var(--r-sm)}
+dialog button{margin:var(--s-3) auto 0;display:block}
+footer{color:var(--dim);font-size:var(--t-sm)}
+section.block.approved{box-shadow:inset 4px 0 0 var(--go)}
+section.block.approved:not(.open) .body{display:none}
+section.block.approved:not(.open) .bhead{margin-bottom:0}
+section.block.approved:not(.open) .bhead p{display:none}
+.side{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2)}
+.tog{display:none}
+section.block.approved .tog{display:inline-flex;align-items:center}
+.steps{margin:var(--s-5) 0 0;padding-left:var(--s-5);display:grid;gap:var(--s-3);max-width:80ch}
+.tiles+.steps{margin-top:var(--s-5)}
+.archhead{border-top:1px solid var(--line);padding-bottom:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Photo Rush lab</h1>
+  <p class="lede">The motion you love from the Sylan Paul file, saved as its own study. Check I found the right piece, read how it is built, then pick which experiments to run first.</p>
+  <div class="counts">
+   <div><b id="nOk">0</b><span>approved</span></div>
+   <div><b id="nWait">0</b><span>waiting on you</span></div>
+   <div><b>3</b><span>steps</span></div>
+  </div>
+ </div>
+</header>
+
+<main id="blocks"></main>
+<section class="band archhead" id="archwrap" hidden aria-labelledby="archtitle"><div class="wrap"><h3>Archive</h3><h2 id="archtitle">Approved</h2><p class="dim">Signed off and moved on. Press Show to open one again.</p></div></section>
+<div id="archive"></div>
+
+<section class="band block" id="soonwrap">
+ <div class="wrap">
+  <h2 style="margin-bottom:var(--s-5)">Coming next</h2>
+  <div class="soon" id="soon"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Frames come straight from <code>MC - Photo Rush</code> in the Sylan Paul After Effects file (read only, nothing changed or saved). The clip is your old test render from 29 Jan. The lab copy lives at <code>Brand Assets/Photo Rush Lab/</code> on the G-DRIVE; notes in the harness at <code>_00 Project Files_TW/PhotoRush/PHOTO_RUSH_REFERENCE.md</code>.</div></footer>
+
+<dialog id="zoom"><img id="zimg" alt=""><button type="button" id="zclose">Close</button></dialog>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BLOCKS=[
+ {id:'pr-ref',n:1,title:'Is this the one?',sum:'MC - Photo Rush, 9:16, 24 fps, about 3.7 s of action. Video clips pop into a grid one cell at a time, a new wave of footage replaces the last in the same cells, the grid clears cell by cell, then a burst of still photos steps bigger and flashes to white. I copied the whole file as the lab; the original is untouched.',
+  tiles:[['vid','media/PR_original.mp4','V1','Your 29 Jan render','Full speed. Older than the comp: no photo burst at the end.','media/PR_original_poster.jpg'],
+         ['img','media/PR_beats.jpg','B1-B9','The comp today, 9 beats','B1 0.1 s · B4 1.0 s (fullest) · B7 2.8 s clearing · B8-B9 the photo burst.']],
+  files:['Brand Assets/Photo Rush Lab/PhotoRush_Lab_v00_source-copy.aep (byte copy of the converted file)','Brand Assets/Photo Rush Lab/_renders/PhotoRush_original_render.mov'],
+  controls:'Original, not touched: Neverywhere/Neverywhere_SylanPaul/01 Project Files/02 After Effects/Neverywhere_SylanPaul (converted).aep',
+  assume:['"My other competition" read as "my other composition": the one open and active in After Effects on the Mac Studio, MC - Photo Rush. Say if you meant another comp.','I copied the whole .aep (a file copy, so nothing in your open project changed). Trimming it to just this comp needs After Effects to switch projects, so I will do that only when you say I can take After Effects over.','The lab is its own folder, Brand Assets/Photo Rush Lab, not inside the Neverywhere home project, so experiments never touch the MOGRTs. Say "put it in the home project" to move it.','Your After Effects shows unsaved changes in the Sylan Paul project. I did not save them; save or discard them yourself.']},
+ {id:'pr-how',n:2,title:'How it is built',sum:'Almost nothing moves. The feel comes from timing, not animation: every cell is a cut, held still, with no easing. That is good news for a template, because timing is easy to drive with a few sliders.',
+  tiles:[['img','media/PR_grid.jpg','G1-G8','The grid on its own (Photo Set 01)','G1 first cells · G3-G5 waves replace each other · G7-G8 cells drop out.'],
+         ['img','media/PR_burst.jpg','P1-P5','The photo burst (gabbyPhotorush 01)','Six stills, one every 4 frames, played at half speed.']],
+  list:['The grid: 12 hidden rectangles, 360 by 480 px, cut the 9:16 frame into 3 columns by 4 rows. Each clip uses one as its matte, so it shows only inside its cell.','The cascade: about 28 clip layers start 1 to 5 frames apart (0, 2, 3, 5, 8, 9, 11 and so on), so cells fill one after another. Four waves of footage (red glass and medium shots, then interview, then wide and close stage shots) land in the same cells, each new wave on top of the last.','The clear: each clip ends at its own frame (46 to 83), so the grid empties cell by cell too.','The main comp: two copies of the grid at 66%, offset left and right and folded with the Mirror effect, so the mosaic looks denser and less tidy than 3 by 4.','The burst: six photos, 4 frames each, stretched to 200%. Scale jumps 46, 69, 84% on hold keys (no in-betweens), then Exposure flashes up to +2.6 over 3 frames.','Edges: Red Giant Universe AV Club (Edge Freakout 0.9) on every layer. Grade: one Lumetri adjustment layer. Expressions: only loopOut() on the photo burst\'s time remap.'],
+  files:['Comps: MC - Photo Rush · Photo Set 01 · gabbyPhotorush 01'],
+  controls:'Plugin warning: Universe AV Club is a paid Red Giant plugin. It will not work inside a MOGRT on a Mac without Universe, or on a teammate\'s Mac. A template has to rebuild that edge look with After Effects\' own effects.',
+  assume:['"Motion you love" read as the whole thing: the cell-by-cell timing, the waves, the mirror and the photo burst. Say if it is really one part (for example only the photo burst).','I read the layer timings straight from the file; I did not play it in After Effects, so the feel is judged from stills and your old render.']},
+ {id:'pr-plan',n:3,title:'Experiments, then a template',sum:'Smallest piece first: rebuild one wave with native effects and sliders, check it matches, then push. Each step gets its own small test on this page before the next.',
+  tiles:[],
+  list:['E1 Rebuild one wave with no plugin: one clip, 12 cells, a Stagger (frames) slider. Pass = side by side with B4 you can\'t tell them apart.','E2 Swap the edge look: three native stand-ins for AV Club (Roughen Edges, Turbulent Displace, a thin dark stroke) on one tagged sheet.','E3 Fill order: rows, diagonal (today), spiral, centre out, random with a seed. One sheet, one tag each.','E4 Grid size: 2 by 3, 3 by 4, 4 by 6, and an uneven grid with one big cell.','E5 Push it: a small zoom punch per cell as it lands, cells landing on the beat from audio markers, colour flash on the last cell.','E6 The photo burst as its own block: stepped scale, flash to white, photos in, nothing else.'],
+  files:['Template controls it would need (draft): Media 1-6 (drop clips or photos) · Columns · Rows · Stagger (frames) · Hold (frames) · Fill order · Waves · Mirror on/off · Edge look (Clean, Rough, Stroke) · Flash at end on/off'],
+  controls:'Media is the hard part: Premiere MOGRTs can take dropped footage (Media Replacement), but each drop is one field, and 6 or more fields get heavy. Option A: a MOGRT with 6 media fields (simple in Premiere, fewer clips). Option B: an After Effects template comp you duplicate per show (as many clips as you want, edited in AE). I would test A first.',
+  assume:['E1 is the first step. Nothing is built yet: I wait for your go on this plan.','All experiments run in the lab copy on the Mac Studio, with After Effects\' own effects only, so they also work on a teammate\'s Mac. No paid AI.','Template type (MOGRT with 6 media fields vs. AE template comp) is your call after E1; say if you already know.']}
+];
+const SOON=[];
+const state={};let db=null;
+function verdictOf(b){const d=state[b.id];if(d&&d.verdict)return d.verdict;return b.chat?'approved':'';}
+function counts(){let ok=0,w=0;for(const b of BLOCKS){const v=verdictOf(b);if(v==='approved')ok++;else if(!v)w++;}nOk.textContent=ok;nWait.textContent=w;}
+function chip(b){const v=verdictOf(b);if(v==='approved')return '<span class="state ok">Approved</span>';if(v==='changes')return '<span class="state no">Needs changes</span>';return '<span class="state wait">Waiting on you</span>';}
+function tile(t){const [k,src,tag,name,line,poster]=t;
+ const media=k==='vid'?`<video controls loop muted playsinline preload="none" poster="${esc(poster)}" aria-label="${esc(tag)} ${esc(name)} preview clip"><source src="${esc(src)}" type="video/mp4"></video>`:`<img src="${esc(src)}" alt="${esc(tag)}: ${esc(name)}" tabindex="0" data-zoom="${esc(src)}">`;
+ return `<div class="tile">${media}<div class="cap"><b>${esc(tag)} · ${esc(name)}</b><span>${esc(line)}</span></div></div>`;}
+const archived=new Set();let firstLoad=true;
+function settleArchive(){archived.clear();for(const b of BLOCKS)if(verdictOf(b)==='approved')archived.add(b.id);}
+function applyState(id){const b=BLOCKS.find(x=>x.id===id);const sec=document.getElementById(id);if(!b||!sec)return;
+ const v=verdictOf(b);const was=sec.classList.contains('approved');sec.classList.toggle('approved',v==='approved');
+ if(v==='approved'&&!was){sec.classList.remove('open');const t=sec.querySelector('[data-tog]');if(t){t.textContent='Show';t.setAttribute('aria-expanded','false');}}
+ const c=document.getElementById('chip-'+id);if(c)c.innerHTML=chip(b);
+ sec.querySelectorAll(`[data-b="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));}
+function blockHtml(b){const d=state[b.id]||{};const v=verdictOf(b);
+  const wide=b.tiles.length<3?' wide':'';
+  return `<section class="band block${v==='approved'?' approved':''}" id="${b.id}"><div class="wrap">
+  <div class="bhead"><div><h3>${b.kicker?esc(b.kicker):('Step '+b.n+' of 3')}</h3><h2>${esc(b.title)}</h2><p class="dim">${esc(b.sum)}</p></div><div class="side"><span id="chip-${b.id}">${chip(b)}</span><button type="button" class="tog" data-tog="${b.id}" aria-expanded="false" aria-controls="body-${b.id}">Show</button></div></div>
+  <div class="body" id="body-${b.id}">
+  ${b.tiles.length?`<div class="tiles${wide}">${b.tiles.map(tile).join('')}</div>`:''}${b.list?`<ol class="steps">${b.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+  <div class="warn"><h3>Assumptions need your eyes</h3><ol>${b.assume.map(a=>`<li>${esc(a)}</li>`).join('')}</ol></div>
+  <div class="act">
+   <div class="btns" role="group" aria-label="Decision for ${esc(b.title)}">
+    <button type="button" class="go" data-b="${b.id}" data-v="approved" aria-pressed="${v==='approved'}">Approve</button>
+    <button type="button" class="no" data-b="${b.id}" data-v="changes" aria-pressed="${v==='changes'}">Needs changes</button>
+   </div>
+   <p class="help">${b.chat?esc(b.chat)+' Press again only to change that.':'Approve moves me on. Needs changes: say what in the box'+(b.tiles[0]?', tags (like '+esc(b.tiles[0][2])+') help.':', step numbers (like E3) help.')}</p>
+   <label for="note-${b.id}">Notes for Claude</label>
+   <textarea id="note-${b.id}" data-note="${b.id}" placeholder="Bigger, smaller, move it, different timing…">${esc(d.note||'')}</textarea>
+   <div class="btns"><button type="button" data-save="${b.id}">Save note</button></div>
+   <div class="msg" id="msg-${b.id}" role="status"></div>
+  </div>
+  <details><summary>Files and notes</summary><div class="in"><ul>${b.files.map(f=>`<li><code>${esc(f)}</code></li>`).join('')}${b.controls?`<li>${esc(b.controls)}</li>`:''}</ul></div></details>
+  </div></div></section>`;}
+function render(){
+ const open=BLOCKS.filter(b=>!archived.has(b.id)),done=BLOCKS.filter(b=>archived.has(b.id));
+ blocks.innerHTML=open.map(blockHtml).join('');
+ archive.innerHTML=done.map(blockHtml).join('');
+ archwrap.hidden=!done.length;
+ soonwrap.hidden=!SOON.length;
+ soon.innerHTML=SOON.map(([t,s])=>`<div><b>${esc(t)}</b><span class="dim">${esc(s)}</span></div>`).join('');
+ counts();
+}
+function today(){const d=new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+function say(id,t,err){const m=document.getElementById('msg-'+id);if(!m)return;m.textContent=t;m.className='msg'+(err?' err':'');}
+async function save(id,patch){
+ say(id,'Saving…');
+ if(!db){say(id,'Can\'t save here: open this page in Claude while signed in. Your note is still in the box.',true);return;}
+ const prev=state[id]||{};const doc={...prev,...patch,block:id,at:today(),done:false};
+ try{await db.collection('decisions').doc(id).set(doc);state[id]=doc;say(id,'Saved ✓ '+doc.at);
+  applyState(id);counts();
+  if(doc.verdict==='approved'){const sec=document.getElementById(id);if(sec&&sec.getBoundingClientRect().top<0)sec.scrollIntoView({block:'start'});}}
+ catch(e){say(id,'Not saved ('+(e&&e.code||'error')+'). Try again; your note is still in the box.',true);}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(b&&b.dataset.tog){const sec=document.getElementById(b.dataset.tog);const o=sec.classList.toggle('open');b.textContent=o?'Hide':'Show';b.setAttribute('aria-expanded',String(o));return;}
+ if(b&&b.dataset.v){const id=b.dataset.b;const note=document.querySelector(`[data-note="${id}"]`).value.trim();save(id,{verdict:b.dataset.v,note});return;}
+ if(b&&b.dataset.save){const id=b.dataset.save;save(id,{note:document.querySelector(`[data-note="${id}"]`).value.trim()});return;}
+ const z=e.target.closest('[data-zoom]');if(z){zimg.src=z.dataset.zoom;zimg.alt=z.alt;zoom.showModal();}
+});
+document.addEventListener('keydown',e=>{const z=e.target.closest('[data-zoom]');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zimg.src=z.dataset.zoom;zimg.alt=z.alt;zoom.showModal();}});
+zclose.addEventListener('click',()=>zoom.close());
+zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close();});
+settleArchive();render();
+(async()=>{try{db=await window.claude?.use?.('db');}catch(e){db=null;}
+ if(!db)return;
+ db.collection('decisions').onSnapshot(s=>{for(const d of s.docs){const x=d.data();state[d.id]={...x};
+   applyState(d.id);
+   const ta=document.querySelector(`[data-note="${d.id}"]`);if(ta&&document.activeElement!==ta&&!ta.value)ta.value=x.note||'';}
+  if(firstLoad&&!s.metadata?.fromCache){firstLoad=false;settleArchive();render();for(const id in state){const ta=document.querySelector(`[data-note="${id}"]`);if(ta&&!ta.value)ta.value=state[id].note||'';}}
+  counts();},()=>{});
+})();
+}
+</script>

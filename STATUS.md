@@ -13,6 +13,9 @@ First batch of MOGRTs built in one After Effects home project, `Brand Assets/Nev
 
 Build details and every choice: `_00 Project Files_TW/MOGRT_BUILD_LOG.md`.
 
+## Side study: Photo Rush (started 2026-12-16)
+Ty's favourite motion from the Sylan Paul file (`MC - Photo Rush`) saved as a lab: `Brand Assets/Photo Rush Lab/` on the G-DRIVE. Breakdown, experiments E1-E6 and draft template controls: `_00 Project Files_TW/PhotoRush/PHOTO_RUSH_REFERENCE.md`. Review page: https://claude.ai/artifact/Gbb915HktXfR4hHXXPEDbJ. Waiting on Ty: confirm the comp, then go on E1. Nothing built yet.
+
 ## Untested (UNTESTED, needs real press)
 - None of the templates has been dragged into Premiere yet. Steps: open a 9:16 30 fps and a 16:9 23.976 sequence, drag each .mogrt in from the Essential Graphics panel, change every control (text fields, Scale at 70 and 140, Position, Bug size, Soft shadow, Black background), then play it through.
 - The house texture files live on the Working drive, which wasn't mounted, so the texture test uses native AE effects.
