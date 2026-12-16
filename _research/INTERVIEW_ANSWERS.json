@@ -88,6 +88,32 @@
     }
    },
    "note": "I think one of the first steps we'll want to do once everything is set up here is to build out a style guide."
+  },
+  "4": {
+   "done": true,
+   "answers": {
+    "R4.1": {
+     "q": "Is Quotex.otf the Neverywhere font? If not, which one?",
+     "a": "So that is actually not the Neverywhere font. Let me find the name for you. Attached a picture of the font.",
+     "open": true,
+     "note": "Picture shows Perandory (1 style). File location open. Ty also: open AE and Premiere projects in the background to scan how things are set up, for the style guide."
+    },
+    "R4.2": {
+     "q": "What words or moods describe Neverywhere?",
+     "a": "We want the Everywhere Service to feel raw, intimate, and homegrown. We want it to have a touch of polish, and we want it to feel personal. We want every show to feel like we're really creating a personalized, intimate show for fans and for the artists themselves.",
+     "open": false
+    },
+    "R4.3": {
+     "q": "Besides Telescreens and Coulou, which channels, sessions or brands do you love the look of?",
+     "a": "I think there are not that many other brands or channels that are doing exactly what we're doing. There are a couple that we've seen. This is something I think we should do deep research on to see what competitors are in the space that are doing similar indie, homegrown music series on Instagram, YouTube, and across other socials.",
+     "open": true
+    },
+    "R4.4": {
+     "q": "What must it never look like? Is one of the LUTs the Neverywhere grade?",
+     "a": "For \"What must it never look like?\", I'm not really sure.",
+     "open": true
+    }
+   }
   }
  }
 }

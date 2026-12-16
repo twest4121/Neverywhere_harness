@@ -66,3 +66,22 @@ Which file is the Neverywhere font is (open) until the style guide reads Brand A
 
 **Ty's note on next steps (same message):**
 > "I think one of the first steps we'll want to do once everything is set up here is to build out a style guide."
+
+## Round 4 · Look and voice
+
+**R4.1 · Is Quotex.otf the Neverywhere font? If not, which one?**
+> "So that is actually not the Neverywhere font. Let me find the name for you. Attached a picture of the font."
+
+The picture (`interview_media/R4.1_perandory-font.png`) shows a Font Book tile named **Perandory**, 1 style: a tall, condensed serif. Font file location is (open).
+
+Ty, same message, on how to learn the look:
+> "I also think what we should do is open up some of the After Effects and Premiere projects in the background as we're going through this, so you can scan through everything, see the files, and see how we're setting up things (as we're going to want to build this into our style guide)."
+
+**R4.2 · What words or moods describe Neverywhere?**
+> "We want the Everywhere Service to feel raw, intimate, and homegrown. We want it to have a touch of polish, and we want it to feel personal. We want every show to feel like we're really creating a personalized, intimate show for fans and for the artists themselves."
+
+**R4.3 · Besides Telescreens and Coulou, which channels, sessions or brands do you love the look of?**
+> "I think there are not that many other brands or channels that are doing exactly what we're doing. There are a couple that we've seen. This is something I think we should do deep research on to see what competitors are in the space that are doing similar indie, homegrown music series on Instagram, YouTube, and across other socials."  (open: deep research to do)
+
+**R4.4 · What must it never look like? Is one of the LUTs the Neverywhere grade?**
+> "For "What must it never look like?", I'm not really sure."  (open; the LUT part was not answered)
