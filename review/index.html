@@ -1,0 +1,203 @@
+<title>Neverywhere MOGRT review</title>
+<meta name="claude:search" content="A review page for a live music session series' After Effects motion graphics templates: the logo bug, lower third, song title and end card. Each block shows tagged stills and short preview clips over real show frames, with Approve and Needs changes buttons and a notes box. Dark page in the style of the series' style guide; like a Frame.io-style approval board.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0f0f0f;--panel2:#181818;--line:#2a2a2a;--ink:#E6E6E6;--dim:#9a9a9a;--wait:#4100F4;--on-wait:#fff;--go:#3ccf7a;--no:#ff4834;
+--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--t-xs:12px;--t-sm:14px;--t-md:16px;--t-lg:20px;--t-xl:32px;--t-2xl:48px;--r-sm:8px;--r-md:12px;--r-pill:999px;--hit:44px;--m-fast:120ms;--m-base:180ms;--ease:cubic-bezier(.2,.8,.2,1);--press:.97;
+--disp:"Instrument Serif","Bodoni 72",Didot,Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-md)/1.55 var(--sans);overflow-x:clip}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-transform:uppercase}
+h1{font-size:clamp(40px,7vw,52px)}
+h2{font-size:var(--t-xl)}
+h3{font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0;color:var(--dim)}
+p{margin:0;max-width:68ch}
+.dim{color:var(--dim)}
+.lede{color:var(--dim);font-size:var(--t-lg);margin-top:var(--s-3)}
+.counts{display:flex;flex-wrap:wrap;gap:var(--s-6);margin-top:var(--s-5)}
+.counts b{display:block;font-family:var(--disp);font-size:var(--t-2xl);font-weight:400;line-height:1}
+.counts span{font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+section.block{border-top:1px solid var(--line)}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s-4);margin-bottom:var(--s-5)}
+.bhead p{margin-top:var(--s-2)}
+.state{font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:var(--s-2) var(--s-4);border-radius:var(--r-pill);border:1px dashed var(--line);white-space:nowrap;display:inline-block}
+code{overflow-wrap:anywhere}
+.state.wait{background:var(--wait);color:var(--on-wait);border-color:var(--wait)}
+.state.ok{background:var(--go);color:#000;border-color:var(--go)}
+.state.no{background:var(--no);color:#000;border-color:var(--no)}
+.tiles{display:grid;gap:var(--s-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start}
+.tiles.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.tile{background:var(--panel);border-radius:var(--r-md);overflow:hidden}
+.tile img,.tile video{width:100%;background:#000;cursor:zoom-in}
+.tile video{cursor:auto}
+.tile .cap{padding:var(--s-3) var(--s-4);font-size:var(--t-sm)}
+.tile .cap b{display:block;font-size:var(--t-sm)}
+.tile .cap span{color:var(--dim)}
+.act{margin-top:var(--s-5);background:var(--panel);border-radius:var(--r-md);padding:var(--s-4);display:grid;gap:var(--s-3)}
+.btns{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+button{font:700 var(--t-sm)/1 var(--sans);min-height:var(--hit);padding:0 var(--s-5);border-radius:var(--r-pill);border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;transition:transform var(--m-fast) var(--ease),background var(--m-fast) var(--ease)}
+button:active{transform:scale(var(--press))}
+button.go{background:var(--go);color:#000;border-color:var(--go)}
+button.go[aria-pressed=false]{background:transparent;color:var(--go)}
+button.no[aria-pressed=true]{background:var(--no);color:#000;border-color:var(--no)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,img:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+label{font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+textarea{width:100%;min-height:88px;font:var(--t-md)/1.5 var(--sans);color:var(--ink);background:#000;border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s-3);resize:vertical}
+.msg{font-size:var(--t-sm);color:var(--dim);min-height:20px}
+.msg.err{color:var(--no)}
+.help{font-size:var(--t-sm);color:var(--dim)}
+details{border-top:1px solid var(--line);margin-top:var(--s-4)}
+summary{cursor:pointer;min-height:var(--hit);display:flex;align-items:center;gap:var(--s-2);font-size:var(--t-sm);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform var(--m-fast) var(--ease)}
+details[open] summary::before{transform:rotate(45deg)}
+details .in{padding-bottom:var(--s-4);font-size:var(--t-sm);color:var(--dim)}
+details ul,details ol{margin:0;padding-left:var(--s-5)}
+details li{margin-bottom:var(--s-2)}
+.warn{background:var(--wait);color:var(--on-wait);border-radius:var(--r-md);padding:var(--s-4);margin-top:var(--s-4)}
+.warn h3{color:var(--on-wait);margin-bottom:var(--s-2)}
+.warn ol{margin:0;padding-left:var(--s-5)}
+.warn li{margin-bottom:var(--s-2);font-size:var(--t-sm)}
+.soon{display:grid;gap:var(--s-4);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.soon div{border:1px dashed var(--line);border-radius:var(--r-md);padding:var(--s-5)}
+.soon b{font-family:var(--disp);font-weight:400;font-size:var(--t-xl);text-transform:uppercase;display:block;line-height:1.05;margin-bottom:var(--s-2)}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog img{max-height:90vh;width:auto;margin:auto;border-radius:var(--r-sm)}
+dialog button{margin:var(--s-3) auto 0;display:block}
+footer{color:var(--dim);font-size:var(--t-sm)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<header class="band">
+ <div class="wrap">
+  <h1>MOGRT review</h1>
+  <p class="lede">The first batch of Neverywhere templates, one building block at a time. Look, press Approve or Needs changes, add a note. Claude picks it up from here.</p>
+  <div class="counts">
+   <div><b id="nOk">0</b><span>approved</span></div>
+   <div><b id="nWait">0</b><span>waiting on you</span></div>
+   <div><b>4</b><span>blocks in the batch</span></div>
+  </div>
+ </div>
+</header>
+
+<main id="blocks"></main>
+
+<section class="band block">
+ <div class="wrap">
+  <h2 style="margin-bottom:var(--s-5)">Coming next</h2>
+  <div class="soon" id="soon"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Stills and clips are previews from the home After Effects project (<code>Brand Assets/Neverywhere_Home/Neverywhere_Home_v01.aep</code>) over frames from the Telescreens and Coulou finals, with the old bug painted out. Clips run at 12 fps; the real MOGRTs play at full speed. Untested in Premiere until you press them there.</div></footer>
+
+<dialog id="zoom"><img id="zimg" alt=""><button type="button" id="zclose">Close</button></dialog>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BLOCKS=[
+ {id:'bug',n:1,title:'The bug',sum:'Boxed И-EVERYWHERE wordmark. Two MOGRTs: 16:9 with a Position dropdown (top right or the Coulou spot), and 9:16 top right. Both have an opacity slider and no animation, so they stretch across a whole show.',
+  chat:'Approved in chat, 16 Dec: "This looks great."',
+  tiles:[['img','media/B1.jpg','B1','16:9 full show, top right','Default. Size and spot copied from the Telescreens edit.'],
+         ['img','media/B2.jpg','B2','16:9, the Coulou spot','Bottom right, bigger. Flip the dropdown in Premiere.'],
+         ['img','media/B3.jpg','B3','9:16 socials, top right','30 fps. Copied from the Telescreens cutdown.']],
+  files:['Neverywhere_Bug_16x9_v02.mogrt','Neverywhere_Bug_9x16_v02.mogrt'],
+  controls:'New in v02: a Bug size (%) slider (25 to 300), after your note that the sizing of all these will change. It grows the bug around its own centre, so it stays in its corner.',
+  assume:['Size follows the Telescreens edit (about 15% of the width on 16:9), not the style guide\'s 12%.','Uses the reversed-N file (nevery logo_02.png). The Telescreens edit had a plain N.','The bug grows around its own centre, not the frame\'s centre, so it doesn\'t drift out of its corner.']},
+ {id:'l3',n:2,title:'Lower third',sum:'v03, after your notes: a Scale (%) control that grows the graphic around its own centre, motion blur on the name, role and line, and a smoother exit that speeds up as it leaves instead of drifting. These clips now play at the real 23.976 fps (the first ones were 12 fps, which looked choppier than the graphic is).',
+  chat:'Approved on this page, 16 Dec, with notes. Done: smoother motion, Scale control.',
+  tiles:[['vid','media/L1_l3_9x16_v03.mp4','L1','9:16, v03','Full speed, with motion blur.','media/L1_l3_9x16_v03_poster.jpg'],
+         ['vid','media/L2_l3_16x9_v03.mp4','L2','16:9, v03','Full speed, with motion blur.','media/L2_l3_16x9_v03_poster.jpg']],
+  files:['Neverywhere_L3_9x16_v03.mogrt','Neverywhere_L3_16x9_v03.mogrt'],
+  controls:'Name · Name position · Role · Role position · Rule length · Scale (%), from the centre (10 to 400). Checked at 70% and 140%: nothing clips. Stretching the clip in Premiere only lengthens the hold.',
+  assume:['"From the centre" read as the graphic\'s own centre. Scaling from the frame\'s centre pushed it off the left edge at 140%, so I didn\'t use it. The pivot stays put if an editor drags the name somewhere else.','The 16:9 size and spot (70%, lower left) are my call; there was no 16:9 lower third in past edits to copy.','Both stay 23.976 because interviews are 23.976.']},
+ {id:'song',n:3,title:'Song title',sum:'Artist in Helvetica Bold over the song in Helvetica Light, centred, white. Size and spot copied from the Telescreens Baby cutdown (S1). The 16:9 one is new (S2). Each line fades up with a small rise, the song line a beat after the artist, and fades out at the end. Long names shrink by themselves to fit 90% of the frame width.',
+  tiles:[['vid','media/S1_song_9x16.mp4','S1','9:16, 30 fps','Matches the Baby cutdown. 3 s default.','media/S1_song_9x16_poster.jpg'],
+         ['vid','media/S2_song_16x9.mp4','S2','16:9, 23.976','New. Centred, a little smaller.','media/S2_song_16x9_poster.jpg']],
+  files:['Neverywhere_SongTitle_9x16_v01.mogrt','Neverywhere_SongTitle_16x9_v01.mogrt'],
+  controls:'Artist · Song · Position · Scale (%), from the centre · Soft shadow (for bright shots), off by default. Stretching the clip only lengthens the hold.',
+  assume:['The Baby cutdown cut the title on and off with no fade. I added a short fade and rise to match the lower third. Say "hard cut" if you want the original back.','The 16:9 version sits centred, about the same height as on 9:16, at 75 / 34.5 px. There was no 16:9 song title to copy.','Song names are typed as editors write them (the cutdown used lower case: "acoustic version"). The template doesn\'t change the case.']},
+ {id:'fullset',n:4,title:'Full Set / Out Now',sum:'Your original "Full Set, Out Now" card, turned into a template: two cards of two words each in Perandory Semi Condensed, white, the same rise in and out as the original. Now centred on the frame, with motion blur. F1 is the default. F2 shows longer words (Coming Soon, Full Session) still fit.',
+  tiles:[['vid','media/F1_fullset_9x16.mp4','F1','9:16, 30 fps, 4 s','Default words. Full speed.','media/F1_fullset_9x16_poster.jpg'],
+         ['img','media/F2_long_words.jpg','F2','Longer words','Coming / Soon. Longest checked: Session.']],
+  files:['Neverywhere_FullSet_9x16_v01.mogrt'],
+  controls:'Card 1, top word · Card 1, bottom word · Card 2, top word · Card 2, bottom word · Scale (%), from the centre · Black background (off = over footage).',
+  assume:['The plan said "a word list". Instead you type any four words, which also covers Coming Soon. Say if you want a pick list instead.','The original sat a little left of centre. I centred both cards. Say "keep the old spot" to undo.','Words up to about 7 letters fit at 100%. Longer ones need the Scale slider turned down; they don\'t shrink by themselves yet.','Only 9:16. I read this card as a socials piece. Say if full shows need a 16:9 one.','The last 0.2 s is empty, as in the original.']},
+ {id:'tex',n:0,title:'Texture test',sum:'Your new test: VHS and scanline texture on the lower third only, the picture behind stays clean. T1 is VHS (scanlines, red and cyan split, grain, soft glow, a small jitter). T2 is scanlines only. T3 is T1 on 9:16. Built from After Effects\' own effects, because the house texture files (CRT lines, 8mm grain) are on the Working drive, which isn\'t plugged into the Mac Studio.',
+  tiles:[['vid','media/T1_vhs_16x9.mp4','T1','VHS, 16:9','Play it to see the jitter. Full speed.','media/T1_vhs_16x9_poster.jpg'],
+         ['img','media/T2.jpg','T2','Scanlines only, 16:9','Quieter. Reads as texture up close.'],
+         ['img','media/T3.jpg','T3','VHS, 9:16','Same as T1 on a social.']],
+  files:['Home project, comps _test_L3_16x9_T1_VHS, _test_L3_16x9_T2_scanlines, _test_L3_9x16_T1_VHS (tests only, not templates yet)'],
+  assume:['Approve = turn the look you like into an on/off Texture switch in the lower third template. Say T1 or T2 in the notes.','Once the Working drive is on this Mac, I can swap in the house CRT line and grain files instead of the built-in effects.']}
+];
+const SOON=[['Texture switch','Once you pick T1 or T2, it goes into the lower third as an on/off switch.']];
+const state={};let db=null;
+function verdictOf(b){const d=state[b.id];if(d&&d.verdict)return d.verdict;return b.chat?'approved':'';}
+function counts(){let ok=0,w=0;for(const b of BLOCKS){const v=verdictOf(b);if(v==='approved')ok++;else if(!v)w++;}nOk.textContent=ok;nWait.textContent=w;}
+function chip(b){const v=verdictOf(b);if(v==='approved')return '<span class="state ok">Approved</span>';if(v==='changes')return '<span class="state no">Needs changes</span>';return '<span class="state wait">Waiting on you</span>';}
+function tile(t){const [k,src,tag,name,line,poster]=t;
+ const media=k==='vid'?`<video controls loop muted playsinline preload="none" poster="${esc(poster)}" aria-label="${esc(tag)} ${esc(name)} preview clip"><source src="${esc(src)}" type="video/mp4"></video>`:`<img src="${esc(src)}" alt="${esc(tag)}: ${esc(name)}" tabindex="0" data-zoom="${esc(src)}">`;
+ return `<div class="tile">${media}<div class="cap"><b>${esc(tag)} · ${esc(name)}</b><span>${esc(line)}</span></div></div>`;}
+function render(){
+ blocks.innerHTML=BLOCKS.map(b=>{const d=state[b.id]||{};const v=verdictOf(b);
+  const wide=b.tiles.length<3?' wide':'';
+  return `<section class="band block" id="${b.id}"><div class="wrap">
+  <div class="bhead"><div><h3>${b.n?'Block '+b.n+' of 4':'Side test'}</h3><h2>${esc(b.title)}</h2><p class="dim">${esc(b.sum)}</p></div><span id="chip-${b.id}">${chip(b)}</span></div>
+  <div class="tiles${wide}">${b.tiles.map(tile).join('')}</div>
+  <div class="warn"><h3>Assumptions need your eyes</h3><ol>${b.assume.map(a=>`<li>${esc(a)}</li>`).join('')}</ol></div>
+  <div class="act">
+   <div class="btns" role="group" aria-label="Decision for ${esc(b.title)}">
+    <button type="button" class="go" data-b="${b.id}" data-v="approved" aria-pressed="${v==='approved'}">Approve</button>
+    <button type="button" class="no" data-b="${b.id}" data-v="changes" aria-pressed="${v==='changes'}">Needs changes</button>
+   </div>
+   <p class="help">${b.chat?esc(b.chat)+' Press again only to change that.':'Approve moves me on to the next block. Needs changes: say what in the box, tags (like '+esc(b.tiles[0][2])+') help.'}</p>
+   <label for="note-${b.id}">Notes for Claude</label>
+   <textarea id="note-${b.id}" data-note="${b.id}" placeholder="Bigger, smaller, move it, different timing…">${esc(d.note||'')}</textarea>
+   <div class="btns"><button type="button" data-save="${b.id}">Save note</button></div>
+   <div class="msg" id="msg-${b.id}" role="status"></div>
+  </div>
+  <details><summary>Files and controls</summary><div class="in"><ul>${b.files.map(f=>`<li><code>Brand Assets/MOGRTs/${esc(f)}</code></li>`).join('')}${b.controls?`<li>${esc(b.controls)}</li>`:''}</ul></div></details>
+  </div></section>`;}).join('');
+ soon.innerHTML=SOON.map(([t,s])=>`<div><b>${esc(t)}</b><span class="dim">${esc(s)}</span></div>`).join('');
+ counts();
+}
+function today(){const d=new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+function say(id,t,err){const m=document.getElementById('msg-'+id);if(!m)return;m.textContent=t;m.className='msg'+(err?' err':'');}
+async function save(id,patch){
+ say(id,'Saving…');
+ if(!db){say(id,'Can\'t save here: open this page in Claude while signed in. Your note is still in the box.',true);return;}
+ const prev=state[id]||{};const doc={...prev,...patch,block:id,at:today(),done:false};
+ try{await db.collection('decisions').doc(id).set(doc);state[id]=doc;say(id,'Saved ✓ '+doc.at);
+  const c=document.getElementById('chip-'+id);if(c)c.innerHTML=chip(BLOCKS.find(b=>b.id===id));
+  document.querySelectorAll(`[data-b="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===doc.verdict)));counts();}
+ catch(e){say(id,'Not saved ('+(e&&e.code||'error')+'). Try again; your note is still in the box.',true);}
+}
+blocks.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(b&&b.dataset.v){const id=b.dataset.b;const note=document.querySelector(`[data-note="${id}"]`).value.trim();save(id,{verdict:b.dataset.v,note});return;}
+ if(b&&b.dataset.save){const id=b.dataset.save;save(id,{note:document.querySelector(`[data-note="${id}"]`).value.trim()});return;}
+ const z=e.target.closest('[data-zoom]');if(z){zimg.src=z.dataset.zoom;zimg.alt=z.alt;zoom.showModal();}
+});
+blocks.addEventListener('keydown',e=>{const z=e.target.closest('[data-zoom]');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zimg.src=z.dataset.zoom;zimg.alt=z.alt;zoom.showModal();}});
+zclose.addEventListener('click',()=>zoom.close());
+zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close();});
+render();
+(async()=>{try{db=await window.claude?.use?.('db');}catch(e){db=null;}
+ if(!db)return;
+ db.collection('decisions').onSnapshot(s=>{for(const d of s.docs){const x=d.data();state[d.id]={...x};
+   const c=document.getElementById('chip-'+d.id);if(c)c.innerHTML=chip(BLOCKS.find(b=>b.id===d.id)||{});
+   document.querySelectorAll(`[data-b="${d.id}"]`).forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.v===x.verdict)));
+   const ta=document.querySelector(`[data-note="${d.id}"]`);if(ta&&document.activeElement!==ta&&!ta.value)ta.value=x.note||'';}
+  counts();},()=>{});
+})();
+}
+</script>
