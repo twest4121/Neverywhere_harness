@@ -6,10 +6,10 @@ First batch of MOGRTs built in one After Effects home project, `Brand Assets/Nev
 | Block | Template files (G-DRIVE `Brand Assets/MOGRTs/`) | State |
 |---|---|---|
 | 1 Bug | `Neverywhere_Bug_16x9_v02`, `_9x16_v02` (adds Bug size) | Approved (v01); v02 adds size |
-| 2 Lower third | `Neverywhere_L3_9x16_v03`, `_16x9_v03` (Scale from the centre, motion blur) | Approved with notes; notes applied |
+| 2 Lower third | `Neverywhere_L3_9x16_v05`, `_16x9_v05`: name, role and line share one right edge; fields open as "Artist Name" / "ROLE"; auto-fit; Texture switch | Waiting on Ty: test in Premiere (UNTESTED, needs real press) |
 | 3 Song title | `Neverywhere_SongTitle_9x16_v01`, `_16x9_v01` | Waiting on Ty |
 | 4 Full Set / Out Now | `Neverywhere_FullSet_9x16_v01` | Waiting on Ty |
-| Texture looks | Texture switch (Clean, T1, T2) in L3 v04 and SongTitle v02 | Waiting on Ty |
+| Texture looks | Texture switch (Clean, T1, T2) in L3 v05 and SongTitle v02 | Waiting on Ty |
 
 Build details and every choice: `_00 Project Files_TW/MOGRT_BUILD_LOG.md`.
 

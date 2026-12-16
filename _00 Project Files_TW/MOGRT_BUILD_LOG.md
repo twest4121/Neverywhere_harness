@@ -77,3 +77,19 @@ Next action: Ty approves or notes Song title, Full Set and the texture pick on t
 - Exported to `MOGRTs/`: `Neverywhere_L3_9x16_v04`, `Neverywhere_L3_16x9_v04`, `Neverywhere_SongTitle_9x16_v02`, `Neverywhere_SongTitle_16x9_v02`. The Texture control was checked in each definition.json. Previews X1 to X8 are on the review page. `hc-design motion` on X2: no findings.
 
 Next action: Ty picks T1 and/or T2 on the review page  |  Still unverified: the Texture dropdown in Premiere (UNTESTED, needs real press); the approve and collapse behaviour with a real click
+
+## 2026-12-16 Lower third v05: shared right edge, default names (Ty's Premiere notes)
+- Rebuilt in NW_L3_9x16 (3465) and NW_L3_16x9 (3523). A guide null "Lockup" holds the right edge. "Name line" and "Role line" nulls are its children. Name, role and both mattes are anchored on their right edge. The rule is anchored on its right end, and its width = the longer text line x Rule length %.
+- The "Name position" and "Role position" controls are replaced by one "Position (right edge of name and role)".
+- Auto-fit on the Lockup scale keeps the lockup 60 px (9:16) / 96 px (16:9) inside the frame at any Scale. The Master scale pivot follows the centre of the lockup.
+- Source Text fallback expression: a blank field shows "Artist Name" / "ROLE".
+- **Root cause of the empty fields in Premiere:** the v04 (and older) MOGRTs had blank text defaults saved (`textEditValue: ""`). Fix: re-made the Name and Role layers and re-added them to Essential Graphics while their text was "Artist Name" / "ROLE". The v05 definition.json now reads Name="Artist Name", Role="ROLE".
+- Loop 1 (9:16, 4 names): a big Scale ran off the left edge; fixed with the auto-fit.
+- Loop 2 (both sizes, 6 tests): the 16:9 rule was 1.4x too long, because the text layers there carry their own 70% scale. Fixed: widths now include each layer's scale.
+- Loop 3: the 16:9 rule touched the role. Rule moved to 44 and Role line to 2.6 (lockup space). Full-speed clips L5 and L6 rendered.
+- Motion check: P2 frozen stretch on the hold, which is expected. On L6 the check saw no movement at all (graphic too small for its threshold), but the in/out frames show the animation.
+- First v05 export (blank defaults) is kept in MOGRTs/_superseded/.
+- Exported: MOGRTs/Neverywhere_L3_9x16_v05.mogrt, Neverywhere_L3_16x9_v05.mogrt. Test comps `_lt_[vh]1-6` and `_ltpv_[vh]1-6` are in the home project.
+- Review page v7: block "Lower third fix", tags N1-N12, L5, L6.
+
+Next action: Ty opens both v05 files in Premiere, types a long and a short name, and approves on the review page | Still unverified: v05 in Premiere (UNTESTED, needs real press); whether "right margin" means right-aligned (assumed)
