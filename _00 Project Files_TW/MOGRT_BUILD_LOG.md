@@ -93,3 +93,7 @@ Next action: Ty picks T1 and/or T2 on the review page  |  Still unverified: the 
 - Review page v7: block "Lower third fix", tags N1-N12, L5, L6.
 
 Next action: Ty opens both v05 files in Premiere, types a long and a short name, and approves on the review page | Still unverified: v05 in Premiere (UNTESTED, needs real press); whether "right margin" means right-aligned (assumed)
+
+- 2026-12-16 Settled: right margin = right-aligned (Ty: "yes"). Ty is testing v05 in Premiere.
+
+Next action: Ty tests v05 in Premiere and approves or notes on the review page | Still unverified: v05 in Premiere (UNTESTED, needs real press)
