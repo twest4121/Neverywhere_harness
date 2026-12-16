@@ -25,7 +25,7 @@ Feel (R4.2): raw, intimate, homegrown, a touch of polish, personal. Same Brookly
 | `nevery logo.png`, `Neverywhere_bug.ai` | Square version and the source |
 
 - The first N is always reversed (И). Never "fix" it.
-- The bug sits top right inside the 9:16 safe area on every frame of socials, short edits and full sets: about 25% of frame width on 9:16, 12% on 16:9.
+- The bug sits top right inside the 9:16 safe area on every frame of socials, short edits and full sets: about 15% of frame width on 16:9 (copied from the Telescreens edit; the MOGRT has a size slider).
 - Full sets only: it may move to the Coulou position (bottom right, larger). No other position.
 - White only on picture. Never recolour, never fill the box, no shadow heavier than the lower thirds'.
 - End cards and "Coming soon" may run the wordmark large, unboxed, centred.
@@ -50,17 +50,17 @@ Feel (R4.2): raw, intimate, homegrown, a touch of polish, personal. Same Brookly
 - Per show: a "showtime" grade sets that night's light. All grading in Resolve on the work computer. Skin stays natural.
 
 ## Graphics kit (built in AE on the Mac Studio, handed to Premiere as MOGRTs)
-First batch (Ty, 2026-12-16): the bug, the lower third, the song title, the Full Set / Out Now card.
+First batch built 2026-12-16 in thread "Build first Neverywhere MOGRTs", from `Brand Assets/Neverywhere_Home/Neverywhere_Home_v01.aep`; files in `Brand Assets/MOGRTs/`; review page https://claude.ai/artifact/S4udGs6xpLbtUBMfPD8EHE.
 
 | Graphic | Now | Next |
 |---|---|---|
-| The bug | PNG + .ai | MOGRT with three positions: 9:16 top right, 16:9 top right, 16:9 Coulou (bottom right, larger) |
+| The bug | **Built, approved:** `Neverywhere_Bug_16x9_v02` (Position: top right or Coulou spot), `Neverywhere_Bug_9x16_v02`; opacity + size sliders | |
 | Neverywhere presents | Rendered .mov (has a Bodoni layer) | Rebuild in Perandory only; AE comp "neverywhere presents 2" |
 | Show title (artist + subtitle) | Built by hand | Template with artist and subtitle fields |
-| Song title | Built by hand in Premiere | MOGRT: artist, song, version |
-| Lower third | `Neverywehre_L3s.mogrt`: 9:16 (1080×1920), 23.976, 5 s; fields name (Perandory SC 140), role (Helvetica Light 82), both positions, an unlabelled slider | Add a 16:9 version, label the slider, fix the name typo |
+| Song title | **Built:** `Neverywhere_SongTitle_9x16_v02` (30), `_16x9_v02` (23.976); artist, song, position, Scale, shadow, Texture | |
+| Lower third | **Built:** `Neverywhere_L3_9x16_v04`, `_16x9_v04` (23.976); name, role, positions, rule length, Scale, Texture | Replaces `Neverywehre_L3s.mogrt` |
 | Captions | By hand | Premiere caption style |
-| Full Set / Out Now / Coming Soon | Rendered .mov | MOGRT with a word list |
+| Full Set / Out Now / Coming Soon | **Built:** `Neverywhere_FullSet_9x16_v01`; four word fields, Scale, black background switch | 16:9 if full shows need it |
 | End card | By hand | Template once the site handle is settled; remove the Spotify CTA comps |
 | Picture in picture | By hand | Template |
 | Three-up stack (9:16) | By hand (Coulou) | Split template |
@@ -69,7 +69,7 @@ First batch (Ty, 2026-12-16): the bug, the lower third, the song title, the Full
 Locked wide from the audience floor with the room in shot; close handheld with shallow focus and the mic in frame; phones in the crowd as part of the story; room details (plasma ball, candles, posters) as cutaways; shoot through plants and candles; whip pans and blur on the hits; interviews with the band on the couch, vertical 4K, shelves behind.
 
 ## Texture
-Analog and tactile: flicker, soft glow, VHS and film damage, Super 8 perforations, halftone, paper, CRT. On packaging (opens, title cards, transitions, end cards, photo rushes) and on performance: the A camera stays clean most of the time; other cameras, and the A camera when needed, can take texture (started on the most recent edit). One texture at a time on a graphic; flicker + glow is the house pair. Sources: the AE texture comps and `Brand Assets/Film Artifacts`. Plugins: Red Giant Universe, Sapphire, Magic Bullet Film, Impact (the work computer needs the same set).
+Analog and tactile: flicker, soft glow, VHS and film damage, Super 8 perforations, halftone, paper, CRT. On packaging (opens, title cards, transitions, end cards, photo rushes) and on performance: the A camera stays clean most of the time; other cameras, and the A camera when needed, can take texture (started on the most recent edit). The lower third and song title MOGRTs carry a Texture switch (Clean default, T1 VHS, T2 Scanlines; graphic only). One texture at a time on a graphic; flicker + glow is the house pair. Sources: the AE texture comps and `Brand Assets/Film Artifacts`. Plugins: Red Giant Universe, Sapphire, Magic Bullet Film, Impact (the work computer needs the same set).
 
 ## Formats
 | Output | Size | fps | Length | Sequence name |
