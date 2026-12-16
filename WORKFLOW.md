@@ -22,4 +22,4 @@ Git carries the harness between them (`/send-to-other-mac` in harness-core). Foo
 - The machines and job words are in `_machine/machines.json`; add a word there when a job slips past.
 - Cloud threads are on neither Mac: they ask the top question and run app work through Remote Control on the right Mac.
 
-UNTESTED, needs real press: the hooks fire in a real session on each Mac.
+Proven 2026-12-16: 5 hand tests on the Mac Studio; on the work computer a real Claude session flagged "build the lower third mogrt" (Ty: "great that worked."). Still to see: the start message in a real Mac Studio session.

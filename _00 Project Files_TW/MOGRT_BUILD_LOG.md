@@ -1,0 +1,79 @@
+# MOGRT build log (first batch, Mac Studio)
+
+**Home project (Ty, 2026-12-16: "one After Effects project that's the base project and home for all of our Neverywhere assets"):** `Brand Assets/Neverywhere_Home/Neverywhere_Home_v01.aep` on the G-DRIVE (out of git). Save new versions as `_v02`, `_v03`…
+Folders: 01 Bug · 02 Lower Third · 03 Song Title · 04 Full Set - Out Now · 05 Neverywhere Presents · 06 End Card · 10 Sources · 20 Imported originals (reference only) · _preview (not exported).
+"20 Imported originals" holds copies of `Working Files/Nevery_TT and Endcard.aep` (has the Neverywhere_L3s and Full Set, Out Now comps) and `Working Files/Neverywhere_End Card 01 .aep`; the files on disk are untouched. New work duplicates comps out of there, never edits them in place.
+MOGRTs export to `Brand Assets/MOGRTs/`. Preview stills (bug painted out of finals with ffmpeg delogo): `Brand Assets/Neverywhere_Home/_preview_stills/`.
+Superseded: `Brand Assets/MOGRTs/_AE/Neverywhere_MOGRTs_v01.aep` (the first 10 minutes, before the home project).
+
+## 2026-12-16 · Block 1: the bug · UNTESTED, needs real press in Premiere
+- Source: `Brand Assets/nevery logo_02.png` (864×158, boxed И wordmark, packed into the MOGRT).
+- Positions measured from the finals (box edges in pixels):
+  - 16:9 top right = Telescreens Full Show: centre 1711,85, 293 px wide (scale 33.9%).
+  - 16:9 Coulou spot = coulou_showtime 01: centre 1645,957, 480 px wide (scale 55.6%).
+  - 9:16 top right = Telescreens Nothing Cutdown: centre 862,272, 265 px wide (scale 30.7%).
+- `Neverywhere_Bug_16x9_v01.mogrt` (1920×1080, 23.976, 10 s, static so it stretches): Position dropdown (Top right / Coulou spot), opacity slider.
+- `Neverywhere_Bug_9x16_v01.mogrt` (1080×1920, 30, 10 s): opacity slider.
+- Note: the style guide said 12% of width on 16:9; the Telescreens final is 15%, so the build follows the final.
+- Preflight: AE 27.0.1, no dialogs, render queue empty, empty untitled project before the save-as.
+
+Ty on the bug (2026-12-16): "This looks great. Keep going here."
+
+## 2026-12-16 · Block 2: the lower third · UNTESTED, needs real press in Premiere
+- Built from the `Neverywhere_L3s` comp inside "20 Imported originals" (copied as `NW_L3_9x16`, then `NW_L3_16x9`); the original `.mogrt` and `.aep` are untouched.
+- Typo fixed in the template name: `Neverywhere_L3_9x16_v02.mogrt`, `Neverywhere_L3_16x9_v02.mogrt` (v02 because the old file is v1).
+- Controls renamed: Name, Name position, Role, Role position, Rule length (the old unlabelled "Slider Control" is the rule's width).
+- Hold made longer: the exit moved 2 s later, so at the default 5 s it holds about 3.4 s (it was about 1.4 s). Intro (0-0.85 s) and outro (3.8 s-end) are protected regions, so stretching the clip in Premiere only makes the hold longer.
+- 16:9: same build under a "Layout (16x9)" null, scaled 70% and placed lower left (name about 98 px tall, role about 57). Role's Transform effect reset to (975, 596) so it hides properly on exit, as in 9:16.
+- Frame rate: both stay 23.976 (interviews are 23.976). The 9:16 MOGRT plays fine in a 30 fps social sequence.
+- Known: in the 16:9 one, the "Name position" and "Role position" values are inside the 70% layout, so their numbers don't match the frame's pixels. Dragging still works.
+
+## 2026-12-16 · Lower third approved, notes applied (v03) · bug v02
+
+Ty approved the lower third on the review page (https://claude.ai/artifact/S4udGs6xpLbtUBMfPD8EHE) with notes: "make sure the motion looks really smooth"; "in the final MoGart, we need scale control from the center point"; and a new test, a VHS / scanline texture over the lower third.
+
+- **Scale:** new "Master scale" guide null in NW_L3_9x16 (pivot 498,1062) and NW_L3_16x9 (pivot 448,868), at the graphic's own centre, with anchor equal to position so 100% is pixel-identical (checked). Slider "Scale" on Style Controls, clamp 10 to 400, shown as "Scale (%), from the centre". Checked at 70% and 140%: no clipping. Scaling from the frame's centre was tried first and pushed the graphic off the left edge, so it was dropped.
+- **Role clipping fix:** the Role's Transform effect clipped the text when scaled. The effect is now off, with its offset moved into the Role layer's anchor (61.17,-132.06) in both comps. The 16:9 Role now uses the same geometry as 9:16 (it was hand-tuned before).
+- **Smoothness:** comp motion blur on (shutter 180, phase -90) on Name, Role and Rule. The exit now accelerates (out ease 75%, linear arrival). The first review clips were 12 fps; the v03 clips are 23.976.
+- **Bug v02:** a "Size" slider (25 to 300) shown as "Bug size (%)", scaling around the bug's own anchor, in both bug comps.
+- **Texture test (not a template yet):** comps _test_L3_16x9_T1_VHS, _test_L3_16x9_T2_scanlines and _test_L3_9x16_T1_VHS, built from native effects (Venetian Blinds scanlines, Shift Channels red/cyan split ±3px on Screen copies, Noise, Glow, a 12 fps 1–2px jitter). The house textures (crt_rectangle.png, 8mm grain) are on /Volumes/Working, which is not mounted on the Mac Studio.
+- **Exported:** MOGRTs/Neverywhere_L3_9x16_v03, _L3_16x9_v03, _Bug_16x9_v02, _Bug_9x16_v02 (control names checked in definition.json). v01/v02 kept. Note: egp.export_mogrt wrote each file inside a folder of the same name; the files were moved up.
+- UNTESTED, needs real press: the Scale and Bug size sliders in Premiere.
+
+## 2026-12-16 · Block 3, song title (v01, waiting on Ty)
+
+- Measured from `Neverywhere_Telescreens/03 Exports/02 Finals/Telescreens_Baby Cutdown_v2.mp4` (1080x1920, 30): "Telescreens" cap height about 59 px, "Baby (acoustic version)" about 27 px, baselines 918 and 960, centred. On screen 0 to about 2.9 s with a hard cut.
+- Comps in 03 Song Title: `NW_SongTitle_9x16` (1080x1920, 30, 3 s; Helvetica-Bold 85, Helvetica-Light 39.5; group at 540,914) and `NW_SongTitle_16x9` (1920x1080, 23.976, 3.003 s; 75 / 34.5; group at 960,514).
+- Rig: a "Title group" null (anchor 0,0, at the block's centre) parents Artist and Song. Its position comes from a Point control and its scale from a Slider; an expression shrinks the group so the wider line fits 90% of the frame width. "Soft shadow" checkbox drives the Drop Shadow opacity (off by default). Lines fade and rise 14 px over 0.3 to 0.4 s (Song 0.08 s later) and fade out over the last 0.3 s. Motion blur on. Protected intro 0 to 0.6 s, outro last 0.4 s.
+- Checked: the match against the Baby cutdown crop, the shadow, a long song name (fits), and clips at full speed (S1 30 fps, S2 23.976). `hc-design motion` found nothing.
+- Exported `MOGRTs/Neverywhere_SongTitle_9x16_v01.mogrt` and `_16x9_v01.mogrt`. Controls: Artist, Song, Position, Scale (%) from the centre, Soft shadow (for bright shots).
+- UNTESTED, needs real press: typing names in Premiere and the shadow checkbox.
+
+## 2026-12-16 · Block 4, Full Set / Out Now (v01, waiting on Ty)
+
+- Source: the imported comp "Full Set, Out Now" (id 300, from Nevery_TT and Endcard.aep), left untouched. Duplicated to `NW_FullSet_9x16` (3914) in 04 Full Set - Out Now. 1080x1920, 30 fps, 4 s.
+- Card 1 is Full / Set and Card 2 is Out / Now, all Perandory-SemiCondensed and white, using the original keys and eases. Text is now centre-justified, and each word's x is moved so it lands at 540 through its null. Motion blur on (180 / -90).
+- Controls null: Scale slider and Black background checkbox (drives a black solid, off by default). A "Master scale" guide null at 540,960 parents the four word nulls. Protected markers: intro 0 to 0.7 s, outro last 0.5 s.
+- EGP has 4 word fields, Scale and Black background. Exported `MOGRTs/Neverywhere_FullSet_9x16_v01.mogrt`, and the control names were checked in definition.json.
+- Checked: default clip at full speed (F1). Long words Coming / Soon and Full / Session (F2) leave margins of 151 and 111 px. `hc-design motion`: one P2 for black from 3.80 to 3.97 s, which is the original's empty tail; kept.
+- Preview comps `_pv_FullSet_9x16` and `_test_FullSet_long` are in _preview (not exported).
+- UNTESTED, needs real press: typing words and the background checkbox in Premiere.
+
+## 2026-12-16 · Review page: approved blocks collapse and archive
+
+- Approve folds a block to its title with a green line. On the next visit approved blocks move to an "Approved" archive section. Tested in headless Chrome with a fake database.
+
+Next action: Ty approves or notes Song title, Full Set and the texture pick on the review page  |  Still unverified: the collapse and archive with a real click on the live page; all MOGRT controls in Premiere
+
+## 2026-12-16 · Texture switch in the lower third and song title (L3 v04, song title v02)
+
+- Each template got a dropdown "Texture" on its controls layer (Clean, T1 VHS, T2 Scanlines), shown in EGP as "Texture (Clean, T1 VHS, T2 Scanlines)". Clean is the default.
+- Three adjustment layers sit right under the controls layer; on the song title they are at the top. From the top:
+  - "Texture": jitter Transform on T1, Venetian Blinds (38 on T1, 28 on T2, 90°, width 4, feather 1), Noise 18 on T1, Glow intensity 0.6 on T1. Its opacity is 0 on Clean.
+  - "Texture: split red" and "Texture: split cyan": blend mode Screen, Transform ±3 px with the same jitter, Shift Channels. Opacity is 55 on T1 and 0 otherwise.
+- Lesson: Venetian Blinds on a Screen adjustment layer punches holes through the original. Keep the blinds only on the top "Texture" layer.
+- The split is a little softer than the first test comps, because the copies now screen over the text instead of sitting under it. I matched it by eye at 55% opacity.
+- Native effects only: no Universe effects and no Mettle VR effect, so the templates work on any Mac.
+- Exported to `MOGRTs/`: `Neverywhere_L3_9x16_v04`, `Neverywhere_L3_16x9_v04`, `Neverywhere_SongTitle_9x16_v02`, `Neverywhere_SongTitle_16x9_v02`. The Texture control was checked in each definition.json. Previews X1 to X8 are on the review page. `hc-design motion` on X2: no findings.
+
+Next action: Ty picks T1 and/or T2 on the review page  |  Still unverified: the Texture dropdown in Premiere (UNTESTED, needs real press); the approve and collapse behaviour with a real click
