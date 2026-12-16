@@ -195,6 +195,31 @@
     "grading": "I do grade in Resolve. I don't have Resolve on my Mac Studio. It's on my work computer, and so I do all the grading there. That's where those files live.",
     "oks": "You should install the rest of the family in the Mac Studio. Yes, you can scan the project. Yes, you can push the project scan notes. That sounds good, and I will save and close the press test project in After Effects so you can work in it now."
    }
+  },
+  "8": {
+   "done": true,
+   "answers": {
+    "R8.1": {
+     "q": "Which areas would be worth a director?",
+     "a": "For the directors, I think we should certainly have:\n\n* A video and an editing director.\n* A set design and art direction director, just an art director that controls set design, mood, and all that.\n* A camera and technical director who can think about lighting and the space, and, if we're doing a bigger setup and production, other logistics and technical information needed for producing and putting a creative idea together.\n* An innovation director in some way. That's a director who would almost be responsible for knowing who's maybe acting as an A&R for us, but also helps scan what artists and musicians are doing to showcase their music in cool, innovative ways, and propose those things and ideas to the group as new things to decide.",
+     "open": false
+    },
+    "R8.2": {
+     "q": "What should each hand you, and how many?",
+     "a": "I feel like, for now, the only director we would want delivering ideas would be this innovation director. I think they should all be handing ideas and bringing their thoughts, but I think we're going to limit the roundtable actions and how often we're getting these ideas. ... We want it to be 2 ideas max.",
+     "open": false
+    },
+    "R8.3": {
+     "q": "How often?",
+     "a": "I think we can do these rounds every 3 weeks.",
+     "open": false
+    },
+    "R8.4": {
+     "q": "Which can wait?",
+     "a": "I think we can wait to create other directors later.",
+     "open": false
+    }
+   }
   }
  }
 }

@@ -147,3 +147,25 @@ Ty answered in one message (2026-12-16, 11:41 AM ET); filed by question, word fo
 - Grading: "I do grade in Resolve. I don't have Resolve on my Mac Studio. It's on my work computer, and so I do all the grading there. That's where those files live."
 - Fonts, scan, push, AE: "You should install the rest of the family in the Mac Studio. Yes, you can scan the project. Yes, you can push the project scan notes. That sounds good, and I will save and close the press test project in After Effects so you can work in it now."
 - R6.4 PostHaste template (found on the Mac, not Ty's words): `~/Library/Application Support/Digital Rebellion/Post Haste/Templates/Neverywhere_PP_AE.pht`, backup in Downloads/PostHaste_Transfer.
+
+## Round 8 · Directors
+
+Ty answered in one message (2026-12-16, 11:47 AM ET); filed by question, word for word.
+
+**R8.1 · Which areas would be worth a director?**
+> "For the directors, I think we should certainly have:
+>
+> * A video and an editing director.
+> * A set design and art direction director, just an art director that controls set design, mood, and all that.
+> * A camera and technical director who can think about lighting and the space, and, if we're doing a bigger setup and production, other logistics and technical information needed for producing and putting a creative idea together.
+> * An innovation director in some way. That's a director who would almost be responsible for knowing who's maybe acting as an A&R for us, but also helps scan what artists and musicians are doing to showcase their music in cool, innovative ways, and propose those things and ideas to the group as new things to decide."
+
+**R8.2 · What should each hand you, and how many?**
+> "I feel like, for now, the only director we would want delivering ideas would be this innovation director. I think they should all be handing ideas and bringing their thoughts, but I think we're going to limit the roundtable actions and how often we're getting these ideas."
+> "We want it to be 2 ideas max."
+
+**R8.3 · How often?**
+> "I think we can do these rounds every 3 weeks."
+
+**R8.4 · Which can wait?**
+> "I think we can wait to create other directors later."
