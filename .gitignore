@@ -2,3 +2,19 @@
 .claude/harness-core.root
 **/index.local.html
 .DS_Store
+# Media and app projects stay on the G-DRIVE (R3.3, Ty approved 2026-12-16)
+_exports/**
+!_exports/README.md
+*.mov
+*.mp4
+*.mxf
+*.insv
+*.arw
+*.cr2
+*.wav
+*.mp3
+*.prproj
+*.aep
+*.drp
+*.otf
+*.ttf

@@ -1,4 +1,4 @@
-# Setup proposals (draft from the interview, 2026-12-16)
+# Setup proposals (from the interview, approved by Ty 2026-12-16)
 
 > **⚠ Assumptions need your eyes**
 > 1. No Render Review page: Ty reviews cuts in Premiere (R7.2). Pages are only for tests and storyboards.

@@ -83,8 +83,8 @@
     },
     "R3.5": {
      "q": "Is the existing ty_claude_workspace/Neverywhere_Series folder an earlier start, or separate?",
-     "a": "",
-     "open": true
+     "a": "It's an earlier start. That FOT folder is an earlier start",
+     "open": false
     }
    },
    "note": "I think one of the first steps we'll want to do once everything is set up here is to build out a style guide."

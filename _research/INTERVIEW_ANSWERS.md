@@ -62,7 +62,8 @@ Asked in two messages (the G-DRIVE survey answered part of it first); Ty answere
 
 Which file is the Neverywhere font is (open) until the style guide reads Brand Assets.
 
-**R3.5 · Is the existing `ty_claude_workspace/Neverywhere_Series` folder an earlier start, or separate?** (open, not answered yet)
+**R3.5 · Is the existing `ty_claude_workspace/Neverywhere_Series` folder an earlier start, or separate?** (answered 2026-12-16, 12:06 PM ET)
+> "It's an earlier start. That FOT folder is an earlier start"
 
 **Ty's note on next steps (same message):**
 > "I think one of the first steps we'll want to do once everything is set up here is to build out a style guide."
