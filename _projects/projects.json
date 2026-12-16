@@ -1,0 +1,23 @@
+{
+  "_draft": "From the interview 2026-12-16 (R5, R2, R1). Ty ticks it in _research/INTERVIEW_REVIEW.md.",
+  "projects": [
+    {
+      "id": "neverywhere",
+      "name": "Neverywhere (loft show series)",
+      "about": "Showcasing up-and-coming bands and artists in New York City lofts. (R1.1)",
+      "media_bank": ["/Volumes/G-DRIVE PROJECT/Personal Projects/Neverywhere Series"],
+      "shows": ["Telescreens", "Coulou", "Kevin Holliday", "SylanPaul", "Syte", "bby"],
+      "per_show": "One After Effects and one Premiere project per show, made with Post Haste Neverywhere_PP_AE; sequences split by output. (R5.1)",
+      "outputs": ["full set (YouTube, 16:9)", "social cuts (9x16)", "2-3 short edits incl. a 30-45 s hero edit", "artist interviews", "fan interviews", "trailer that doubles as the social flyer", "occasional flyer design"],
+      "rules": "AI-made material allowed (R5.2). Footage, artist likeness and music may be used on Neverywhere's handles (R5.3). Never email, DM or post unless Ty says so for that case (R10.1).",
+      "ai_allowed": true,
+      "collaborators": ["Ty", "Fabi", "Tia", "future editors"]
+    }
+  ],
+  "source_tags": ["made-by-ty", "ty-sourced", "licensed", "ai-generated", "collab"],
+  "hard_rules": [
+    "Never email, DM or post anything unless Ty says so for that case. (R10.1)",
+    "Footage, audio and project files stay on the G-DRIVE, out of git. (R3.3)",
+    "Ask Ty before any paid AI run; no budget set. (R9.2)"
+  ]
+}

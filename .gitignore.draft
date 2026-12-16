@@ -1,0 +1,16 @@
+# Draft from the interview (2026-12-16): add to .gitignore once ticked (R3.3)
+_exports/**
+!_exports/README.md
+*.mov
+*.mp4
+*.mxf
+*.insv
+*.arw
+*.cr2
+*.wav
+*.mp3
+*.prproj
+*.aep
+*.drp
+*.otf
+*.ttf
