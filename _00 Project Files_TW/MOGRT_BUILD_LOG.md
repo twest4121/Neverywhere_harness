@@ -177,3 +177,20 @@ Next action: Ty pulls on the work computer | Still unverified: a transparent (no
 - Lost by matting to the logo: the VHS tape lines and noise outside the letters (they were on the black).
 
 Next action: Ty checks v02 over footage in Premiere | Still unverified: in Premiere (UNTESTED, needs real press)
+
+## 2026-12-17 Ty's work-computer notes: opener v03, calmer house look (L3 v11, Song v05, Full Set v03)
+Ty: "we can remove the presents ... just have the Neverywhere logo. Have this flicker strobe opening ... a little bit of glow on it so it just seems like a nice, visible white". "the lower third, it's a little too glitchy, so we're going to have to tone down the glitchiness ... make sure this is carried through across everything else."
+
+**Opener** (comp NW_Opener_LogoScan_9x16_alpha_v03, id 6236, on a copy of the logo source with "presents" turned off):
+- Logo brightened with Levels (input white 0.6).
+- The glow on the logo layer is set to threshold 45, radius 35, intensity 0.9, based on colour.
+- A "Soft glow (white halo)" layer sits under it: Levels (keeps the bright letters only), alpha from luminance, white fill, blur 12 x3, at 55% of the logo's opacity.
+- The cut-on strobe (0,100,25,100) is kept. The steady flicker after it is down from 0-18% to 0-6%, so it doesn't look like it's fading.
+- Rendered to Openers/Neverywhere_Opener_9x16_v03_alpha_glow.mov (ProRes 4444 with alpha, 12 MB, 97.6% clear) on the G-DRIVE and in the repo.
+- Known look: the logo's semi-clear plate picks up a little of the halo, so it reads slightly frosted.
+
+**House look, calmer** (all 5 comps): Colour fringe 60→25%, Fringe offset 2→1 px, Wiggle 0.5→0.25 px. Grain unchanged at 8.
+- Exported L3_9x16/16x9_v11, SongTitle_9x16/16x9_v05, FullSet_9x16_v03.
+- Sheet: review/media/O1_opener_glow.jpg (O1/O2 opener, G1/G2 lower third).
+
+Next action: Ty reviews O1 sheet; push when he says | Still unverified: in Premiere (UNTESTED, needs real press)
