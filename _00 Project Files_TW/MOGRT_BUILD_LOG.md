@@ -159,3 +159,10 @@ Next action: Ty decides whether the grey covers all MOGRTs and the style guide |
 - Not done: the bugs (v02). Ty to confirm whether they get the look too.
 
 Next action: Ty compares H1/H5 and says if the fringe and grain strength match | Still unverified: in Premiere (UNTESTED, needs real press)
+
+## 2026-12-17 Neverywhere Presents opener render (Ty: "This is a key thing we use across all of our projects. We want it up in GitHub.")
+- Rendered NW_Opener_LogoScan_9x16_test (id 5922, 2.5s, 23.976) as ProRes 4444 (HQ + Alpha). Includes its uni.VHS and S_ScanLines layers, with no watermark seen. 87 MB.
+- It has a black background (the comp's own Black background layer), so the alpha channel is solid.
+- Saved to the G-DRIVE at Brand Assets/Openers/ and in the repo at _00 Project Files_TW/Openers/. .gitignore and NOT_IN_GIT.md now have a narrow exception for that folder.
+
+Next action: Ty pulls on the work computer | Still unverified: a transparent (no black) version, if wanted
