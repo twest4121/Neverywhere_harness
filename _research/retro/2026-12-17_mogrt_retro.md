@@ -58,8 +58,14 @@ Proposals only. Nothing changes in the workflow until Ty ticks a line.
     - **Colour controls** for text and background on every part.
     - **A Position point control** for the part that moves.
     - Native only (Color Control).
+  - From your three SPOT Fitness MOGRTs (Header, L3s, Supers):
+    - **Dropdown presets instead of loose sliders:** "Spacing Preset" and "Color Options" menus. The Supers keep the fine Y sliders inside closed groups (P1, P2) behind the preset.
+    - **An on/off checkbox per optional line** (Line 2, Line 3, Subheader).
+    - **Scale shown directly** as the layer's Scale, last in the list.
+    - Text first, in a "Text" or "Copy" group; native effects only.
   - **What this means for ours:**
     - Add a Role on/off, a Text colour and a Design Notes field.
+    - Use a menu for any choice with set options (look, spacing, colour) instead of several sliders.
     - Group our controls the same way: Text (name, role), Look (texture), Placement (Position, Scale from the middle).
     - For long names, make a two-line lower third and song title as separate templates, with a note pointing to them, instead of more switches.
     - Drop the look controls now that the look is locked: Texture menu, Logo scan look and the four house-look sliders.
