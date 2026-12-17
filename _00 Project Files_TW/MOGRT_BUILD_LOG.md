@@ -77,3 +77,123 @@ Next action: Ty approves or notes Song title, Full Set and the texture pick on t
 - Exported to `MOGRTs/`: `Neverywhere_L3_9x16_v04`, `Neverywhere_L3_16x9_v04`, `Neverywhere_SongTitle_9x16_v02`, `Neverywhere_SongTitle_16x9_v02`. The Texture control was checked in each definition.json. Previews X1 to X8 are on the review page. `hc-design motion` on X2: no findings.
 
 Next action: Ty picks T1 and/or T2 on the review page  |  Still unverified: the Texture dropdown in Premiere (UNTESTED, needs real press); the approve and collapse behaviour with a real click
+
+## 2026-12-16 Lower third v05: shared right edge, default names (Ty's Premiere notes)
+- Rebuilt in NW_L3_9x16 (3465) and NW_L3_16x9 (3523). A guide null "Lockup" holds the right edge. "Name line" and "Role line" nulls are its children. Name, role and both mattes are anchored on their right edge. The rule is anchored on its right end, and its width = the longer text line x Rule length %.
+- The "Name position" and "Role position" controls are replaced by one "Position (right edge of name and role)".
+- Auto-fit on the Lockup scale keeps the lockup 60 px (9:16) / 96 px (16:9) inside the frame at any Scale. The Master scale pivot follows the centre of the lockup.
+- Source Text fallback expression: a blank field shows "Artist Name" / "ROLE".
+- **Root cause of the empty fields in Premiere:** the v04 (and older) MOGRTs had blank text defaults saved (`textEditValue: ""`). Fix: re-made the Name and Role layers and re-added them to Essential Graphics while their text was "Artist Name" / "ROLE". The v05 definition.json now reads Name="Artist Name", Role="ROLE".
+- Loop 1 (9:16, 4 names): a big Scale ran off the left edge; fixed with the auto-fit.
+- Loop 2 (both sizes, 6 tests): the 16:9 rule was 1.4x too long, because the text layers there carry their own 70% scale. Fixed: widths now include each layer's scale.
+- Loop 3: the 16:9 rule touched the role. Rule moved to 44 and Role line to 2.6 (lockup space). Full-speed clips L5 and L6 rendered.
+- Motion check: P2 frozen stretch on the hold, which is expected. On L6 the check saw no movement at all (graphic too small for its threshold), but the in/out frames show the animation.
+- First v05 export (blank defaults) is kept in MOGRTs/_superseded/.
+- Exported: MOGRTs/Neverywhere_L3_9x16_v05.mogrt, Neverywhere_L3_16x9_v05.mogrt. Test comps `_lt_[vh]1-6` and `_ltpv_[vh]1-6` are in the home project.
+- Review page v7: block "Lower third fix", tags N1-N12, L5, L6.
+
+Next action: Ty opens both v05 files in Premiere, types a long and a short name, and approves on the review page | Still unverified: v05 in Premiere (UNTESTED, needs real press); whether "right margin" means right-aligned (assumed)
+
+- 2026-12-16 Settled: right margin = right-aligned (Ty: "yes"). Ty is testing v05 in Premiere.
+
+Next action: Ty tests v05 in Premiere and approves or notes on the review page | Still unverified: v05 in Premiere (UNTESTED, needs real press)
+
+## 2026-12-16 MOGRT pass 2: lower third v06, song title v03 (Ty's Premiere notes)
+- Exit bug: on 16:9 the name/role keyframes travelled 84/52.5 units, less than text height plus matte, so the letter tops and accent marks stayed inside the mask after the out. Fix: a position expression scales the keyed travel so it equals (text height + 27.5) x layer scale, for both the in and the out. The last frame is checked to have 0 white pixels on both sizes with "Beyoncé Ñoño Ångström".
+- The song title fades out, so it has no leftover marks; it was checked with accents.
+- T1, in all four comps: jitter (random-0.5)*2 → *0.5; split offset ±3 → ±1, opacity 55 → 30; scanline completion 38 → 52. T2 is unchanged.
+- Exported: L3_9x16_v06, L3_16x9_v06, SongTitle_9x16_v03, SongTitle_16x9_v03. Defaults checked in definition.json. Copied to `_00 Project Files_TW/MOGRTs/`.
+- Review page v9: block "MOGRT pass 2", tags X9 to X13.
+
+Next action: Ty tests v06/v03 in Premiere and sends the T1 reference | Still unverified: v06/v03 in Premiere (UNTESTED, needs real press); T1 strength until Ty's reference arrives
+
+## 2026-12-16 Lower third v07: equal gap around the bar (Ty: "i want equal spacing")
+- New slider on Style Controls, "Gap" (9:16 default 11, 16:9 default 8, in Lockup units), exposed in the MOGRT as "Gap (name to bar = bar to role)". The control is listed first, because EGP adds controls to the top of the list.
+- Rule position expression: the name's resting bottom edge (from its source rect, anchor, scale and position key 2), plus Gap, plus half the stroke width.
+- Role line position expression: the role's resting top edge goes to the rule, plus half the stroke, plus Gap.
+- Applied to NW_L3_9x16 (3465), NW_L3_16x9 (3523) and Ty's _lt_v7 > Pre-comp 1 (5601).
+- Measured at rest (2.5 s), name-to-bar / bar-to-role gaps in px:
+  - 9:16: 11/11 Kevin Holliday, 11/11 Bo, 5/5 long name (the lockup auto-fit scales the gap with everything else).
+  - 16:9: 5/6 Kevin Holliday, 5/6 Bo, 5/5 accents.
+  - First and last frames are still empty.
+- Exported L3_9x16_v07 and L3_16x9_v07. Defaults "Artist Name"/"ROLE" checked. Copied to `_00 Project Files_TW/MOGRTs/`. Sheet: review/media/G1_equal_gap.jpg (G1-G5).
+- The tight scan line texture (NW_TEX_plugin_scan_VHS_matte_9x16_v02_tight.mp4) is only in _lt_v7. It is not in the v07 MOGRTs yet.
+
+Next action: Ty tests v07 in Premiere and decides whether the tight scan line texture goes into the MOGRTs | Still unverified: v07 in Premiere (UNTESTED, needs real press)
+
+## 2026-12-16 Lower third v08: "Logo scan look" switch (Ty: "the logo mark ... I want to use for lower thirds as well")
+- Source: NW_Opener_LogoScan_9x16_test (id 5922), built natively: Venetian Blinds 30 / 4 / 0.5, Gaussian 0.8, Glow (threshold 55, radius 23, intensity 0.6), cut on/off flicker. Its uni.VHS and S_ScanLines layers are left out: they need plugins, and S_ScanLines draws nothing on its own.
+- New checkbox on Style Controls, "Logo scan look", exposed as "Logo scan look (cut on/off, scan lines, glow)". Off = v07 behaviour.
+- When it is on:
+  - A new adjustment layer "Logo scan look (cut on/off + glow)" (under the Texture layers) turns on scan lines, softening and glow.
+  - Name and Role stop sliding (position holds key 2).
+  - The Rule's trim draw-on/off holds full.
+  - Name, Rule and Role each cut on from their own start (0 / 0.21 / 0.42 s) with the on pattern 0,100,25,100. All three cut off over the last 4 frames (100,30,100,0), with a light flicker (12 fps, 0-18%).
+- Bug found and fixed in the loop: before a layer's in-point, the frame index went negative and Role's opacity expression broke. Clamped with Math.max(0, ...).
+- Checked on 9:16 and 16:9 with Kevin Holliday / ARTIST. Equal gaps from v07 still hold.
+- Exported L3_9x16_v08 and L3_16x9_v08: 8 controls, defaults "Artist Name"/"ROLE". Sheet: review/media/L1_logo_look.jpg (L1-L3). Clip: L4_logo_look_9x16.mp4.
+- The AE project is not saved by me: it also holds another thread's unsaved work, so Ty saves it.
+
+Next action: Ty saves the AE project, views L4, tests v08 in Premiere | Still unverified: v08 in Premiere (UNTESTED, needs real press)
+
+## 2026-12-16 Lower third v09: clean light grey text (Ty: "Stay gray, keep it clean across the board. You don't want that noise, that blur post-effect.")
+- New adjustment layer "Text grey (clean)" sits under the Texture layers and just above the text. It uses Levels (Individual Controls), with Output White x "Text grey (%)" on Style Controls (default 92 = RGB 235). The control is not in the MOGRT, so the grey stays the same everywhere.
+- Noise was tried and removed in the same pass. The "Soften" Gaussian blur was removed from the Logo scan look. Scan lines and glow stay.
+- Applied to NW_L3_9x16, NW_L3_16x9 and Ty's _lt_v7 > Pre-comp 1. Measured: brightest text pixel 235,235,235 on both sizes.
+- Exported L3_9x16_v09 and L3_16x9_v09.
+- Style guide says all text white: this is now open for Ty (lower third grey; whether every MOGRT follows).
+
+Next action: Ty decides whether the grey covers all MOGRTs and the style guide | Still unverified: v09 in Premiere (UNTESTED, needs real press)
+
+## 2026-12-17 House look (grain + wiggle) on L3 v10, Song v04, Full Set v02 (Ty: "The look of the grain and the wiggle is exactly what I'm wanting ... a locking style across all of our logos")
+- Source: _ltpv_v7 > "ADJ - VHS" (alpha-matted to the text): Noise HLS (grain, lightness 8, grain size 0.1, phase 0 to 2880 over 4.5s), uni.VHS (frame jitter 2, blend 11%), uni.RGB Separation 1.
+- Native rebuild, so it travels in a MOGRT. A new top adjustment layer, "House look (grain + wiggle)", is always on, with four sliders on the layer that are not exposed in Premiere:
+  - Grain amount (%) 8, driving Noise HLS with phase time*639.4.
+  - Wiggle (px) 0.5, driving a Transform jitter at 12 fps.
+  - Colour fringe (%) 60.
+  - Fringe offset (px) 2.
+- Colour fringe reuses the "Texture: split red/cyan" layers. Their opacity is now max(house fringe, the Texture menu's T1 30), and their offset is ±Fringe offset. The Full Set card got copies of those layers from the song title.
+- Full Set has a black background, so the grain shows faintly on the black too, as in the logo opener.
+- Exported: L3_9x16/16x9_v10, SongTitle_9x16/16x9_v04, FullSet_9x16_v02. Sheet: review/media/H1_house_look.jpg (H1-H4). Clip: H5_house_look_L3.mp4.
+- Not matched: uni.VHS's cyan/yellow tint and its slight softness. The native fringe is red/cyan, and there's no blur (Ty: no blur).
+- Not done: the bugs (v02). Ty to confirm whether they get the look too.
+
+Next action: Ty compares H1/H5 and says if the fringe and grain strength match | Still unverified: in Premiere (UNTESTED, needs real press)
+
+## 2026-12-17 Neverywhere Presents opener render (Ty: "This is a key thing we use across all of our projects. We want it up in GitHub.")
+- Rendered NW_Opener_LogoScan_9x16_test (id 5922, 2.5s, 23.976) as ProRes 4444 (HQ + Alpha). Includes its uni.VHS and S_ScanLines layers, with no watermark seen. 87 MB.
+- It has a black background (the comp's own Black background layer), so the alpha channel is solid.
+- Saved to the G-DRIVE at Brand Assets/Openers/ and in the repo at _00 Project Files_TW/Openers/. .gitignore and NOT_IN_GIT.md now have a narrow exception for that folder.
+
+Next action: Ty pulls on the work computer | Still unverified: a transparent (no black) version, if wanted
+
+## 2026-12-17 Opener v02 with transparency (Ty: "It definitely needs to be exported as an alpha layer")
+- v01 was solid: it had a black background, and uni.VHS fills the whole frame even with its Render Alpha option on.
+- New comp NW_Opener_LogoScan_9x16_alpha (id 6204), copied from the test comp:
+  - Black background turned off.
+  - ADJ - VHS and ADJ - scan lines 03 are alpha-matted to a hidden copy of the logo layer, "MATTE - logo alpha", the same setup as _ltpv_v7.
+- Checked: frame 0 is fully clear, and later frames are 97.7% clear with only the logo solid. Composited over a colour, it looks right.
+- Rendered as ProRes 4444 with alpha, 13 MB, to Openers/Neverywhere_Presents_Opener_9x16_v02_alpha.mov on the G-DRIVE and in the repo. v01 was removed from the repo and kept on the G-DRIVE.
+- Lost by matting to the logo: the VHS tape lines and noise outside the letters (they were on the black).
+
+Next action: Ty checks v02 over footage in Premiere | Still unverified: in Premiere (UNTESTED, needs real press)
+
+## 2026-12-17 Ty's work-computer notes: opener v03, calmer house look (L3 v11, Song v05, Full Set v03)
+Ty: "we can remove the presents ... just have the Neverywhere logo. Have this flicker strobe opening ... a little bit of glow on it so it just seems like a nice, visible white". "the lower third, it's a little too glitchy, so we're going to have to tone down the glitchiness ... make sure this is carried through across everything else."
+
+**Opener** (comp NW_Opener_LogoScan_9x16_alpha_v03, id 6236, on a copy of the logo source with "presents" turned off):
+- Logo brightened with Levels (input white 0.6).
+- The glow on the logo layer is set to threshold 45, radius 35, intensity 0.9, based on colour.
+- A "Soft glow (white halo)" layer sits under it: Levels (keeps the bright letters only), alpha from luminance, white fill, blur 12 x3, at 55% of the logo's opacity.
+- The cut-on strobe (0,100,25,100) is kept. The steady flicker after it is down from 0-18% to 0-6%, so it doesn't look like it's fading.
+- Rendered to Openers/Neverywhere_Opener_9x16_v03_alpha_glow.mov (ProRes 4444 with alpha, 12 MB, 97.6% clear) on the G-DRIVE and in the repo.
+- Known look: the logo's semi-clear plate picks up a little of the halo, so it reads slightly frosted.
+
+**House look, calmer** (all 5 comps): Colour fringe 60→25%, Fringe offset 2→1 px, Wiggle 0.5→0.25 px. Grain unchanged at 8.
+- Exported L3_9x16/16x9_v11, SongTitle_9x16/16x9_v05, FullSet_9x16_v03.
+- Sheet: review/media/O1_opener_glow.jpg (O1/O2 opener, G1/G2 lower third).
+
+Next action: Ty reviews O1 sheet; push when he says | Still unverified: in Premiere (UNTESTED, needs real press)
+
+## 2026-12-17 Lower third v12: role 20% smaller
+Ty: "We need the bottom word to be about 20% smaller." Role font size 82 → 65.6 in NW_L3_9x16 and NW_L3_16x9 (font size, not layer scale, so the role's mask box follows the text). Right edge still lines up with the name. Exported L3_9x16_v12 and L3_16x9_v12. Sheet: review/media/R1_role_smaller.jpg. UNTESTED, needs real press in Premiere.

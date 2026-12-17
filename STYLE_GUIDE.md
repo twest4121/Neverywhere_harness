@@ -46,8 +46,12 @@ Feel (R4.2): raw, intimate, homegrown, a touch of polish, personal. Same Brookly
 ## Colour
 - No brand swatches. All text is white; black only as a ground for cards.
 - The colour is whatever the frame looks like that night: each show's light (Telescreens red and amber, Coulou teal and candles), judged by eye.
+<<<<<<< HEAD
 - **LUT source of truth** (Ty, 2026-12-16): the organised LUT folder used in the Premiere edit, `/Users/twest/Documents/ty_claude_workspace/Neverywhere_harness/_00 Project Files_TW/LUTS` on the work computer. Not in git yet.
 - A camera: hero LUT `Neverywhere_LogtoRec709_basic_02.cube` (Ty, 2026-12-16: "one of the hero [LUTs] I've been using for the Neverywhere show frames"). Resolve 33-point. Lives in `/Library/Application Support/Blackmagic Design/DaVinci Resolve/LUT/TLW_CustomLUTS/` on the work computer; a copy is in G-DRIVE `Brand Assets/LUTs/` (not compared byte for byte). More A-camera LUTs to come. Other cameras: several LUTs in testing; goal is one locked LUT and look per shooter's camera, once every shooter's camera is known.
+=======
+- A camera: hero LUT `Neverywhere_LogtoRec709_basic_02.cube` (Ty, 2026-12-16: "one of the hero [LUTs] I've been using for the Neverywhere show frames"). Resolve 33-point. Lives in `/Library/Application Support/Blackmagic Design/DaVinci Resolve/LUT/TLW_CustomLUTS/` on the work computer; a copy is in G-DRIVE `Brand Assets/LUTs/` (not compared byte for byte). Ty's organized LUT folder, the LUTs used in the Premiere edit (Ty, 2026-12-16): `_00 Project Files_TW/LUTS` in this repo folder on the work computer (`/Users/twest/Documents/ty_claude_workspace/Neverywhere_harness/_00 Project Files_TW/LUTS`); not in git. More A-camera LUTs to come. Other cameras: several LUTs in testing; goal is one locked LUT and look per shooter's camera, once every shooter's camera is known.
+>>>>>>> origin/main
 - Per show: a "showtime" grade sets that night's light. All grading in Resolve on the work computer. Skin stays natural.
 
 ## Graphics kit (built in AE on the Mac Studio, handed to Premiere as MOGRTs)
@@ -68,6 +72,19 @@ First batch built 2026-12-16 in thread "Build first Neverywhere MOGRTs", from `B
 
 ## Camera and framing
 Locked wide from the audience floor with the room in shot; close handheld with shallow focus and the mic in frame; phones in the crowd as part of the story; room details (plasma ball, candles, posters) as cutaways; shoot through plants and candles; whip pans and blur on the hits; interviews with the band on the couch, vertical 4K, shelves behind.
+
+## Camera treatment (draft, from the Syte edit; Ty to approve)
+Each camera has its own job and look: A stays clean, the others carry the texture.
+
+| Camera | Treatment | Used for |
+|---|---|---|
+| A cam, main (Sony FX3) | Clean, on the light. Hero LUT `Neverywhere_LogtoRec709_basic_02.cube`, then the show's grade. Texture only now and then. | Most of the cut |
+| B cam | Own nest: Red Giant Universe (VHS, AV Club) + Sapphire (e.g. BlurChroma). **Exact stack and camera to confirm.** | Cutaways |
+| Mobile cam (phone, 4K H.264, "Fabi Cam") | "Mobile Super 8 (grain gate)": grain, gate, slight handheld shake, native effects only. Light leak on Multiply + film leader on Overlay over every clip, in the "mobile cam" nest (the full show uses "mobile cam", not "mobile cam Copy 01"). Replaces the 90s VHS / scanline look. | Crowd, POV |
+
+- One nest per camera, so one change reaches every clip from it.
+- Export finals from Premiere's Export tab, not Media Encoder (it renders Universe and Sapphire darker and purple).
+- Universe and Sapphire are welcome in Premiere looks; they don't travel in MOGRTs or to a Mac without them.
 
 ## Texture
 Analog and tactile: flicker, soft glow, VHS and film damage, Super 8 perforations, halftone, paper, CRT. On packaging (opens, title cards, transitions, end cards, photo rushes) and on performance: the A camera stays clean most of the time; other cameras, and the A camera when needed, can take texture (started on the most recent edit). The lower third and song title MOGRTs carry a Texture switch (Clean default, T1 VHS, T2 Scanlines; graphic only). One texture at a time on a graphic; flicker + glow is the house pair. Sources: the AE texture comps and `Brand Assets/Film Artifacts`. Plugins: Red Giant Universe, Sapphire, Magic Bullet Film, Impact (the work computer needs the same set).

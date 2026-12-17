@@ -25,3 +25,12 @@ _exports/**
 Adobe Premiere Pro Auto-Save/
 Video Previews/
 Audio Previews/
+
+# AE home project lives on the G-DRIVE (R3.3)
+_00 Project Files_TW/Neverywhere_Home/
+
+# MOGRT AE source and preview stills stay local (R3.3)
+_00 Project Files_TW/MOGRTs/_AE/
+
+# Ty 2026-12-17: the Neverywhere Presents opener is shared across all projects, so it lives in git (Ty asked for this case)
+!_00 Project Files_TW/Openers/*.mov
