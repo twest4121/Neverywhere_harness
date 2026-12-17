@@ -78,6 +78,13 @@ Proposals only. Nothing changes in the workflow until Ty ticks a line.
 - [ ] **P7 Fewer Premiere round trips.** Bundle notes into one pass per round ("send all notes in one list"), and only bump the version once per round, not per fix.
 - [ ] **P8 Plugin rule.** Settle assumption 1. If plugins are allowed, the export gate lists them and the work computer setup list says to install Universe.
 
+## Also learned
+- **I didn't start from the motion library's template knowledge.** Its build book family F1 already had an intake, a template checklist and MOGRT pitfalls (0-100 sliders, Media Replacement, real text defaults). The look-lock question would have come up in that intake. Proposal: every MOGRT build in any harness starts from F1.
+
+## Carried into the motion library (2026-12-17, Ty: "These learnings are brought into the motion library")
+- Retro: `TW_Motion Library/_directors/technical/retros/2026-12-17_neverywhere-mogrts/RETRO.md`
+- Build book F1 (`_directors/technical/build_book/FAMILIES.md`): Ty's MOGRT control pattern (best approach 10), the look-lock question, and the plugin-VHS and black-crop pitfalls (marked proposed).
+
 ## Next
 - When your MOGRTs arrive: I read each one's controls (names, types, order, defaults) and turn P6 into a real checklist.
 - Ticked proposals go into a `MOGRT_WORKFLOW.md` playbook in `_00 Project Files_TW/` and, for P3, a script in `_tools/`.
