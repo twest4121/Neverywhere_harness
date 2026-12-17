@@ -5,7 +5,6 @@ Proposals only. Nothing changes in the workflow until Ty ticks a line.
 > **⚠ Assumptions need your eyes**
 > 1. I guessed the Universe VHS look is now the house texture for every MOGRT, which overrides the "native effects only, works on any Mac" rule from v04. Decide: plugins allowed in MOGRTs (and every Mac installs Universe), or native only.
 > 2. I guessed most of the extra rounds came from the look changing direction, not from bugs. Tell me if the rounds felt different from your side.
-> 3. P6 now follows your four Social toolkit MOGRTs. Decide: keep Position on ours, or rely on Premiere's Motion like your toolkit does.
 
 ## What it took
 - Lower third v02 to v13 (12 exports), song title v01 to v06, Full Set v01 to v04, bug v01 to v02: 44 MOGRT files in two days.
@@ -28,6 +27,10 @@ Proposals only. Nothing changes in the workflow until Ty ticks a line.
 5. **No transparency check on export.** L3 9x16 v12 went out fully opaque (the VHS effect fills the frame) and was pushed. Nothing checked it.
 6. **Testing in Premiere only happens on the work computer**, after export, commit, push, pull and install. Each round trip is slow, and the version number climbs each time.
 7. **Small blocks weren't signed off before composing.** Texture was tested on its own (T1, T2), but type size, gap and role size kept changing after the texture was added on top.
+
+## Settled
+- 2026-12-17 Every Neverywhere MOGRT keeps a Position and a Scale control, both working from the middle of the graphic. Ty: "I do like keeping a position and a scale control that's centered in the middle, centered on our asset, so I can just scale it up and move it from the middle anchor."
+  - Today: the song titles already do this. The lower third's Position works from the right edge of the name, Full Set has Scale but no Position, and the bug has a Position menu (Top right / Coulou spot) and a Size slider.
 
 ## Proposals (tick to approve)
 - [ ] **P1 Lock the look on one still first.** Before any MOGRT rig, agree the look on one tagged sheet over real footage at full size (name, role, song, Full Set side by side). Rig only after you say it's locked.
