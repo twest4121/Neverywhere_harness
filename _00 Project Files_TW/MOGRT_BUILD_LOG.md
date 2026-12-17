@@ -144,3 +144,18 @@ Next action: Ty saves the AE project, views L4, tests v08 in Premiere | Still un
 - Style guide says all text white: this is now open for Ty (lower third grey; whether every MOGRT follows).
 
 Next action: Ty decides whether the grey covers all MOGRTs and the style guide | Still unverified: v09 in Premiere (UNTESTED, needs real press)
+
+## 2026-12-17 House look (grain + wiggle) on L3 v10, Song v04, Full Set v02 (Ty: "The look of the grain and the wiggle is exactly what I'm wanting ... a locking style across all of our logos")
+- Source: _ltpv_v7 > "ADJ - VHS" (alpha-matted to the text): Noise HLS (grain, lightness 8, grain size 0.1, phase 0 to 2880 over 4.5s), uni.VHS (frame jitter 2, blend 11%), uni.RGB Separation 1.
+- Native rebuild, so it travels in a MOGRT. A new top adjustment layer, "House look (grain + wiggle)", is always on, with four sliders on the layer that are not exposed in Premiere:
+  - Grain amount (%) 8, driving Noise HLS with phase time*639.4.
+  - Wiggle (px) 0.5, driving a Transform jitter at 12 fps.
+  - Colour fringe (%) 60.
+  - Fringe offset (px) 2.
+- Colour fringe reuses the "Texture: split red/cyan" layers. Their opacity is now max(house fringe, the Texture menu's T1 30), and their offset is ±Fringe offset. The Full Set card got copies of those layers from the song title.
+- Full Set has a black background, so the grain shows faintly on the black too, as in the logo opener.
+- Exported: L3_9x16/16x9_v10, SongTitle_9x16/16x9_v04, FullSet_9x16_v02. Sheet: review/media/H1_house_look.jpg (H1-H4). Clip: H5_house_look_L3.mp4.
+- Not matched: uni.VHS's cyan/yellow tint and its slight softness. The native fringe is red/cyan, and there's no blur (Ty: no blur).
+- Not done: the bugs (v02). Ty to confirm whether they get the look too.
+
+Next action: Ty compares H1/H5 and says if the fringe and grain strength match | Still unverified: in Premiere (UNTESTED, needs real press)
