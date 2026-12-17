@@ -205,3 +205,4 @@ Ty: "make sure now that the song title and the full set also have this texturing
 - Trade-offs: dark parts (drop shadows) go see-through; a few faint VHS tape lines show over footage.
 - Needs Universe (Maxon) installed on any Mac that plays these in Premiere.
 - Sheets: review/media/T1_vhs_transparency.jpg, T2_vhs_everywhere.jpg. UNTESTED, needs real press in Premiere.
+- 2026-12-17 Ty on the work computer: v12 in Premiere showed footage through it ("I could see the transparency ... There was no black screen"). Two possible reasons, not checked: Premiere drew it differently from the AE render, or Universe isn't installed there so the VHS layer did not render.
