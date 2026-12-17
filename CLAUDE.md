@@ -17,6 +17,7 @@ Table of contents only: each rule lives in one place. New rules follow the rule 
 | Interview answers (read these, don't ask again) | `_research/INTERVIEW_ANSWERS.json` |
 | Pages, directors, references, schedules (proposed) | `_research/SETUP_PROPOSALS.md` |
 | What stays out of git | `NOT_IN_GIT.md` |
+| MOGRT builds (review-and-revise loop, export gate, build book) | `.claude/skills/mogrt-build` skill, `_tools/mogrt_gate.py` |
 
 ## Hard rules (this project only; Ty approved 2026-12-16)
 - Never email, DM or post anything (Neverywhere Instagram, YouTube, messages to artists and venues) unless Ty says so for that case (R10.1).
