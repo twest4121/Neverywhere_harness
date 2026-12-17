@@ -166,3 +166,14 @@ Next action: Ty compares H1/H5 and says if the fringe and grain strength match |
 - Saved to the G-DRIVE at Brand Assets/Openers/ and in the repo at _00 Project Files_TW/Openers/. .gitignore and NOT_IN_GIT.md now have a narrow exception for that folder.
 
 Next action: Ty pulls on the work computer | Still unverified: a transparent (no black) version, if wanted
+
+## 2026-12-17 Opener v02 with transparency (Ty: "It definitely needs to be exported as an alpha layer")
+- v01 was solid: it had a black background, and uni.VHS fills the whole frame even with its Render Alpha option on.
+- New comp NW_Opener_LogoScan_9x16_alpha (id 6204), copied from the test comp:
+  - Black background turned off.
+  - ADJ - VHS and ADJ - scan lines 03 are alpha-matted to a hidden copy of the logo layer, "MATTE - logo alpha", the same setup as _ltpv_v7.
+- Checked: frame 0 is fully clear, and later frames are 97.7% clear with only the logo solid. Composited over a colour, it looks right.
+- Rendered as ProRes 4444 with alpha, 13 MB, to Openers/Neverywhere_Presents_Opener_9x16_v02_alpha.mov on the G-DRIVE and in the repo. v01 was removed from the repo and kept on the G-DRIVE.
+- Lost by matting to the logo: the VHS tape lines and noise outside the letters (they were on the black).
+
+Next action: Ty checks v02 over footage in Premiere | Still unverified: in Premiere (UNTESTED, needs real press)
