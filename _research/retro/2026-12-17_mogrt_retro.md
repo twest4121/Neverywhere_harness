@@ -5,7 +5,7 @@ Proposals only. Nothing changes in the workflow until Ty ticks a line.
 > **⚠ Assumptions need your eyes**
 > 1. I guessed the Universe VHS look is now the house texture for every MOGRT, which overrides the "native effects only, works on any Mac" rule from v04. Decide: plugins allowed in MOGRTs (and every Mac installs Universe), or native only.
 > 2. I guessed most of the extra rounds came from the look changing direction, not from bugs. Tell me if the rounds felt different from your side.
-> 3. The controls checklist (P6) is a draft until your own MOGRTs arrive.
+> 3. P6 now follows your four Social toolkit MOGRTs. Decide: keep Position on ours, or rely on Premiere's Motion like your toolkit does.
 
 ## What it took
 - Lower third v02 to v13 (12 exports), song title v01 to v06, Full Set v01 to v04, bug v01 to v02: 44 MOGRT files in two days.
@@ -35,7 +35,19 @@ Proposals only. Nothing changes in the workflow until Ty ticks a line.
 - [ ] **P3 Export gate (automatic).** Every export checks, per MOGRT: the frame stays mostly see-through (fails above 15% covered); the text defaults aren't blank; the first and last frames are empty; plugins used are listed. Export stops on a failure.
 - [ ] **P4 Judge on footage.** Every review picture is the graphic over real footage at 100% size, plus one full-speed clip. No more black crops for look calls.
 - [ ] **P5 Clean comp layout.** Only `NW_*` comps in folders 01-05 are MOGRT sources. Tests go in a `_tests` folder, named `_test_<what>_<date>`. When you tune by hand, tune in the `NW_*` comp (or tell me the comp, and I copy it in straight away).
-- [ ] **P6 Controls checklist per MOGRT** (draft, to finish from your MOGRTs): text fields with real defaults; Scale from the centre; Position; one look switch at most; control order = what you change most, first; names written as you'd say them.
+- [ ] **P6 Controls checklist per MOGRT**, from your four 2026 Social toolkit MOGRTs (read in place on the work computer, nothing copied):
+  - **4 to 6 controls, plain names.** Order: Line 1 text, Line 2 text, Line 2 on/off, any extra, Text colour, Background colour, Design Notes.
+  - **Real placeholder words** as defaults ("Talent Name", "Subtitle Goes Here").
+  - **Line 2 on/off checkbox.**
+  - **Text colour** (and background colour where there's a block).
+  - **A "Design Notes" text field last**, holding the usage rules inside the MOGRT.
+  - **No Position or Scale controls**: editors use Premiere's own Motion.
+  - **Comp cropped to the text band**, 23.976, about 2.5 s, native effects only.
+  - **What this means for ours:**
+    - Add a Role on/off, a Text colour and a Design Notes field.
+    - Drop the look controls now that the look is locked: Texture menu, Logo scan look and the four house-look sliders.
+    - Keep Scale from the centre, because you asked for it on the lower third (2026-12-16). Position stays only if you still want it over Premiere's Motion.
+    - Today ours have 6 to 9 controls each.
 - [ ] **P7 Fewer Premiere round trips.** Bundle notes into one pass per round ("send all notes in one list"), and only bump the version once per round, not per fix.
 - [ ] **P8 Plugin rule.** Settle assumption 1. If plugins are allowed, the export gate lists them and the work computer setup list says to install Universe.
 
