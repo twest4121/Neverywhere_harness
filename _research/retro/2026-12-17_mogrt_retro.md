@@ -63,10 +63,14 @@ Proposals only. Nothing changes in the workflow until Ty ticks a line.
     - **An on/off checkbox per optional line** (Line 2, Line 3, Subheader).
     - **Scale shown directly** as the layer's Scale, last in the list.
     - Text first, in a "Text" or "Copy" group; native effects only.
+  - From your two band lower thirds (L3 Left Slide 01, L3 Right Slide 01):
+    - **One template per side**, not a left/right switch.
+    - **Only 3 controls:** Name, Name Size (0 to 100, to shrink long names) and Band.
   - **What this means for ours:**
     - Add a Role on/off, a Text colour and a Design Notes field.
     - Use a menu for any choice with set options (look, spacing, colour) instead of several sliders.
     - Group our controls the same way: Text (name, role), Look (texture), Placement (Position, Scale from the middle).
+    - Consider a Name size slider (shrink only, 0 to 100) for long names, as in your band lower thirds.
     - For long names, make a two-line lower third and song title as separate templates, with a note pointing to them, instead of more switches.
     - Drop the look controls now that the look is locked: Texture menu, Logo scan look and the four house-look sliders.
     - Keep Scale from the centre, because you asked for it on the lower third (2026-12-16). Position stays only if you still want it over Premiere's Motion.
