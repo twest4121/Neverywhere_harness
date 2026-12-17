@@ -1,0 +1,44 @@
+# MOGRT build retro (2026-12-16 to 12-17)
+
+Proposals only. Nothing changes in the workflow until Ty ticks a line.
+
+> **⚠ Assumptions need your eyes**
+> 1. I guessed the Universe VHS look is now the house texture for every MOGRT, which overrides the "native effects only, works on any Mac" rule from v04. Decide: plugins allowed in MOGRTs (and every Mac installs Universe), or native only.
+> 2. I guessed most of the extra rounds came from the look changing direction, not from bugs. Tell me if the rounds felt different from your side.
+> 3. The controls checklist (P6) is a draft until your own MOGRTs arrive.
+
+## What it took
+- Lower third v02 to v13 (12 exports), song title v01 to v06, Full Set v01 to v04, bug v01 to v02: 44 MOGRT files in two days.
+- Rounds by cause, lower third:
+  - **Look changes (7):** v04 texture menu (Clean, T1, T2) → v06 T1 softer → v08 logo scan look → v09 clean grey, no noise → v10 house grain + wiggle → v11 calmer → v13 your VHS layer.
+  - **Layout and controls (3):** v05 right edge + default names, v07 equal gap, v12 smaller role.
+  - **Bugs (2):** v04 blank text in Premiere, v06 accent marks left after the exit.
+- Song title and Full Set mostly followed the lower third, one round behind each time.
+
+## What went well
+- Measuring sizes and positions from the finished Telescreens and Coulou edits gave right first sizes (the bug was approved first try).
+- The test checks caught real problems before you did: long names, accents, exit leftovers, empty first and last frames.
+- One home project with a folder per graphic, and all exports in one MOGRTs folder.
+
+## What cost us time
+1. **The look wasn't locked before rigging.** Every look change had to be redone in five comps and re-exported. The texture went native → logo scan → clean → grain → calmer → plugin VHS.
+2. **I judged strength on black crops, you judged on footage at full size.** I turned the colour fringe up so I could see it in a still (v10), and on real footage it read too glitchy (v11).
+3. **Five comps drifted apart.** Each change was copied comp by comp. The Full Set had no texture layers, the 16x9 lower third had no VHS layer, and the song titles were a round behind.
+4. **Too many test comps next to the real ones.** `_lt_v1-7`, `_ltpv_*`, `_lt_h*`, `Pre-comp 1`: you were tuning in a test comp while I was exporting from `NW_L3_9x16`, so your changes had to be carried over by hand, and today it wasn't clear which comp was the MOGRT.
+5. **No transparency check on export.** L3 9x16 v12 went out fully opaque (the VHS effect fills the frame) and was pushed. Nothing checked it.
+6. **Testing in Premiere only happens on the work computer**, after export, commit, push, pull and install. Each round trip is slow, and the version number climbs each time.
+7. **Small blocks weren't signed off before composing.** Texture was tested on its own (T1, T2), but type size, gap and role size kept changing after the texture was added on top.
+
+## Proposals (tick to approve)
+- [ ] **P1 Lock the look on one still first.** Before any MOGRT rig, agree the look on one tagged sheet over real footage at full size (name, role, song, Full Set side by side). Rig only after you say it's locked.
+- [ ] **P2 One look source, synced by script.** Keep the look layers in one "NW_LOOK master" comp. A `sync look` step copies them into every MOGRT comp and reports any comp that differs (parity check) before export.
+- [ ] **P3 Export gate (automatic).** Every export checks, per MOGRT: the frame stays mostly see-through (fails above 15% covered); the text defaults aren't blank; the first and last frames are empty; plugins used are listed. Export stops on a failure.
+- [ ] **P4 Judge on footage.** Every review picture is the graphic over real footage at 100% size, plus one full-speed clip. No more black crops for look calls.
+- [ ] **P5 Clean comp layout.** Only `NW_*` comps in folders 01-05 are MOGRT sources. Tests go in a `_tests` folder, named `_test_<what>_<date>`. When you tune by hand, tune in the `NW_*` comp (or tell me the comp, and I copy it in straight away).
+- [ ] **P6 Controls checklist per MOGRT** (draft, to finish from your MOGRTs): text fields with real defaults; Scale from the centre; Position; one look switch at most; control order = what you change most, first; names written as you'd say them.
+- [ ] **P7 Fewer Premiere round trips.** Bundle notes into one pass per round ("send all notes in one list"), and only bump the version once per round, not per fix.
+- [ ] **P8 Plugin rule.** Settle assumption 1. If plugins are allowed, the export gate lists them and the work computer setup list says to install Universe.
+
+## Next
+- When your MOGRTs arrive: I read each one's controls (names, types, order, defaults) and turn P6 into a real checklist.
+- Ticked proposals go into a `MOGRT_WORKFLOW.md` playbook in `_00 Project Files_TW/` and, for P3, a script in `_tools/`.
