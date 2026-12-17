@@ -53,8 +53,14 @@ Proposals only. Nothing changes in the workflow until Ty ticks a line.
     - **Small fine-tune sliders with tight ranges** only where text length breaks the layout: Adjust Gap (-45 to 0), Adjust Height (-20 to 20), End X for the scroll.
     - **A Note field last** saying what to adjust and when.
     - **Only Slider Control** in `usedEffects`, so they run on any Mac. The export check (P3) can read this list from `definition.json` to flag plugins.
+  - From your 2026 Feature Set MOGRT:
+    - **Controls sorted into collapsible groups, one per part of the graphic.** "Feature Set" holds Text Color and Background Color (closed by default). "Second Line" holds its text, Text Color 2, Background Color 2 and a Position.
+    - **Colour controls** for text and background on every part.
+    - **A Position point control** for the part that moves.
+    - Native only (Color Control).
   - **What this means for ours:**
     - Add a Role on/off, a Text colour and a Design Notes field.
+    - Group our controls the same way: Text (name, role), Look (texture), Placement (Position, Scale from the middle).
     - For long names, make a two-line lower third and song title as separate templates, with a note pointing to them, instead of more switches.
     - Drop the look controls now that the look is locked: Texture menu, Logo scan look and the four house-look sliders.
     - Keep Scale from the centre, because you asked for it on the lower third (2026-12-16). Position stays only if you still want it over Premiere's Motion.
