@@ -194,3 +194,6 @@ Ty: "we can remove the presents ... just have the Neverywhere logo. Have this fl
 - Sheet: review/media/O1_opener_glow.jpg (O1/O2 opener, G1/G2 lower third).
 
 Next action: Ty reviews O1 sheet; push when he says | Still unverified: in Premiere (UNTESTED, needs real press)
+
+## 2026-12-17 Lower third v12: role 20% smaller
+Ty: "We need the bottom word to be about 20% smaller." Role font size 82 → 65.6 in NW_L3_9x16 and NW_L3_16x9 (font size, not layer scale, so the role's mask box follows the text). Right edge still lines up with the name. Exported L3_9x16_v12 and L3_16x9_v12. Sheet: review/media/R1_role_smaller.jpg. UNTESTED, needs real press in Premiere.
