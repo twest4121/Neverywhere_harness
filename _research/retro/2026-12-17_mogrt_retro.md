@@ -46,8 +46,16 @@ Proposals only. Nothing changes in the workflow until Ty ticks a line.
   - **A "Design Notes" text field last**, holding the usage rules inside the MOGRT.
   - **No Position or Scale controls**: editors use Premiere's own Motion.
   - **Comp cropped to the text band**, 23.976, about 2.5 s, native effects only.
+  - From your four 2026 UI MOGRTs (Music UI; Audiobooks UI, TwoLine and Scrolling):
+    - **3 to 5 controls each.**
+    - **A media slot ("Cover Art")** so editors drop in an image.
+    - **Separate templates for edge cases, not switches.** A one-line, a two-line and a scrolling version, each with its own note pointing to the others ("For longer titles, use the AudiobooksUI_TwoLine template").
+    - **Small fine-tune sliders with tight ranges** only where text length breaks the layout: Adjust Gap (-45 to 0), Adjust Height (-20 to 20), End X for the scroll.
+    - **A Note field last** saying what to adjust and when.
+    - **Only Slider Control** in `usedEffects`, so they run on any Mac. The export check (P3) can read this list from `definition.json` to flag plugins.
   - **What this means for ours:**
     - Add a Role on/off, a Text colour and a Design Notes field.
+    - For long names, make a two-line lower third and song title as separate templates, with a note pointing to them, instead of more switches.
     - Drop the look controls now that the look is locked: Texture menu, Logo scan look and the four house-look sliders.
     - Keep Scale from the centre, because you asked for it on the lower third (2026-12-16). Position stays only if you still want it over Premiere's Motion.
     - Today ours have 6 to 9 controls each.
