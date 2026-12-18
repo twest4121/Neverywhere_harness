@@ -18,6 +18,7 @@ FAMILIES = {
     "N": ("Natural", ["AI-Gen Assets", "Online Free/smoke", "Online Free/schlieren", "_Textures/BG Textures",
                       "_Textures/TGTS-Cracked-And-Decayed-V1.0"]),
     "W": ("Watercolor", ["_Textures/Watercolor-Texture-Vol3"]),  # Ty added 2026-12-17
+    "Q": ("Liquid Dream", ["_Textures/TGTS-Liquid-Dream-V2.0/02 Bitmap Textures"]),  # Ty added 2026-12-17
 }
 
 def files_in(folder, cap):
@@ -78,7 +79,7 @@ def main():
     for fam, (name, folders) in FAMILIES.items():
         n = 0
         for fo in folders:
-            for src in files_in(os.path.join(ROOT, fo), a.cap_w if fam == "W" else a.cap):
+            for src in files_in(os.path.join(ROOT, fo), a.cap_w if fam in ("W", "Q") else a.cap):
                 n += 1; tag = f"{fam}{n:02d}"
                 dst = f"{a.out}/stills/{tag}.jpg"
                 items.append({"tag": tag, "family": name, "src": os.path.relpath(src, ROOT), "still": dst})
