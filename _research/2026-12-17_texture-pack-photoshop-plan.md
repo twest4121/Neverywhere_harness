@@ -11,7 +11,7 @@ Written 2026-12-17 on the Mac Studio from Ty's ask: "It would be cool to do that
 > 5. Wispr Flow files on the work computer come later; this plan doesn't use them.
 
 ## What it makes
-Each source texture goes through: grey levels → Photoshop **Bitmap halftone screen** (round, line, cross, ellipse, square, diamond, the shapes the ht2 bank already proved) at a few weights → **Atomica 1A** ink finish → seamless 2048 tile + a 9:16 plate. Then the Mac Studio tools pick them up: `texture_wall.py` adds them as a new family, `texture_combos.py` layers them with leaders, light and watercolor, and `remood.py` puts the performer on them.
+Each source texture goes through: grey levels → Photoshop **Bitmap halftone screen** (round, line, cross, ellipse, square, diamond, the shapes the ht2 bank already proved) at a few weights → **Atomica 1A** ink finish → seamless 2048 tile + a 9:16 plate. Then the Motion Library tools (`TW_Motion Library/_tools/`, and FX Lab's Remood card) pick them up: `texture_wall.py` adds them as a new family, `texture_combos.py` layers them with leaders, light and watercolor, and `remood.py` puts the performer on them.
 
 ## Sources (first run, small)
 | Pack | Where (G-DRIVE `Video Assets/_ALL assets /_Textures/`) | Pick |
