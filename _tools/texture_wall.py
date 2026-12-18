@@ -17,6 +17,7 @@ FAMILIES = {
     "P": ("Paint", ["Digital Paints:Brushes", "Online Free/ink", "_Textures/Canvases", "Lights, Water&Ink/Exercise Files/BG Source"]),
     "N": ("Natural", ["AI-Gen Assets", "Online Free/smoke", "Online Free/schlieren", "_Textures/BG Textures",
                       "_Textures/TGTS-Cracked-And-Decayed-V1.0"]),
+    "W": ("Watercolor", ["_Textures/Watercolor-Texture-Vol3"]),  # Ty added 2026-12-17
 }
 
 def files_in(folder, cap):
@@ -70,14 +71,14 @@ def wall(items, path, title, cols=8, tw=240, th=240):
     im.save(path, quality=88)
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--cap", type=int, default=8); ap.add_argument("--out", default=OUT)
+    ap = argparse.ArgumentParser(); ap.add_argument("--cap", type=int, default=8); ap.add_argument("--cap-w", type=int, default=40); ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     os.makedirs(f"{a.out}/stills", exist_ok=True)
     items, jobs = [], []
     for fam, (name, folders) in FAMILIES.items():
         n = 0
         for fo in folders:
-            for src in files_in(os.path.join(ROOT, fo), a.cap):
+            for src in files_in(os.path.join(ROOT, fo), a.cap_w if fam == "W" else a.cap):
                 n += 1; tag = f"{fam}{n:02d}"
                 dst = f"{a.out}/stills/{tag}.jpg"
                 items.append({"tag": tag, "family": name, "src": os.path.relpath(src, ROOT), "still": dst})
