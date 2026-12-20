@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neverywhere innovation ideas</title>
+<meta name="claude:search" content="A pitch page for a live music session series: the innovation director's three ideas for new ways to film, recap and present bands and artist interviews, plus a scan of how other shows and platforms do it, each with why now, what it takes, a first small test and risks. Pick, Maybe later or Pass on each idea, with a notes box. Dark page like a creative pitch board.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0f0f0f;--panel2:#181818;--line:#2a2a2a;--ink:#E6E6E6;--dim:#9a9a9a;--wait:#4100F4;--go:#3ccf7a;--no:#ff4834;--maybe:#f2c94c;
+--disp:"Instrument Serif","Bodoni 72",Didot,Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-transform:uppercase}
+h1{font-size:clamp(40px,7vw,52px)}h2{font-size:32px}
+h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;color:var(--dim)}
+p{margin:0;max-width:68ch}.dim{color:var(--dim)}
+.lede{color:var(--dim);font-size:20px;margin-top:12px}
+.counts{display:flex;flex-wrap:wrap;gap:32px;margin-top:24px}
+.counts b{display:block;font-family:var(--disp);font-size:48px;font-weight:400;line-height:1}
+.counts span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+section.idea{border-top:1px solid var(--line)}
+section.idea.picked{border-left:4px solid var(--go)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.head p{margin-top:8px;font-size:18px}
+.side{display:flex;gap:8px;align-items:center}
+.state{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:8px 16px;border-radius:999px;white-space:nowrap;display:inline-block;background:var(--wait);color:#fff}
+.state.pick{background:var(--go);color:#000}.state.later{background:var(--maybe);color:#000}.state.pass{background:var(--no);color:#000}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:start}
+.card{background:var(--panel);border-radius:12px;padding:16px}
+.card ul{margin:0;padding-left:20px}.card li{margin-bottom:8px;font-size:15px}
+.card p{font-size:15px}
+.src a{color:var(--ink)}
+.act{margin-top:24px;background:var(--panel);border-radius:12px;padding:16px;display:grid;gap:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 14px/1 var(--sans);min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+button:active{transform:scale(.97)}
+button[data-v=pick][aria-pressed=true]{background:var(--go);color:#000;border-color:var(--go)}
+button[data-v=later][aria-pressed=true]{background:var(--maybe);color:#000;border-color:var(--maybe)}
+button[data-v=pass][aria-pressed=true]{background:var(--no);color:#000;border-color:var(--no)}
+button:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+textarea{width:100%;min-height:80px;font:16px/1.5 var(--sans);color:var(--ink);background:#000;border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
+.msg{font-size:14px;color:var(--dim);min-height:20px}.msg.err{color:var(--no)}
+.idea:not(.open) .body{display:none}
+.foot{border-top:1px solid var(--line);font-size:14px}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+</style></head><body>
+<header class="band"><div class="wrap">
+<h3>Innovation director · round 1 · 20 Dec 2026</h3>
+<h1>Three new ways to show a band</h1>
+<p class="lede">The innovation director scans how artists show their music, and how shows, platforms and channels film, recap and highlight live sets and interviews. Nothing had been pitched yet, so this is round one: three ideas, each with a small free test for the next show. Pick, park or pass on each.</p>
+<div class="counts"><div><b id="nPick">0</b><span>Picked</span></div><div><b id="nWait">3</b><span>Waiting on you</span></div></div>
+</div></header>
+<main id="ideas"></main>
+<section class="band" id="archwrap" hidden><div class="wrap"><h3>Picked earlier</h3></div></section>
+<main id="archive"></main>
+<section class="band" id="scan"><div class="wrap"><h3>What the scan looked at</h3><h2>How others show live music now</h2>
+<div class="grid" style="margin-top:24px" id="scanlist"></div>
+<h3 style="margin-top:32px">Held for a later round</h3>
+<div class="grid" id="held"></div></div></section>
+<footer class="band foot"><div class="wrap"><p class="dim">Saved in the repo at <code>_research/innovation/2026-12-20_round-01.md</code>. The director pitches at most two ideas every three weeks after this; this round has three because you asked. Nobody gets contacted, and nothing gets posted, unless you say so.</p></div></footer>
+<script>
+{
+const IDEAS=[
+{id:'crowdcam',title:'Crowd Cam',one:'Hand five or six guests a phone camera app linked to the edit. Their angles become extra multicam angles and a raw "from the room" social cut.',
+ why:['Korn filmed their 30th anniversary show with about 200 fans using the free Blackmagic Camera app. Footage uploaded live to one shared Resolve project, so editors could start within seconds; it gave them over 11 hours of crowd angles.','At 44 festivals in 2026, unedited phone clips drew a 13.9% reaction rate against 3.2% for polished wrap edits (TagMix\'s own numbers, method not published). Raw clips are landing.','Boiler Room caught on with one fixed camera that put the viewer inside the crowd. Crowd Cam gives Neverywhere that inside view with no extra crew.','It fits the feel you set: raw, intimate, homegrown. And you already have a mobile cam look (Mobile Super 8, grain gate) built in Premiere to unify the phone footage.'],
+ needs:['The free Blackmagic Camera app on each phone, and a shared Blackmagic Cloud project (check its storage price before turning it on).','A small card at the door with a QR code and two rules: hold it sideways or upright as told, no flash.','Resolve on the work computer to sync angles, then hand off to Premiere.'],
+ test:'Next show: give the app to five friends you trust, not the whole room. Cut one 30 second 9x16 "from the room" clip with the Super 8 look and compare it with a normal cut.',
+ risk:['Phones in the air can break the intimate feel. Keep it to a few named crowd cams.','Guests on camera need the same OK you get for fan interviews.'],
+ src:[['Korn x Blackmagic Camera app (Digital Camera World)','https://www.digitalcameraworld.com/uk/cameras/video-cameras/korns-30th-anniversary-show-captured-with-the-help-of-200-fans-using-blackmagics-camera-app'],['Festival content during the show, TagMix numbers (Hypebot, Sep 2026)','https://www.hypebot.com/by-the-time-the-show-is-live-the-content-is-already-out/'],['A brief history of the Boiler Room set (Stereogum)','https://stereogum.com/2260449/club-classics-a-brief-history-of-the-boiler-room-set/columns/sounding-board']]},
+{id:'watchback',title:'Watch it back',one:'Right after the set, the artist watches their best moment from tonight on a small monitor and talks over it. One vertical piece that is both the interview and the highlight.',
+ why:['Genius Verified (artists breaking down their own lyrics) became a Spotify video show in Sep 2026, next to Open Mic. Artist-led breakdowns are now a format platforms buy, not just bonus content.','COLORS and Sony\'s new NEIRO series (Dec 2026) pairs every performance film with its own behind-the-scenes film. The set and the story travel together.','It fixes a real gap: interviews shot cold feel stiff, but an artist reacting to a moment from 20 minutes ago is loose and honest. That is the intimate, homegrown feel.'],
+ needs:['A small monitor or old CRT in frame (fits the analog look), fed from a laptop with the A cam card or a phone clip.','Someone picks the moment during the set: Fabi or Tia marks the time.','One vertical 4K interview setup, as you shoot interviews now.'],
+ test:'Next show: pick one 30 second moment during the set, play it back to the artist after, and film the reaction plus two questions. Cut a 45 second 9x16 with the moment and the talk intercut.',
+ risk:['Turnaround is tight: the clip must be ready within an hour of the set. A phone clip of the moment is fine for playback.','Some artists hate watching themselves. Have a plain interview as the fallback.'],
+ src:[['Spotify x Genius Open Mic and Verified (Spotify, Sep 2026)','https://newsroom.spotify.com/2026-09-11/open-mic-verified-genius-video-series-partnership/'],['COLORSxSTUDIOS and Sony launch NEIRO (MBW, Dec 2026)','https://www.musicbusinessworldwide.com/colorsxstudios-and-sony-launch-neiro-performance-program-debuting-with-angele/']]},
+{id:'ladder',title:'One show, one week',one:'Turn every show into a fixed one-week release run, the way YouTube Music Nights does: a raw first look, the hero edit, the full set with every song as its own clip, then the talk.',
+ why:['YouTube Music Nights (Jun 2026) films intimate shows and releases them as a full concert, single-song replays and behind-the-scenes Shorts on the artist\'s channel. One night feeds weeks of posts.','Genius drops Open Mic on Thursdays and Verified on Wednesdays and Fridays at 11 a.m. ET. A set rhythm teaches fans when to come back.','YouTube says artists who post both Shorts and long videos grow watch time and subscribers faster than long video alone. You already make both; this puts them in order.'],
+ needs:['A release template in the harness: Day 1 raw 15 second first look (could be a Crowd Cam clip). Day 3 hero short edit, 30 to 45 seconds. Day 7 full set on YouTube with a chapter per song. Days 8 to 12 one Short per song plus the interview pieces.','Song title MOGRT on every single-song clip so each one stands alone.','You (or whoever you say) still press post on each one; nothing goes out on its own.'],
+ test:'Plan the Syte show\'s run on paper with the footage you already have: which moment is Day 1, which song is the hero edit, how many single-song Shorts. See if one show really fills a week.',
+ risk:['It adds edit hours per show. The single-song Shorts are quick, but they still need a pass.','The artist may have their own release dates. Agree the week with them first.'],
+ src:[['YouTube Music Nights (RouteNote, Jun 2026)','https://routenote.com/blog/youtube-music-nights-live-concert-series/'],['Shorts are redefining the artist journey (YouTube)','https://blog.youtube/news-and-events/shorts-are-redefining-the-artist-journey/']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+const state={};let db=null;const archived=new Set();let first=true;
+const LBL={pick:'Picked',later:'Maybe later',pass:'Passed'};
+function chip(id){const v=(state[id]||{}).verdict;return v?`<span class="state ${v}">${LBL[v]}</span>`:'<span class="state">Waiting on you</span>';}
+const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function html(d){const s=state[d.id]||{};const v=s.verdict||'';const open=!archived.has(d.id);
+ return `<section class="band idea${v==='pick'?' picked':''}${open?' open':''}" id="${d.id}"><div class="wrap">
+ <div class="head"><div><h2>${esc(d.title)}</h2><p>${esc(d.one)}</p></div><div class="side"><span id="chip-${d.id}">${chip(d.id)}</span><button type="button" data-tog="${d.id}" aria-expanded="${open}">${open?'Hide':'Show'}</button></div></div>
+ <div class="body">
+ <div class="grid">
+  <div class="card"><h3>Why now</h3>${list(d.why)}</div>
+  <div class="card"><h3>What it takes</h3>${list(d.needs)}</div>
+  <div class="card"><h3>First small test</h3><p>${esc(d.test)}</p><h3 style="margin-top:16px">Watch out for</h3>${list(d.risk)}</div>
+ </div>
+ <p class="src dim" style="margin-top:12px;font-size:14px">Sources: ${d.src.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join(' · ')}</p>
+ <div class="act">
+  <div class="btns" role="group" aria-label="Decision for ${esc(d.title)}">
+   <button type="button" data-b="${d.id}" data-v="pick" aria-pressed="${v==='pick'}">Pick it</button>
+   <button type="button" data-b="${d.id}" data-v="later" aria-pressed="${v==='later'}">Maybe later</button>
+   <button type="button" data-b="${d.id}" data-v="pass" aria-pressed="${v==='pass'}">Pass</button>
+  </div>
+  <label for="note-${d.id}">Notes for Claude</label>
+  <textarea id="note-${d.id}" data-note="${d.id}" placeholder="Change it, combine it, who runs it…">${esc(s.note||'')}</textarea>
+  <div class="btns"><button type="button" data-save="${d.id}">Save note</button></div>
+  <div class="msg" id="msg-${d.id}" role="status"></div>
+ </div></div></div></section>`;}
+function counts(){let p=0,w=0;for(const d of IDEAS){const v=(state[d.id]||{}).verdict;if(v==='pick')p++;if(!v)w++;}$('nPick').textContent=p;$('nWait').textContent=w;}
+function settle(){archived.clear();for(const d of IDEAS)if((state[d.id]||{}).verdict==='pick')archived.add(d.id);}
+function render(){const notes={};document.querySelectorAll('[data-note]').forEach(t=>notes[t.dataset.note]=t.value);
+ $('ideas').innerHTML=IDEAS.filter(d=>!archived.has(d.id)).map(html).join('');
+ $('archive').innerHTML=IDEAS.filter(d=>archived.has(d.id)).map(html).join('');
+ $('archwrap').hidden=!archived.size;
+ for(const k in notes){const t=document.querySelector(`[data-note="${k}"]`);if(t&&notes[k])t.value=notes[k];}
+ counts();}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+function say(id,t,err){const m=$('msg-'+id);if(m){m.textContent=t;m.className='msg'+(err?' err':'');}}
+function apply(id){const sec=$(id);if(!sec)return;const v=(state[id]||{}).verdict||'';
+ sec.classList.toggle('picked',v==='pick');
+ if(v==='pick'){sec.classList.remove('open');const t=sec.querySelector('[data-tog]');t.textContent='Show';t.setAttribute('aria-expanded','false');}
+ $('chip-'+id).innerHTML=chip(id);
+ sec.querySelectorAll(`[data-b="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));counts();}
+async function save(id,patch){say(id,'Saving…');
+ if(!db){say(id,'Can\'t save here: open this page in Claude while signed in. Your note is still in the box.',true);return;}
+ const doc={...(state[id]||{}),...patch,idea:id,at:stamp()};
+ try{await db.collection('picks').doc(id).set(doc);state[id]=doc;say(id,'Saved ✓ '+doc.at);apply(id);}
+ catch(e){say(id,'Not saved. Try again; your note is still in the box.',true);}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tog){const s=$(b.dataset.tog);const o=s.classList.toggle('open');b.textContent=o?'Hide':'Show';b.setAttribute('aria-expanded',String(o));return;}
+ if(b.dataset.v){const id=b.dataset.b;save(id,{verdict:b.dataset.v,note:document.querySelector(`[data-note="${id}"]`).value.trim()});return;}
+ if(b.dataset.save){const id=b.dataset.save;save(id,{note:document.querySelector(`[data-note="${id}"]`).value.trim()});}});
+const SCAN=[['Boiler Room','One fixed camera behind the DJ, crowd in shot. The viewer feels inside the room.'],['COLORS / NEIRO','A single coloured or black stage per artist; NEIRO (Dec 2026) pairs each performance film with a behind-the-scenes film.'],['YouTube Music Nights','Intimate shows released as full concert, single-song replays and behind-the-scenes Shorts on the artist channel.'],['Genius Open Mic and Verified','Stripped-back performance plus artist-led lyric breakdowns, on a fixed weekly schedule, now also on Spotify.'],['Vevo DSCVR','A flexible soundstage with programmable lighting the artist shapes live, framed for every screen size.'],['Festivals with TagMix','Crowd phone clips synced to the stage audio and posted while the set is still on.'],['Korn x Blackmagic','200 fans filming on a free app, uploading live into one edit.'],['SubwayTakes','One mic, one NYC place, one strong question. A simple fixed format that became a brand.']];
+const HELD=[['First heard at Neverywhere','Each artist debuts one unreleased song; its short edit carries a "First heard at Neverywhere" tag.'],['Pass the mic','Each artist names one NYC act to watch on a Polaroid pinned to a growing wall in the studio; feeds the booking list and an end card.']];
+document.getElementById('scanlist').innerHTML=SCAN.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
+document.getElementById('held').innerHTML=HELD.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
+render();
+(async()=>{try{db=await window.claude?.use?.('db');}catch(e){db=null;}
+ if(!db)return;
+ db.collection('picks').onSnapshot(s=>{for(const d of s.docs){state[d.id]={...d.data()};apply(d.id);
+   const t=document.querySelector(`[data-note="${d.id}"]`);if(t&&document.activeElement!==t&&!t.value)t.value=state[d.id].note||'';}
+  if(first&&!s.metadata?.fromCache){first=false;settle();render();}},()=>{});
+})();
+}
+</script>
+</body></html>
