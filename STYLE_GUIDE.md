@@ -25,7 +25,7 @@ Feel (R4.2): raw, intimate, homegrown, a touch of polish, personal. Same Brookly
 | `nevery logo.png`, `Neverywhere_bug.ai` | Square version and the source |
 
 - The first N is always reversed (И). Never "fix" it.
-- The bug sits top right inside the 9:16 safe area on every frame of socials, short edits and full sets: about 25% of frame width on 9:16, 12% on 16:9.
+- The bug sits top right inside the 9:16 safe area on every frame of socials, short edits and full sets: about 15% of frame width on 16:9 (copied from the Telescreens edit; the MOGRT has a size slider).
 - Full sets only: it may move to the Coulou position (bottom right, larger). No other position.
 - White only on picture. Never recolour, never fill the box, no shadow heavier than the lower thirds'.
 - End cards and "Coming soon" may run the wordmark large, unboxed, centred.
@@ -46,21 +46,22 @@ Feel (R4.2): raw, intimate, homegrown, a touch of polish, personal. Same Brookly
 ## Colour
 - No brand swatches. All text is white; black only as a ground for cards.
 - The colour is whatever the frame looks like that night: each show's light (Telescreens red and amber, Coulou teal and candles), judged by eye.
-- A camera: hero LUT `Neverywhere_LogtoRec709_basic_02.cube` (Ty, 2026-12-16: "one of the hero [LUTs] I've been using for the Neverywhere show frames"). Resolve 33-point. Lives in `/Library/Application Support/Blackmagic Design/DaVinci Resolve/LUT/TLW_CustomLUTS/` on the work computer; a copy is in G-DRIVE `Brand Assets/LUTs/` (not compared byte for byte). Ty's organized LUT folder, the LUTs used in the Premiere edit (Ty, 2026-12-16): `_00 Project Files_TW/LUTS` in this repo folder on the work computer (`/Users/twest/Documents/ty_claude_workspace/Neverywhere_harness/_00 Project Files_TW/LUTS`); not in git. More A-camera LUTs to come. Other cameras: several LUTs in testing; goal is one locked LUT and look per shooter's camera, once every shooter's camera is known.
+- **LUT source of truth** (Ty, 2026-12-16): the organised LUT folder used in the Premiere edit, `/Users/twest/Documents/ty_claude_workspace/Neverywhere_harness/_00 Project Files_TW/LUTS` on the work computer. Not in git yet.
+- A camera: hero LUT `Neverywhere_LogtoRec709_basic_02.cube` (Ty, 2026-12-16: "one of the hero [LUTs] I've been using for the Neverywhere show frames"). Resolve 33-point. Lives in `/Library/Application Support/Blackmagic Design/DaVinci Resolve/LUT/TLW_CustomLUTS/` on the work computer; a copy is in G-DRIVE `Brand Assets/LUTs/` (not compared byte for byte). More A-camera LUTs to come. Other cameras: several LUTs in testing; goal is one locked LUT and look per shooter's camera, once every shooter's camera is known.
 - Per show: a "showtime" grade sets that night's light. All grading in Resolve on the work computer. Skin stays natural.
 
 ## Graphics kit (built in AE on the Mac Studio, handed to Premiere as MOGRTs)
-First batch (Ty, 2026-12-16): the bug, the lower third, the song title, the Full Set / Out Now card.
+First batch built 2026-12-16 in thread "Build first Neverywhere MOGRTs", from `Brand Assets/Neverywhere_Home/Neverywhere_Home_v01.aep`; files in `Brand Assets/MOGRTs/`; review page https://claude.ai/artifact/S4udGs6xpLbtUBMfPD8EHE.
 
 | Graphic | Now | Next |
 |---|---|---|
-| The bug | PNG + .ai | MOGRT with three positions: 9:16 top right, 16:9 top right, 16:9 Coulou (bottom right, larger) |
+| The bug | **Built, approved:** `Neverywhere_Bug_16x9_v02` (Position: top right or Coulou spot), `Neverywhere_Bug_9x16_v02`; opacity + size sliders | |
 | Neverywhere presents | Rendered .mov (has a Bodoni layer) | Rebuild in Perandory only; AE comp "neverywhere presents 2" |
 | Show title (artist + subtitle) | Built by hand | Template with artist and subtitle fields |
-| Song title | Built by hand in Premiere | MOGRT: artist, song, version |
-| Lower third | `Neverywehre_L3s.mogrt`: 9:16 (1080×1920), 23.976, 5 s; fields name (Perandory SC 140), role (Helvetica Light 82), both positions, an unlabelled slider | Add a 16:9 version, label the slider, fix the name typo |
+| Song title | **Built:** `Neverywhere_SongTitle_9x16_v02` (30), `_16x9_v02` (23.976); artist, song, position, Scale, shadow, Texture | |
+| Lower third | **Built:** `Neverywhere_L3_9x16_v04`, `_16x9_v04` (23.976); name, role, positions, rule length, Scale, Texture | Replaces `Neverywehre_L3s.mogrt` |
 | Captions | By hand | Premiere caption style |
-| Full Set / Out Now / Coming Soon | Rendered .mov | MOGRT with a word list |
+| Full Set / Out Now / Coming Soon | **Built:** `Neverywhere_FullSet_9x16_v01`; four word fields, Scale, black background switch | 16:9 if full shows need it |
 | End card | By hand | Template once the site handle is settled; remove the Spotify CTA comps |
 | Picture in picture | By hand | Template |
 | Three-up stack (9:16) | By hand (Coulou) | Split template |
@@ -68,8 +69,21 @@ First batch (Ty, 2026-12-16): the bug, the lower third, the song title, the Full
 ## Camera and framing
 Locked wide from the audience floor with the room in shot; close handheld with shallow focus and the mic in frame; phones in the crowd as part of the story; room details (plasma ball, candles, posters) as cutaways; shoot through plants and candles; whip pans and blur on the hits; interviews with the band on the couch, vertical 4K, shelves behind.
 
+## Camera treatment (draft, from the Syte edit; Ty to approve)
+Each camera has its own job and look: A stays clean, the others carry the texture.
+
+| Camera | Treatment | Used for |
+|---|---|---|
+| A cam, main (Sony FX3) | Clean, on the light. Hero LUT `Neverywhere_LogtoRec709_basic_02.cube`, then the show's grade. Texture only now and then. | Most of the cut |
+| B cam | Own nest: Red Giant Universe (VHS, AV Club) + Sapphire (e.g. BlurChroma). **Exact stack and camera to confirm.** | Cutaways |
+| Mobile cam (phone, 4K H.264, "Fabi Cam") | "Mobile Super 8 (grain gate)": grain, gate, slight handheld shake, native effects only. Light leak on Multiply + film leader on Overlay over every clip, in the "mobile cam" nest (the full show uses "mobile cam", not "mobile cam Copy 01"). Replaces the 90s VHS / scanline look. | Crowd, POV |
+
+- One nest per camera, so one change reaches every clip from it.
+- Export finals from Premiere's Export tab, not Media Encoder (it renders Universe and Sapphire darker and purple).
+- Universe and Sapphire are welcome in Premiere looks; they don't travel in MOGRTs or to a Mac without them.
+
 ## Texture
-Analog and tactile: flicker, soft glow, VHS and film damage, Super 8 perforations, halftone, paper, CRT. On packaging (opens, title cards, transitions, end cards, photo rushes) and on performance: the A camera stays clean most of the time; other cameras, and the A camera when needed, can take texture (started on the most recent edit). One texture at a time on a graphic; flicker + glow is the house pair. Sources: the AE texture comps and `Brand Assets/Film Artifacts`. Plugins: Red Giant Universe, Sapphire, Magic Bullet Film, Impact (the work computer needs the same set).
+Analog and tactile: flicker, soft glow, VHS and film damage, Super 8 perforations, halftone, paper, CRT. On packaging (opens, title cards, transitions, end cards, photo rushes) and on performance: the A camera stays clean most of the time; other cameras, and the A camera when needed, can take texture (started on the most recent edit). The lower third and song title MOGRTs carry a Texture switch (Clean default, T1 VHS, T2 Scanlines; graphic only). One texture at a time on a graphic; flicker + glow is the house pair. Sources: the AE texture comps and `Brand Assets/Film Artifacts`. Plugins: Red Giant Universe, Sapphire, Magic Bullet Film, Impact (the work computer needs the same set).
 
 ## Formats
 | Output | Size | fps | Length | Sequence name |
