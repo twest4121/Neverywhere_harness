@@ -1,0 +1,16 @@
+{
+ "_note": "The one list of current finals (retro P1, Ty approved 2026-12-21). Install, style guide, editor handoff and clean-up read it. New version: hc-finals set <file>. Check: hc-finals check. Install on the work computer: hc-finals install --remove-old.",
+ "folder": "_00 Project Files_TW/MOGRTs",
+ "prefix": "Neverywhere_",
+ "label": " - Final Version",
+ "finals": [
+  {"graphic": "Bug", "shape": "16x9", "file": "Neverywhere_Bug_16x9_v02.mogrt"},
+  {"graphic": "Bug", "shape": "9x16", "file": "Neverywhere_Bug_9x16_v02.mogrt"},
+  {"graphic": "Lower third", "shape": "16x9", "file": "Neverywhere_L3_16x9_v13.mogrt"},
+  {"graphic": "Lower third", "shape": "9x16", "file": "Neverywhere_L3_9x16_v13.mogrt"},
+  {"graphic": "Song title", "shape": "16x9", "file": "Neverywhere_SongTitle_16x9_v06.mogrt"},
+  {"graphic": "Song title", "shape": "9x16", "file": "Neverywhere_SongTitle_9x16_v06.mogrt"},
+  {"graphic": "Full Set card", "shape": "9x16", "file": "Neverywhere_FullSet_9x16_v04.mogrt"},
+  {"graphic": "Opener", "shape": "9x16", "file": "Neverywhere_Opener_9x16_v03_alpha_glow.mov", "folder": "_00 Project Files_TW/Openers"}
+ ]
+}

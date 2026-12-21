@@ -1,4 +1,4 @@
-# Handoff checklist: sending the Syte project to Fabi (DRAFT, 2026-12-21)
+# Handoff checklist: sending the Syte project to Fabi (2026-12-21, approved with the retro)
 
 Draft from the retro. Nothing here has been run. Work computer job (the Premiere project and footage live there).
 Fabi's job: find 9x16 social cutdowns. Ty: Fabi needs a clean slate, "no supers to select from".
@@ -9,6 +9,7 @@ Fabi's job: find 9x16 social cutdowns. Ty: Fabi needs a clean slate, "no supers 
 - Open question for Ty: in the clean version, do the two lower thirds (0:11, 0:26) and the bug (top right, whole show) also come off? The Syte thread asked; Ty named only the song titles and the opening title.
 
 ## 1. Media and drives
+- [ ] Run `Handoff Check PP.jsx` (harness-core Premiere module) on the sequences being sent, and send its report with the project.
 - [ ] The Syte footage is on the **Working** drive (`/Volumes/Working/Personal Projects/Neverywhere Series/SYTE/...`), not the G-DRIVE. Either Fabi mounts a drive with the same name and folders, or use Premiere's File > Project Manager > "Collect Files and Copy to New Location" for the sequences Fabi needs only (exclude unused clips).
 - [ ] Offline check: in the Project panel, look for any offline item. "Clip #80.mp4" pointed at Fabi's Downloads on 12-16 (20 uses on V2) and showed online on 12-17. Check again before sending.
 - [ ] Light leak and leader files (4K ProRes, used in the mobile cam nests) come from the video asset bank, not the show folder: make sure they're collected.

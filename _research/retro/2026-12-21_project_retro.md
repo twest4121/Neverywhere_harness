@@ -1,6 +1,6 @@
 # Neverywhere project retro (2026-12-16 to 12-21)
 
-Proposals only. Nothing changes in the workflow until Ty ticks a line.
+**All 13 approved by Ty, 2026-12-21:** "Approved all of those proposals, so get working on each one of them." Where each one landed: "## Done" at the end.
 Covers the whole project so far: harness setup, style guide, MOGRTs, installs on the work computer, FX lab and camera looks, texture wall, exports, proxies, the two-computer workflow and the Syte artist-notes pass. The MOGRT build itself has its own retro (`2026-12-17_mogrt_retro.md`); it isn't repeated here.
 Motion library copy (build-book format): `TW_Motion Library/_directors/technical/retros/2026-12-21_neverywhere-project/RETRO.md`.
 Fabi handoff checklist (draft): `2026-12-21_fabi_handoff_checklist.md` in this folder.
@@ -43,19 +43,37 @@ Review page (tick proposals there): https://claude.ai/artifact/VmYYL8wkvCeKr3gQN
 - 2026-12-21 Backups: "Please make a copy of the sequence, and then make all these changes, so if anything's messed up, we have a backup."
 
 ## Proposals (tick to approve)
-- [ ] **P1 One list of finals.** A `MOGRTs/FINALS.json` with the one current file for each graphic and shape (bug, lower third, song title, Full Set, opener; 9x16 and 16x9). The install step installs only those and removes the older installed copy. The style guide, the handoff checklist and the cleanup read the same list. New version = edit one line.
-- [ ] **P2 A 16:9 opener.** Make opener v03 in 16:9 (or decide the full show uses the 9x16 logo centred) and put it in FINALS. Today the show runs the older vertical v02.
-- [ ] **P3 Export checklist, in WORKFLOW.md.** Export from Premiere's Export tab, never Send to Media Encoder or Queue. Check the sequence name. After export: file length, frames at every title, and an audio-level check across each cut point (ffmpeg, numbers in the reply). Every thread reads it before an export.
-- [ ] **P4 Lock and flatten before the long export and before handoff.** When a camera look is locked, render the B cam and mobile cam nests to ProRes once and swap them in, keeping the live nests in a backup sequence. Expected: a much shorter full-show export, and Fabi's Mac doesn't need Universe or Sapphire. UNTESTED: time one full export after flattening.
-- [ ] **P5 Time one full-length export early.** On every new show, export the whole thing once before the deadline export, so the length of the real export is known.
-- [ ] **P6 Nests follow their sequence.** Name nests with the sequence version (`Syte_mobilecam_v3`). Before editing a nest, list which sequences use it (a small Premiere script in harness-core, since it's general).
-- [ ] **P7 Editor handoff check (harness-core, Premiere module).** One script that lists, per sequence: offline media and where it points, drives used, fonts, third-party effects, MOGRTs, LUT files. It writes a one-page report to send with the project. First use: Fabi (see checklist).
-- [ ] **P8 Artist-notes pass as a skill.** Duplicate the sequence, make the cuts, place titles from the artist's timecode list with the shift after each cut worked out, check sync, grab frames, list the spots for you to play. Store the artist's styled name per show (SYTË) in `_projects/projects.json`.
-- [ ] **P9 Song title position menu.** The centred song title sometimes lands on a face (mostly the drummer's). Add a menu (Centre, Lower, Upper) the way your own MOGRTs use menus for set choices.
-- [ ] **P10 Footage drive per show.** Either change the hard rule to "footage on the G-DRIVE or the Working drive, recorded per show in `_projects/projects.json`", or move Syte onto the G-DRIVE. Your call.
-- [ ] **P11 Settle the open calls before new labs.** One decision card per open call, in this order: text white vs light grey (style guide), camera treatment section, merge PR 2, plugins in MOGRTs (yes or native only), Photo Rush E1, save the Intro project. Then new lab work.
-- [ ] **P12 Weekly repo check on both computers.** Run `hc-handoff-check` in the harness and the Motion Library on both Macs once a week: unpushed commits, deleted files, open branches. Report only; nothing restored or pushed without your word. First run: find out why ~21 MOGRTs vanished from the work computer folder.
-- [ ] **P13 Write down tool setups once they work.** Excalibur Execute Script (scripts must sit in `Documents/Knights of the Editing Table/Excalibur/Scripts`; a link to the harness-core file works) goes into the harness-core Premiere module's README.
+- [x] **P1 One list of finals.** A `MOGRTs/FINALS.json` with the one current file for each graphic and shape (bug, lower third, song title, Full Set, opener; 9x16 and 16x9). The install step installs only those and removes the older installed copy. The style guide, the handoff checklist and the cleanup read the same list. New version = edit one line.
+- [x] **P2 A 16:9 opener.** Make opener v03 in 16:9 (or decide the full show uses the 9x16 logo centred) and put it in FINALS. Today the show runs the older vertical v02.
+- [x] **P3 Export checklist, in WORKFLOW.md.** Export from Premiere's Export tab, never Send to Media Encoder or Queue. Check the sequence name. After export: file length, frames at every title, and an audio-level check across each cut point (ffmpeg, numbers in the reply). Every thread reads it before an export.
+- [x] **P4 Lock and flatten before the long export and before handoff.** When a camera look is locked, render the B cam and mobile cam nests to ProRes once and swap them in, keeping the live nests in a backup sequence. Expected: a much shorter full-show export, and Fabi's Mac doesn't need Universe or Sapphire. UNTESTED: time one full export after flattening.
+- [x] **P5 Time one full-length export early.** On every new show, export the whole thing once before the deadline export, so the length of the real export is known.
+- [x] **P6 Nests follow their sequence.** Name nests with the sequence version (`Syte_mobilecam_v3`). Before editing a nest, list which sequences use it (a small Premiere script in harness-core, since it's general).
+- [x] **P7 Editor handoff check (harness-core, Premiere module).** One script that lists, per sequence: offline media and where it points, drives used, fonts, third-party effects, MOGRTs, LUT files. It writes a one-page report to send with the project. First use: Fabi (see checklist).
+- [x] **P8 Artist-notes pass as a skill.** Duplicate the sequence, make the cuts, place titles from the artist's timecode list with the shift after each cut worked out, check sync, grab frames, list the spots for you to play. Store the artist's styled name per show (SYTË) in `_projects/projects.json`.
+- [x] **P9 Song title position menu.** The centred song title sometimes lands on a face (mostly the drummer's). Add a menu (Centre, Lower, Upper) the way your own MOGRTs use menus for set choices.
+- [x] **P10 Footage drive per show.** Either change the hard rule to "footage on the G-DRIVE or the Working drive, recorded per show in `_projects/projects.json`", or move Syte onto the G-DRIVE. Your call.
+- [x] **P11 Settle the open calls before new labs.** One decision card per open call, in this order: text white vs light grey (style guide), camera treatment section, merge PR 2, plugins in MOGRTs (yes or native only), Photo Rush E1, save the Intro project. Then new lab work.
+- [x] **P12 Weekly repo check on both computers.** Run `hc-handoff-check` in the harness and the Motion Library on both Macs once a week: unpushed commits, deleted files, open branches. Report only; nothing restored or pushed without your word. First run: find out why ~21 MOGRTs vanished from the work computer folder.
+- [x] **P13 Write down tool setups once they work.** Excalibur Execute Script (scripts must sit in `Documents/Knights of the Editing Table/Excalibur/Scripts`; a link to the harness-core file works) goes into the harness-core Premiere module's README.
 
 ## Next
 - Ticked proposals go into WORKFLOW.md (P3, P5, P10), `_00 Project Files_TW/MOGRTs/FINALS.json` (P1), harness-core's Premiere module (P6, P7, P13) and a new skill (P8). P2 and P9 are MOGRT builds and start with `/mogrt-build`.
+
+## Done (2026-12-21)
+Ty also asked that what's general goes into the Motion Library and harness-core, for every project that edits: "a lot of these things may be smart to think about adding to our motion library, as it may be relevant even for our Harness core and all of our other projects".
+| # | Where it landed | State |
+|---|---|---|
+| P1 | `hc-finals` (harness-core) + `_00 Project Files_TW/MOGRTs/FINALS.json` here | tested on made-up files; first real install on the work computer waits |
+| P2 | 16:9 opener: an After Effects build on the Mac Studio (`/mogrt-build`) | asked for through the coordinator |
+| P3 | harness-core `modules/premiere-pro/README.md` + `hc-export-check`; WORKFLOW.md | script tested on a made-up clip |
+| P4 | harness-core Premiere README + WORKFLOW.md | rule written; first flatten on Syte waits for the work computer |
+| P5 | harness-core Premiere README + WORKFLOW.md | rule written |
+| P6 | `Nest Owners PP.jsx` (harness-core) + WORKFLOW.md | UNTESTED in Premiere |
+| P7 | `Handoff Check PP.jsx` (harness-core) + Fabi checklist | UNTESTED in Premiere |
+| P8 | `notes-pass` skill (harness-core) + `show_details` in `_projects/projects.json` | written |
+| P9 | Song title position menu: After Effects build on the Mac Studio | asked for through the coordinator |
+| P10 | CLAUDE.md, NOT_IN_GIT.md, `_projects/projects.json`: drive recorded per show (picked over moving Syte, which would mean copying the whole show) | done |
+| P11 | WORKFLOW.md; the open calls sent to the coordinator for cards | rule written. The core's always-loaded rules file is at its 2 KB limit, so the global version waits for Ty |
+| P12 | `hc-repo-check` + `templates/scheduled-tasks/weekly-repo-check.md` (harness-core) | tested on made-up repos; the task needs setting up on each Mac |
+| P13 | harness-core Premiere README (Excalibur) | done |
