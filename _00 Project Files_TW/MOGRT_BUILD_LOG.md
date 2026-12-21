@@ -197,3 +197,12 @@ Next action: Ty reviews O1 sheet; push when he says | Still unverified: in Premi
 
 ## 2026-12-17 Lower third v12: role 20% smaller
 Ty: "We need the bottom word to be about 20% smaller." Role font size 82 → 65.6 in NW_L3_9x16 and NW_L3_16x9 (font size, not layer scale, so the role's mask box follows the text). Right edge still lines up with the name. Exported L3_9x16_v12 and L3_16x9_v12. Sheet: review/media/R1_role_smaller.jpg. UNTESTED, needs real press in Premiere.
+
+## 2026-12-17 VHS look on every MOGRT: L3 v13, Song v06, Full Set v04
+Ty: "make sure now that the song title and the full set also have this texturing that we have, that we locked in for the lower thirds. Apply it across, and then re-export these mogarts."
+- The locked texture is Ty's "ADJ - VHS" adjustment layer (Noise HLS + Universe VHS + Universe RGB Separation), which he pasted into NW_L3_9x16. Copied it to NW_L3_16x9, both song titles and Full Set (1920x1080 solids in the 16x9 comps). "ADJ - scan lines 03" has no effects, so it wasn't copied.
+- Found: Universe VHS fills the whole frame, so L3 9x16 v12 was fully opaque and would cover the footage in Premiere (sheet T1). Fixed in all five with a top layer "Restore transparency (after VHS)": Shift Channels (alpha from luminance) + Levels (alpha input black 0.05, white 0.45). Frames now 1-4% covered. Full Set: when its Black background box is ticked, the restore step switches off.
+- Trade-offs: dark parts (drop shadows) go see-through; a few faint VHS tape lines show over footage.
+- Needs Universe (Maxon) installed on any Mac that plays these in Premiere.
+- Sheets: review/media/T1_vhs_transparency.jpg, T2_vhs_everywhere.jpg. UNTESTED, needs real press in Premiere.
+- 2026-12-17 Ty on the work computer: v12 in Premiere showed footage through it ("I could see the transparency ... There was no black screen"). Two possible reasons, not checked: Premiere drew it differently from the AE render, or Universe isn't installed there so the VHS layer did not render.
