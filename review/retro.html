@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neverywhere project retro</title>
+<meta name="claude:search" content="A retro review page for a live music loft show series' first week of work: what went well, what cost time, a handoff checklist for a teammate, and numbered workflow proposals. Each proposal has Approve and Not now buttons and a notes box; approved ones fold into an archive with a green line. Dark page like an after-action review board.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0f0f0f;--panel2:#181818;--line:#2a2a2a;--ink:#E6E6E6;--dim:#9a9a9a;--wait:#4100F4;--go:#3ccf7a;--no:#ff4834;--disp:"Instrument Serif","Bodoni 72",Didot,Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-transform:uppercase}
+h1{font-size:clamp(40px,7vw,52px)}h2{font-size:32px;margin-bottom:16px}
+h3{font-size:13px;font-weight:700;margin:0 0 6px;color:var(--dim)}
+p{margin:0;max-width:70ch}.dim{color:var(--dim)}
+.lede{font-size:20px;margin-top:12px;max-width:62ch}
+.counts{display:flex;flex-wrap:wrap;gap:32px;margin-top:24px}
+.counts b{display:block;font-family:var(--disp);font-size:48px;font-weight:400;line-height:1}
+.counts span{font-size:13px;color:var(--dim)}
+section{border-top:1px solid var(--line)}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{background:var(--panel);border-radius:12px;padding:20px}
+.card ol,.card ul{margin:0;padding-left:20px}.card li{margin-bottom:8px}
+.flow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin-top:20px}
+.flow div{border:1px solid var(--line);border-radius:12px;padding:14px}
+.flow b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.1;text-transform:uppercase}
+.flow span{font-size:14px;color:var(--dim)}
+.flow .hot{background:var(--wait);border-color:var(--wait)}.flow .hot span{color:#fff}
+.prop{background:var(--panel);border-radius:12px;padding:20px;margin-bottom:12px}
+.prop.approved{box-shadow:inset 4px 0 0 var(--go)}
+.prop.approved:not(.open) .body{display:none}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:start}
+.ph h4{margin:0;font-size:18px}
+.ph p{color:var(--dim);margin-top:4px}
+.state{font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;border:1px dashed var(--line);white-space:nowrap}
+.state.wait{background:var(--wait);color:#fff;border-color:var(--wait)}
+.state.ok{background:var(--go);color:#000;border-color:var(--go)}
+.state.no{background:var(--panel2);color:var(--ink)}
+.side{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.body{margin-top:14px}
+.where{font-size:14px;color:var(--dim);margin-bottom:10px}
+button{font:700 14px/1 var(--sans);min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+button.go{background:transparent;color:var(--go);border-color:var(--go)}
+button.go[aria-pressed=true]{background:var(--go);color:#000}
+button.no[aria-pressed=true]{background:var(--ink);color:#000}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.tog{display:none}.prop.approved .tog{display:inline-flex;align-items:center}
+textarea{width:100%;min-height:64px;font:16px/1.5 var(--sans);color:var(--ink);background:#000;border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.msg{font-size:14px;color:var(--dim);min-height:20px;margin-top:6px}.msg.err{color:var(--no)}
+code{overflow-wrap:anywhere;font-size:14px}
+footer{color:var(--dim);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="band"><div class="wrap">
+ <h3>Retro, 16 to 21 December</h3>
+ <h1>Versions piled up faster than we cleared them</h1>
+ <p class="lede">Six days, sixteen threads, one finished show. The work was good; what cost time was old versions, lessons that stayed in one thread, and decisions waiting on you while new labs started. Tick the proposals you want; nothing changes until you do.</p>
+ <div class="counts">
+  <div><b>44</b><span>MOGRT exports to reach the finals</span></div>
+  <div><b>~5 h</b><span>first full-show export (48 min)</span></div>
+  <div><b>5</b><span>threads waiting on you</span></div>
+  <div><b id="nOk">0</b><span>proposals approved</span></div>
+ </div>
+ <div class="flow" aria-label="How the work flowed">
+  <div><b>Mac Studio</b><span>AE home project, MOGRTs, opener, style guide</span></div>
+  <div class="hot"><b>Install</b><span>each version added beside the last: three "Final Version" lower thirds</span></div>
+  <div><b>Work computer</b><span>Premiere edit, looks, titles, Syte v3</span></div>
+  <div class="hot"><b>Export</b><span>Media Encoder turned nests purple; full show took 5 h</span></div>
+  <div><b>Fabi</b><span>9x16 cutdowns from a clean export</span></div>
+ </div>
+</div></header>
+
+<section class="band"><div class="wrap two">
+ <div class="card"><h2>Went well</h2><ul>
+  <li>A backup before every change: sequence copies, a checkpoint sequence, copied nests. Your original was never touched.</li>
+  <li>The purple export traced by testing: the same 3 minutes exported straight from Premiere matched the monitor.</li>
+  <li>The Syte notes pass: cut, 13 song titles with the timecode shift, a 13-frame sync fix, in about an hour.</li>
+  <li>168 leak and leader pieces laid over 91 clips by script, coverage checked.</li>
+  <li>The wrong-computer flag caught a real ask.</li></ul></div>
+ <div class="card"><h2>Cost us time</h2><ol>
+  <li>No list of finals: old MOGRTs and an old vertical opener (v02) ended up in the 16:9 show.</li>
+  <li>"Export from Premiere, not Media Encoder" lived in one thread; a later one suggested Queue.</li>
+  <li>Copying a sequence doesn't copy its nests: edits landed in "Copy 01" while the show used "mobile cam".</li>
+  <li>No full-length export was timed before the real one.</li>
+  <li>Syte footage is on the Working drive; the rule says G-DRIVE.</li>
+  <li>I check stills, not sound: every cut ends with "please play it".</li>
+  <li>Open calls (white or grey text, plugins in MOGRTs, PR 2, Photo Rush, Intro project) waited while new labs started.</li>
+  <li>The work computer's repos drifted: ~21 MOGRT files vanished, ~278 uncommitted items in the Motion Library.</li></ol></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Proposals</h2>
+ <p class="dim" style="margin-bottom:20px">Approve folds a proposal into the archive below. Notes save with your pick.</p>
+ <div id="open"></div>
+ <h3 id="archHead" hidden style="margin-top:28px">Approved</h3>
+ <div id="arch"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <div class="card"><h2>Sending to Fabi</h2><p class="dim" style="margin-bottom:10px">Draft checklist, work computer job. Nothing run yet.</p><ul>
+  <li>Clean export first (no titles, no opener). Being made in the Syte thread. Open: do the two lower thirds and the bug come off too?</li>
+  <li>Project only if Fabi cuts from the camera angles: Working drive or Project Manager collect, offline check (Clip #80), leak and leader files, proxies.</li>
+  <li>Universe and Sapphire on ~90 clips each, and in the final MOGRTs. Without them: flatten first (P4).</li>
+  <li>Fonts Perandory and Helvetica; finals only (Bug v02, L3 v13, Song v06, Full Set v04, opener v03); LUTS folder; same Premiere version or newer.</li>
+  <li>Export from the Export tab. Nothing posted unless you say.</li></ul></div>
+ <div class="card"><h2>Files</h2><ul>
+  <li>Project retro: <code>Neverywhere_harness/_research/retro/2026-12-21_project_retro.md</code></li>
+  <li>Fabi checklist: <code>_research/retro/2026-12-21_fabi_handoff_checklist.md</code></li>
+  <li>Build-book copy: <code>TW_Motion Library/_directors/technical/retros/2026-12-21_neverywhere-project/RETRO.md</code></li>
+  <li>MOGRT retro (12-17): <code>_research/retro/2026-12-17_mogrt_retro.md</code></li></ul></div>
+</div></section>
+<footer class="band"><div class="wrap">Read from the threads, git and notes only. Premiere, After Effects and the drives were not opened for this retro.</div></footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=[
+['p1','One list of finals','A FINALS.json naming the one current file per graphic and shape. Install, style guide, handoff and cleanup all read it.','Neverywhere harness, MOGRTs folder'],
+['p2','A 16:9 opener','Make opener v03 in 16:9, or decide the full show uses the 9x16 logo centred. Today the show runs the older vertical v02.','MOGRT build (/mogrt-build)'],
+['p3','Export checklist in WORKFLOW.md','Premiere Export tab only, never Media Encoder or Queue. After export: length, frames at every title, audio levels across each cut (numbers).','WORKFLOW.md + small ffmpeg script'],
+['p4','Lock and flatten','When a camera look is locked, render the B cam and mobile cam nests to ProRes once and swap them in; live nests kept in a backup sequence. Shorter exports, no plugins needed on Fabi\'s Mac. Untested.','Playbook step'],
+['p5','Time one full export early','Each new show: export the whole thing once before the deadline export.','WORKFLOW.md'],
+['p6','Nests follow their sequence','Name nests with the sequence version. Before editing a nest, list which sequences use it.','harness-core Premiere module (script)'],
+['p7','Editor handoff check','One script listing offline media, drives, fonts, plugins, MOGRTs and LUTs per sequence, as a one-page report to send with a project.','harness-core Premiere module'],
+['p8','Artist-notes pass as a skill','Duplicate, cut, place titles from a timecode list with the shift worked out, check sync, grab frames, list spots to play. Artist name styling stored per show (SYTË).','New Neverywhere skill'],
+['p9','Song title position menu','Centre, Lower, Upper, so the title stops landing on the drummer\'s face.','MOGRT build'],
+['p10','Footage drive per show','Change the rule to G-DRIVE or Working drive, recorded per show, or move Syte to the G-DRIVE. Your call; note which in the box.','Hard rules + projects.json'],
+['p11','Settle open calls before new labs','One card per call, in order: white or grey text, camera section, merge PR 2, plugins in MOGRTs, Photo Rush E1, save the Intro project.','Coordinator'],
+['p12','Weekly repo check on both Macs','hc-handoff-check in the harness and Motion Library, report only. First: why ~21 MOGRTs vanished on the work computer.','Scheduled check'],
+['p13','Write down tool setups','Excalibur Execute Script only lists scripts in its own Scripts folder; a link to the harness-core file works.','harness-core Premiere README']];
+const state={};let db=null,first=true;const arch=new Set();
+const v=id=>state[id]?.verdict||'';
+function chip(id){const x=v(id);return x==='approved'?'<span class="state ok">Approved</span>':x==='later'?'<span class="state no">Not now</span>':'<span class="state wait">Waiting on you</span>';}
+function card([id,t,line,where],i){const x=v(id);return `<article class="prop${x==='approved'?' approved':''}" id="${id}"><div class="ph"><div><h4>P${i+1} · ${esc(t)}</h4><p>${esc(line)}</p></div><div class="side"><span id="c-${id}">${chip(id)}</span><button type="button" class="tog" data-tog="${id}" aria-expanded="false">Show</button></div></div>
+<div class="body"><div class="where">Lands in: ${esc(where)}</div><label class="dim" for="n-${id}" style="font-size:13px">Note</label><textarea id="n-${id}" data-note="${id}"></textarea>
+<div class="btns"><button type="button" class="go" data-b="${id}" data-v="approved" aria-pressed="${x==='approved'}">Approve</button><button type="button" class="no" data-b="${id}" data-v="later" aria-pressed="${x==='later'}">Not now</button><button type="button" data-save="${id}">Save note</button></div><div class="msg" id="m-${id}" role="status"></div></div></article>`;}
+function render(){const idx=new Map(P.map((p,i)=>[p[0],i]));
+ document.getElementById('open').innerHTML=P.filter(p=>!arch.has(p[0])).map(p=>card(p,idx.get(p[0]))).join('');
+ document.getElementById('arch').innerHTML=P.filter(p=>arch.has(p[0])).map(p=>card(p,idx.get(p[0]))).join('');
+ document.getElementById('archHead').hidden=!arch.size;
+ for(const id in state){const t=document.querySelector(`[data-note="${id}"]`);if(t)t.value=state[id].note||'';}
+ count();}
+function count(){document.getElementById('nOk').textContent=P.filter(p=>v(p[0])==='approved').length;}
+function apply(id){const s=document.getElementById(id);if(!s)return;const x=v(id);s.classList.toggle('approved',x==='approved');
+ document.getElementById('c-'+id).innerHTML=chip(id);s.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===x)));count();}
+function say(id,t,e){const m=document.getElementById('m-'+id);if(m){m.textContent=t;m.className='msg'+(e?' err':'');}}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+async function save(id,patch){say(id,'Saving…');if(!db){say(id,'Can\'t save here: open this page in Claude while signed in. Your note is still in the box.',true);return;}
+ const doc={...(state[id]||{}),...patch,proposal:id,at:stamp(),done:false};
+ try{await db.collection('decisions').doc(id).set(doc);state[id]=doc;say(id,'Saved ✓ '+doc.at);apply(id);}
+ catch(e){say(id,'Not saved. Try again; your note is still in the box.',true);}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tog){const s=document.getElementById(b.dataset.tog);const o=s.classList.toggle('open');b.textContent=o?'Hide':'Show';b.setAttribute('aria-expanded',String(o));return;}
+ if(b.dataset.v){const id=b.dataset.b;save(id,{verdict:b.dataset.v,note:document.querySelector(`[data-note="${id}"]`).value.trim()});return;}
+ if(b.dataset.save){const id=b.dataset.save;save(id,{note:document.querySelector(`[data-note="${id}"]`).value.trim()});}});
+render();
+(async()=>{try{db=await window.claude?.use?.('db');}catch(e){db=null;}if(!db)return;
+ db.collection('decisions').onSnapshot(s=>{for(const d of s.docs){state[d.id]={...d.data()};apply(d.id);const t=document.querySelector(`[data-note="${d.id}"]`);if(t&&document.activeElement!==t&&!t.value)t.value=state[d.id].note||'';}
+  if(first&&!s.metadata?.fromCache){first=false;arch.clear();for(const p of P)if(v(p[0])==='approved')arch.add(p[0]);render();}},()=>{});})();
+}
+</script></body></html>

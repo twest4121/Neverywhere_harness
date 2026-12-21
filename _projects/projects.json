@@ -5,7 +5,8 @@
       "name": "Neverywhere (loft show series)",
       "about": "Showcasing up-and-coming bands and artists in New York City lofts. (R1.1)",
       "media_bank": [
-        "/Volumes/G-DRIVE PROJECT/Personal Projects/Neverywhere Series"
+        "/Volumes/G-DRIVE PROJECT/Personal Projects/Neverywhere Series",
+        "/Volumes/Working/Personal Projects/Neverywhere Series"
       ],
       "shows": [
         "Telescreens",
@@ -32,7 +33,17 @@
         "Fabi",
         "Tia",
         "future editors"
-      ]
+      ],
+      "show_details": {
+        "_note": "Per show: which drive holds its footage and project, and how the artist's name is styled (retro P8, P10; Ty approved 2026-12-21). Add a row for every new show.",
+        "Syte": {
+          "artist_styled": "SYTË",
+          "footage_drive": "Working",
+          "footage_path": "/Volumes/Working/Personal Projects/Neverywhere Series/SYTE",
+          "edit_computer": "work computer",
+          "current_sequence": "Neverywhere_syte_full show v3 artist notes"
+        }
+      }
     }
   ],
   "source_tags": [
@@ -44,7 +55,7 @@
   ],
   "hard_rules": [
     "Never email, DM or post anything unless Ty says so for that case. (R10.1)",
-    "Footage, audio and project files stay on the G-DRIVE, out of git. (R3.3)",
+    "Footage, audio and project files stay on the show's drive (G-DRIVE or the Working drive, recorded per show in show_details), out of git. (R3.3; drive per show: retro P10, Ty approved 2026-12-21)",
     "Ask Ty before any paid AI run; no budget set. (R9.2)"
   ],
   "_from": "Interview 2026-12-16, approved by Ty ('all')"

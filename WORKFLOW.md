@@ -23,3 +23,15 @@ Git carries the harness between them (`/send-to-other-mac` in harness-core). Foo
 - Cloud threads are on neither Mac: they ask the top question and run app work through Remote Control on the right Mac.
 
 Proven 2026-12-16: 5 hand tests on the Mac Studio; on the work computer a real Claude session flagged "build the lower third mogrt" (Ty: "great that worked."). Still to see: the start message in a real Mac Studio session.
+
+## Edit and export (from the 2026-12-21 retro; Ty approved all 13 proposals)
+Work computer jobs. General rules and scripts live in harness-core's Premiere module (`modules/premiere-pro/README.md`); this is what Neverywhere adds.
+- **Finals (P1).** `_00 Project Files_TW/MOGRTs/FINALS.json` lists the one current file per graphic and shape. A new version: `hc-finals set <file>`, then on the work computer `hc-finals install --remove-old` (only one "Final Version" of each graphic in Premiere). The style guide and handoffs name only what FINALS lists.
+- **Export (P3).** Premiere's Export tab only; never Send to Media Encoder or Queue (Media Encoder turns the Universe/Sapphire nests dark and purple). Then `hc-export-check <file> --expect <length> --cuts <cuts> --frames <titles> --sheet <jpg>`, and list the spots Ty should play.
+- **Time a full export early (P5).** Each new show: one full-length export well before the deadline one. Syte's 48 min took about 5 hours.
+- **Lock and flatten (P4).** Once the B cam and mobile cam looks are locked, render those nests to ProRes 422 HQ and swap them in; keep the live nests in "<sequence> - live looks". Do it before the long export and before a handoff.
+- **Nests (P6).** Run `Nest Owners PP.jsx` before editing a nest. A nest that changes for one sequence version gets copied and named for it (`Syte_mobilecam_v3`).
+- **Notes rounds (P8).** Artist or crew notes on a cut: the `notes-pass` skill (copy, cut, titles with the shift maths, sync, frames). The artist's styled name lives in `_projects/projects.json` `show_details`.
+- **Handoff (P7).** Before a project goes to Fabi, Tia or another editor: `Handoff Check PP.jsx` on the sequences being sent, then the checklist `_research/retro/2026-12-21_fabi_handoff_checklist.md`.
+- **Drives (P10).** Each show's footage drive is recorded in `_projects/projects.json` `show_details`. Syte is on the Working drive.
+- **Open calls first (P11).** Before starting a new lab or experiment, list the open decisions waiting on Ty and put them to him (through the coordinator); new labs start after.
