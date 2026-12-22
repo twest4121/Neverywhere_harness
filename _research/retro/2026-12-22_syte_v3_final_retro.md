@@ -32,11 +32,11 @@ The final show is `_Output/Finals/Neverywhere_syte_full show_v3_FINAL.mp4`: 48:1
 | The 6 clips first went out with loud audio | Claude missed Ty's audio message while exporting | A second pass on all six |
 | The template swap was blocked twice on the work computer | Auto mode, then the sandbox | Waited for a third approval |
 
-## Proposals (not yet approved)
+## Proposals (Ty approved all six, 2026-12-22; applied in WORKFLOW.md)
 
-- [ ] **P14 Review every cut, not samples.** Scan the export for every cut, grab frames on both sides of each, and flag any frame from a camera that shouldn't show there. Check that every graphic runs its full length.
-- [ ] **P15 Never block on a long render.** Start long exports in the background, post status first, and answer messages while they run.
-- [ ] **P16 Check track visibility before every export.** Read the hide state of every track in the sequence being exported, and test-render one title, because hiding tracks in a copy can leak back.
-- [ ] **P17 Fixes after a long export: patch, don't re-render.** Render only the changed seconds and swap them in by frame number, then verify the frame count and audio against the earlier export.
-- [ ] **P18 Set loudness in the timeline.** Target -14 LUFS / -1 dBTP on the mix in Premiere so every export comes out right without an extra pass.
-- [ ] **P19 One FINAL file, the rest archived.** When a final is made, move superseded versions into `Finals/_superseded` so only one candidate is left to upload.
+- [x] **P14 Review every cut, not samples.** Scan the export for every cut, grab frames on both sides of each, and flag any frame from a camera that shouldn't show there. Check that every graphic runs its full length.
+- [x] **P15 Never block on a long render.** Start long exports in the background, post status first, and answer messages while they run.
+- [x] **P16 Check track visibility before every export.** Read the hide state of every track in the sequence being exported, and test-render one title, because hiding tracks in a copy can leak back.
+- [x] **P17 Fixes after a long export: patch, don't re-render.** Render only the changed seconds and swap them in by frame number, then verify the frame count and audio against the earlier export.
+- [x] **P18 Set loudness in the timeline.** Target -14 LUFS / -1 dBTP on the mix in Premiere so every export comes out right without an extra pass.
+- [x] **P19 One FINAL file, the rest archived.** When a final is made, move superseded versions into `Finals/_superseded` so only one candidate is left to upload.
